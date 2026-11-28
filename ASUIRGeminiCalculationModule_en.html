@@ -1083,7 +1083,7 @@
 
         <!-- 2 TOP LEVEL TABS -->
 <!-- ASUIR PUBLIC BANNER v1 BEGIN -->
-        <section class="asuir-message-rotator" id="asuir-message-rotator" aria-label="WHY ASUIR IS MORE THAN A COST CALCULATOR">
+        <section style="display:none" class="asuir-message-rotator" id="asuir-message-rotator" aria-label="WHY ASUIR IS MORE THAN A COST CALCULATOR">
           <div class="asuir-message-mark"><strong>АСУИР</strong><small>TECHNOLOGY WORKS FOR YOU</small></div>
           <div class="asuir-message-body"><div class="asuir-message-panel" aria-live="off">
             <div class="asuir-message-tag" data-asuir-message-tag>THE BIG IDEA</div>
@@ -3459,30 +3459,30 @@ function renderASUIREtalons(container,colspan) {
       <section class="asuir-etalon-top" aria-label="Two ASUIR showcase scenarios">
         <div class="asuir-etalon-kicker">TWO ASUIR EXAMPLES · THE OWNER IS A FORMER EMPLOYEE</div>
         <div class="asuir-etalon-heading">LOST YOUR JOB? YOU CAN OWN A MANUFACTURING BUSINESS<br><strong>AND PUT ROBOTS AND AI TO WORK FOR YOU!</strong></div>
-        <div class="asuir-etalon-sub">During the transition, people can earn wages at a factory or own it. With full automation, they own a business where robots and AI work for them. Robot depreciation is spread over output, while profit after costs belongs to the owner.</div>
+        <div class="asuir-etalon-sub" style="display:none">During the transition, people can earn wages at a factory or own it. With full automation, they own a business where robots and AI work for them. Robot depreciation is spread over output, while profit after costs belongs to the owner.</div>
 
-        <div class="asuir-etalon-steps"><div><small>TRANSITION</small><b>Employment or owning a business</b></div><div class="asuir-etalon-steps-arrow">→</div><div><small>FULL AUTOMATION</small><b>Person owns the business; robots and AI work for them</b></div></div>
+        <div class="asuir-etalon-steps" style="display:none"><div><small>TRANSITION</small><b>Employment or owning a business</b></div><div class="asuir-etalon-steps-arrow">→</div><div><small>FULL AUTOMATION</small><b>Person owns the business; robots and AI work for them</b></div></div>
         <div class="asuir-etalon-grid">
           <article class="asuir-etalon-card manual">
             <div class="asuir-etalon-card-top">EXAMPLE 1 · TODAY</div>
             <h3>Own business: 3 employees</h3>
             <p>Today, a person can earn $10,000 per month as an employee (illustrative wage) OR own this production line and earn its calculated profit from sales. This scenario employs three workers.</p>
-            <div class="asuir-etalon-comparison">EMPLOYEE <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / month</b> &nbsp;→&nbsp; OWNER</div>
+            <div class="asuir-etalon-comparison">Employee wage <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / month</b></div>
             <div class="asuir-etalon-number">${asuirEtalonDollars(a.profit)}<span>estimated owner profit / month</span></div>
-            <div class="asuir-etalon-facts"><span>Equipment <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.equipment)}</b></span><span>Output & sales <b>${a.q} / day</b></span><span>Unit cost <b>${a.cost.toFixed(2)}</b></span><span>Overhead ratio <b>${a.actualPct.toFixed(1)}%</b></span><span>Depreciation / unit <b>${'$'+a.amortUnit.toFixed(2)}</b></span></div>
+            <div class="asuir-etalon-facts"><span>Equipment cost <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.equipment)}</b></span><span>Output & sales <b>${a.q} / day</b></span></div>
             <button type="button" class="asuir-etalon-open" onclick="openASUIREtalon('human')">📊 Open in production generator</button>
           </article>
           <article class="asuir-etalon-card robot">
             <div class="asuir-etalon-card-top">EXAMPLE 2 · ROBOTS & AI</div>
             <h3>Own business: 0 operators on the line</h3>
-            <p>A former employee owns a cell where robots perform the production work and AI is modelled for process support. Automation example: FANUC/Vernay. Robot depreciation is spread over production; prices, output, and earnings are modelled by ASUIR.</p>
+            <p>A former employee owns a cell where robots perform the production work and AI is modelled for process support.</p>
             <div class="asuir-etalon-comparison">FORMER SALARY (FOR COMPARISON) <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / month</b> &nbsp;→&nbsp; OWNER</div>
             <div class="asuir-etalon-number">${asuirEtalonDollars(b.profit)}<span>estimated owner profit / month</span></div>
-            <div class="asuir-etalon-facts"><span>Robots & cell <b>${asuirEtalonDollars(ASUIR_ETALON_ROBOT.capex)}</b></span><span>Capacity / sales <b>${ASUIR_ETALON_ROBOT.output} / ${b.q}</b></span><span>Unit cost <b>${b.cost.toFixed(2)}</b></span><span>Overhead ratio <b>${b.actualPct.toFixed(1)}%</b></span><span>Robot depreciation / unit <b>${'$'+b.amortUnit.toFixed(2)}</b></span></div>
+            <div class="asuir-etalon-facts"><span>Cost of robots and the whole line <b>${asuirEtalonDollars(ASUIR_ETALON_ROBOT.capex)}</b></span><span>Capacity / sales <b>${ASUIR_ETALON_ROBOT.output} / ${b.q}</b></span></div>
             <div class="asuir-etalon-actions"><button type="button" class="asuir-etalon-open" onclick="openASUIREtalon('robot')">🤖 Open in production generator</button><a href="https://www.fanuc.eu/eu-en/case-studies/loading-unloading-flex-feeding-and-inspection-a-single-cell" target="_blank" rel="noopener noreferrer">FANUC case ↗</a></div>
           </article>
         </div>
-        <p class="asuir-etalon-note">The $10,000 wage is illustrative, not a verified former salary. Values are illustrative assumptions reused from existing examples, not promised earnings. The two products are different and their profits are not directly comparable. FANUC documents cell automation, not the scenario costs, capacity, sales, or AI use. Sales volume is assumed daily; taxes, loans, and financing costs are excluded.</p>
+        <p class="asuir-etalon-note">Figures are illustrative scenarios. Both examples assume the stated volume is sold every day.</p>
       </section>`;
     tr.appendChild(td);container.appendChild(tr);
 }

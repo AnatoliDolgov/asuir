@@ -1078,7 +1078,7 @@
         </div>
 
 <!-- ASUIR PUBLIC BANNER v1 BEGIN -->
-        <section class="asuir-message-rotator" id="asuir-message-rotator" aria-label="ПОЧЕМУ АСУИР — НЕ ОБЫЧНЫЙ КАЛЬКУЛЯТОР">
+        <section style="display:none" class="asuir-message-rotator" id="asuir-message-rotator" aria-label="ПОЧЕМУ АСУИР — НЕ ОБЫЧНЫЙ КАЛЬКУЛЯТОР">
           <div class="asuir-message-mark"><strong>АСУИР</strong><small>РОБОТЫ РАБОТАЮТ НА ВАС</small></div>
           <div class="asuir-message-body"><div class="asuir-message-panel" aria-live="off">
             <div class="asuir-message-tag" data-asuir-message-tag>ГЛАВНАЯ МЫСЛЬ</div>
@@ -3460,30 +3460,30 @@ function renderASUIREtalons(container,colspan) {
       <section class="asuir-etalon-top" aria-label="Два эталона АСУИР">
         <div class="asuir-etalon-kicker">ДВА ЭТАЛОНА АСУИР · ВЛАДЕЛЕЦ — БЫВШИЙ РАБОТНИК</div>
         <div class="asuir-etalon-heading">ПОТЕРЯЛИ РАБОТУ? МОЖНО СТАТЬ ВЛАДЕЛЬЦЕМ ПРОИЗВОДСТВА<br><strong>И ЗАСТАВИТЬ ИИ И РОБОТОВ РАБОТАТЬ НА СЕБЯ!</strong></div>
-        <div class="asuir-etalon-sub">В переходный период человек может получать зарплату на производстве или стать его владельцем. При полной роботизации он владеет предприятием, где роботы и ИИ работают на него. Стоимость роботов учитывается через амортизацию и распределяется на весь выпуск, а прибыль после расходов принадлежит владельцу.</div>
+        <div class="asuir-etalon-sub" style="display:none">В переходный период человек может получать зарплату на производстве или стать его владельцем. При полной роботизации он владеет предприятием, где роботы и ИИ работают на него. Стоимость роботов учитывается через амортизацию и распределяется на весь выпуск, а прибыль после расходов принадлежит владельцу.</div>
 
-        <div class="asuir-etalon-steps"><div><small>ПЕРЕХОДНЫЙ ЭТАП</small><b>Работа по найму или собственное предприятие</b></div><div class="asuir-etalon-steps-arrow">→</div><div><small>ПОЛНАЯ РОБОТИЗАЦИЯ</small><b>Человек — собственник; роботы и ИИ работают на него</b></div></div>
+        <div class="asuir-etalon-steps" style="display:none"><div><small>ПЕРЕХОДНЫЙ ЭТАП</small><b>Работа по найму или собственное предприятие</b></div><div class="asuir-etalon-steps-arrow">→</div><div><small>ПОЛНАЯ РОБОТИЗАЦИЯ</small><b>Человек — собственник; роботы и ИИ работают на него</b></div></div>
         <div class="asuir-etalon-grid">
           <article class="asuir-etalon-card manual">
             <div class="asuir-etalon-card-top">ЭТАЛОН № 1 · СЕГОДНЯ</div>
             <h3>Своё предприятие: 3 работника</h3>
             <p>Сегодня можно работать на линии за зарплату $10 000 в месяц (условие примера) ИЛИ стать владельцем такой линии и получать расчётную прибыль от продаж. Здесь работают 3 наёмных сотрудника.</p>
-            <div class="asuir-etalon-comparison">НАЁМНЫЙ РАБОТНИК <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / мес</b> &nbsp;→&nbsp; СОБСТВЕННИК</div>
+            <div class="asuir-etalon-comparison">Зарплата наёмного работника <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / мес</b></div>
             <div class="asuir-etalon-number">${asuirEtalonDollars(a.profit)}<span>расчётная прибыль владельца / месяц</span></div>
-            <div class="asuir-etalon-facts"><span>Оборудование <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.equipment)}</b></span><span>Выпуск и сбыт <b>${a.q} / день</b></span><span>Себестоимость <b>${a.cost.toFixed(2)}</b></span><span>Доля расходов <b>${a.actualPct.toFixed(1)}%</b></span><span>Амортизация на изделие <b>${'$'+a.amortUnit.toFixed(2)}</b></span></div>
+            <div class="asuir-etalon-facts"><span>Стоимость оборудования <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.equipment)}</b></span><span>Выпуск и сбыт <b>${a.q} / день</b></span></div>
             <button type="button" class="asuir-etalon-open" onclick="openASUIREtalon('human')">📊 Открыть расчёт в генераторе</button>
           </article>
           <article class="asuir-etalon-card robot">
             <div class="asuir-etalon-card-top">ЭТАЛОН № 2 · РОБОТЫ И ИИ</div>
             <h3>Своё предприятие: 0 операторов на линии</h3>
-            <p>Бывший работник владеет ячейкой, где производство выполняют роботы и ИИ-системы. Пример автоматизации — FANUC/Vernay. Амортизация роботов распределяется на выпуск; цены, производительность и прибыль — расчётный сценарий АСУИР.</p>
+            <p>Бывший работник владеет ячейкой, где производство выполняют роботы и ИИ-системы.</p>
             <div class="asuir-etalon-comparison">ПРЕЖНЯЯ ЗАРПЛАТА (ДЛЯ СРАВНЕНИЯ) <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / мес</b> &nbsp;→&nbsp; СОБСТВЕННИК</div>
             <div class="asuir-etalon-number">${asuirEtalonDollars(b.profit)}<span>расчётная прибыль владельца / месяц</span></div>
-            <div class="asuir-etalon-facts"><span>Роботы и линия <b>${asuirEtalonDollars(ASUIR_ETALON_ROBOT.capex)}</b></span><span>Выпуск / сбыт <b>${ASUIR_ETALON_ROBOT.output} / ${b.q}</b></span><span>Себестоимость <b>${b.cost.toFixed(2)}</b></span><span>Доля расходов <b>${b.actualPct.toFixed(1)}%</b></span><span>Амортизация роботов / изделие <b>${'$'+b.amortUnit.toFixed(2)}</b></span></div>
+            <div class="asuir-etalon-facts"><span>Стоимость роботов и всей линии <b>${asuirEtalonDollars(ASUIR_ETALON_ROBOT.capex)}</b></span><span>Выпуск / сбыт <b>${ASUIR_ETALON_ROBOT.output} / ${b.q}</b></span></div>
             <div class="asuir-etalon-actions"><button type="button" class="asuir-etalon-open" onclick="openASUIREtalon('robot')">🤖 Открыть расчёт в генераторе</button><a href="https://www.fanuc.eu/eu-en/case-studies/loading-unloading-flex-feeding-and-inspection-a-single-cell" target="_blank" rel="noopener noreferrer">Кейс FANUC ↗</a></div>
           </article>
         </div>
-        <p class="asuir-etalon-note">Ориентир $10 000 — условная зарплата, а не подтверждённый прежний заработок конкретного человека. Числа — демонстрационные сценарии на основе ранее подготовленных примеров, а не гарантия дохода. Изделия в двух примерах разные; прибыль напрямую сравнивать нельзя. Факт автоматизации FANUC подтверждается источником, но стоимость роботов, выпуск, сбыт и применение ИИ в этом расчёте — допущения. В обоих случаях предполагается продажа указанного объёма каждый день; налоги, кредит и первоначальное финансирование не учтены.</p>
+        <p class="asuir-etalon-note">Числа — демонстрационные сценарии. В обоих случаях предполагается продажа указанного объёма каждый день.</p>
       </section>`;
     tr.appendChild(td);container.appendChild(tr);
 }
