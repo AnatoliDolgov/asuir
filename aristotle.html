@@ -72,6 +72,7 @@ table.res th,table.res td{padding:5px 8px!important}
 .lm label{margin:5px 0 2px!important}
 </style>
 <style id="layout">
+table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space:normal;overflow-wrap:anywhere;word-break:normal}table.cmpT td div{margin:0 0 3px}
 #inCard{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 #inCard .step{margin:0!important}
 #bestOut{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
@@ -321,9 +322,12 @@ function parseMan(){const t=$("#manAns").value,a=t.indexOf("{"),z=t.lastIndexOf(
 function renderCmp(){if(!CMP||!(CMP.technologies||[]).length){$("#cmpCard").style.display="none";return}$("#cmpCard").style.display="block";
  const T=CMP.technologies,who=[...new Set(T.flatMap(t=>Object.keys(t.users||{})))],cr=CMP.criteria||[],C=CMP.conclusions||{};
  const mark=v=>{const s=String(v||"").toLowerCase();return s.startsWith("да")||s.startsWith("yes")?'<span class="okk">да</span>':s.startsWith("част")||s.startsWith("part")?'<span class="wrn">частично</span>':s?'<span class="m">'+esc(v)+'</span>':"—"};
+ const isNo=v=>/^(нет|no)([\s.,;:—-]|$)/i.test(String(v||"").trim());
+ const usersCell=u=>{const E=Object.entries(u||{}).filter(([k,v])=>v&&!isNo(v));if(!E.length)return'<span class="m">—</span>';return E.map(([k,v])=>`<div><b>${esc(k)}:</b> ${mark(v)}</div>`).join("")};
+ const levelsCell=l=>{const E=Object.entries(l||{});if(!E.length)return"—";return E.map(([k,v])=>`<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")};
  $("#cmpOut").innerHTML=(cr.length?`<p class="sub"><b>Критерии выбора покупателя:</b> ${cr.map(esc).join("; ")}</p>`:"")+
- `<div class="wrap"><table class="res"><tr><th>Технология</th>${who.map(w=>`<th>${esc(w)}</th>`).join("")}${cr.map(c=>`<th>${esc(c)}</th>`).join("")}<th>Сильные стороны</th><th>Слабые стороны</th><th>Источники</th></tr>`+
- T.map(t=>`<tr><td><b>${esc(t.name)}</b>${chkMark(t.name)}</td>${who.map(w=>`<td>${mark((t.users||{})[w])}</td>`).join("")}${cr.map(c=>`<td>${esc((t.levels||{})[c]||"—")}</td>`).join("")}<td>${esc(t.strengths||"")}</td><td>${esc(t.weaknesses||"")}</td><td>${t.sources?esc(t.sources):'<span class="m">не подтверждено</span>'}</td></tr>`).join("")+`</table></div>`+
+ `<div class="wrap"><table class="res cmpT"><colgroup><col style="width:14%"><col style="width:19%"><col style="width:21%"><col style="width:15%"><col style="width:15%"><col style="width:16%"></colgroup><tr><th>Технология</th><th>Кто использует</th><th>Уровень по критериям</th><th>Сильные стороны</th><th>Слабые стороны</th><th>Источники</th></tr>`+
+ T.map(t=>`<tr><td><b>${esc(t.name)}</b>${chkMark(t.name)}</td><td>${usersCell(t.users)}</td><td>${levelsCell(t.levels)}</td><td>${esc(t.strengths||"")}</td><td>${esc(t.weaknesses||"")}</td><td>${t.sources?esc(t.sources):'<span class="m">не подтверждено</span>'}</td></tr>`).join("")+`</table></div>`+
  `<h3 class="ln">Выводы</h3><div class="wrap"><table class="res"><tr><th style="width:28%">В чём конкуренты сильнее нас</th><td>${esc(C.weak||"—")}</td></tr><tr><th>На каких технологиях они работают</th><td>${esc(C.crowded||"—")}</td></tr><tr><th>Их слабые места</th><td>${esc(C.free||"—")}</td></tr><tr><th>Наш задел / подходящая технология</th><td>${esc(C.base||"—")}</td></tr></table></div>`;renderCheck();renderHist()}
 function renderBest(){if(!BEST.length){$("#bestCard").style.display=Object.keys(SOL).length?"block":"none";$("#bestOut").innerHTML='<p class="m">ИИ не выделил лучшие решения — смотрите раздел «Как получены решения».</p>';return}
  $("#bestCard").style.display="block";$("#spCard").style.display="block";
