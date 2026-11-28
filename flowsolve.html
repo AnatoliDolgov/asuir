@@ -74,7 +74,35 @@ footer{text-align:center;color:#6c7a8a;font-size:12px;margin-top:30px;line-heigh
 .crit{padding-left:20px;margin:0 0 8px}
 #saved a{color:#1f4e78}
 @media print{.nav-global-menu,.top-utility-bar,.no-print{display:none}}
-</style></head>
+</style><style id="compact">
+.card{padding:14px 18px!important;margin-bottom:12px!important}
+.card h1{font-size:18px!important;margin:0 0 5px!important}
+.sub{font-size:13.5px!important;line-height:1.42!important;margin:0 0 7px!important}
+.hint{margin-top:0!important;margin-bottom:5px!important;line-height:1.4!important}
+.step{padding:9px 12px!important;margin:0 0 8px!important}
+.step h3,h3.ln{margin-top:6px!important;margin-bottom:3px!important}
+.step textarea{min-height:40px!important}
+.card textarea{min-height:44px}
+#answer,#check,#manAns,#plan,#parts{min-height:70px!important}
+.btn{padding:6px 12px!important;margin:0 5px 5px 0!important}
+.lib{padding:8px 12px!important;margin:0 0 8px!important}
+table.res th,table.res td{padding:5px 8px!important}
+.lm label{margin:5px 0 2px!important}
+</style>
+<style id="layout">
+.intro2{display:grid;grid-template-columns:3fr 2fr;gap:22px;align-items:start}
+.intro2 h2{margin-top:0!important}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+.steps .step{margin:0!important}
+.steps .step:has(#infl){grid-column:1 / -1}
+.steps .step:has(#levels){grid-column:1 / -1}
+#levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#levels .lv{margin:0!important}
+.steps .step:has(#lever){grid-column:1 / -1}
+.steps .step:has(#sol){grid-column:span 2}
+.steps .step:last-child{grid-column:1 / -1}
+@media(max-width:900px){.intro2,.steps,#levels{grid-template-columns:1fr}.steps .step{grid-column:auto!important}}
+</style>
+</head>
 <body><div class="main-wrapper">
 <div class="top-utility-bar"><a href="flowsolve_en.html" style="cursor:pointer;font-weight:600;color:#333;text-decoration:none">Languages ⌵</a></div>
 <div class="brand-title-block"><h1 class="brand-title-text" style="color:#555;font-size:52px;margin:0">МАТРИЦА ТЕХНОЛОГИЙ</h1></div>
@@ -82,7 +110,7 @@ footer{text-align:center;color:#6c7a8a;font-size:12px;margin-top:30px;line-heigh
 <nav class="nav-global-menu">
     <a href="index_ru.html" class="nav-global-link"><span class="main-label">О ПРОЕКТЕ</span><span class="sub-label">автоматизированная система управления</span></a>
     <a href="flowsolve.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">FLOWSOLVE</span><span class="sub-label">генератор решений</span></a>
-    <a href="aristotle.html" class="nav-global-link"><span class="main-label" style="color:#1f4e78;">АРИСТОТЕЛЬ</span><span class="sub-label">генератор технологий</span></a>
+    <a href="aristotle.html" class="nav-global-link"><span class="main-label">АРИСТОТЕЛЬ</span><span class="sub-label">генератор технологий</span></a>
     <a href="ASUIRGemeniCalculatOptimizer_ru.html" class="nav-global-link"><span class="main-label">АСУИР</span><span class="sub-label">генератор производств</span></a>
     <a href="ASUIRServices_ru.html" class="nav-global-link"><span class="main-label">АСУИР — УСЛУГИ</span><span class="sub-label">генератор услуг</span></a>
     <a href="Catalog_ru.html" class="nav-global-link"><span class="main-label">КАТАЛОГ</span><span class="sub-label">оборудование, модули, продукция</span></a>
@@ -92,11 +120,13 @@ footer{text-align:center;color:#6c7a8a;font-size:12px;margin-top:30px;line-heigh
 
 <div class="card">
 <h1>FlowSolve — рекурсивный метод решения задач</h1>
+<div class="intro2"><div>
 <p class="sub">FlowSolve — метод решения задач, применяемый автором на практике около 45 лет: проблема → идеальное решение → путь его достижения; найденное решение при необходимости становится новой проблемой со своим идеальным решением. От перебора метод отличается тем, что ветвь выбирается до её развёртывания: сначала устанавливается, что влияет на событие, какие из факторов управляемы и какие уже существуют как средства; рычаг находится на их пересечении. Стандартная задача при этом решается не глубже трёх уровней.</p>
 <p class="sub">В системе АСУИР FlowSolve — первое звено. Задача, решаемая имеющимися средствами, передаётся в генератор эффективности; задача, требующая новой технологии, — в генератор технологий «Аристотель» (в разработке), а затем в генератор эффективности.</p>
-<h2 style="font-size:16px;color:#1f4e78;margin:18px 0 6px">Правила выбора ветви</h2>
+</div><div><h2 style="font-size:16px;color:#1f4e78;margin:18px 0 6px">Правила выбора ветви</h2>
 <ol class="crit"><li>Существующее средство не отбрасывается по общему признаку: сначала проверяется, не достигает ли оно идеального решения при небольшой доработке.</li><li>Если участник неуправляем, действие направляется на управляемого участника.</li><li>Из ветвей, ведущих к идеальному решению, выбирается требующая наименьшего изменения.</li></ol>
 <p class="note">Не допускается: спускаться по дереву, не составив таблицы влияний; перечислять все возможные ветви «для полноты»; переходить к новым или дорогим технологиям, когда достаточно доработки существующего.</p>
+</div></div>
 </div>
 
 <div class="card">

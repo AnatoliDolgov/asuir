@@ -56,6 +56,30 @@ div.q{color:#8a96a3;font-size:12px;font-style:italic;margin-bottom:3px}a.ed{colo
 h3.ln{font-size:15px;color:#1f4e78;margin:14px 0 6px}.mtx{font-size:12.5px;table-layout:fixed}.mtx th:first-child,.mtx td:first-child{width:20%}.mtx td{vertical-align:top}.mtx tr.thr td{background:#fff4e5}.mtx label{cursor:pointer}
 #msg{color:#2e7d32;font-size:12.5px}.bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
 @media print{.nav-global-menu,.top-utility-bar,.no-print{display:none}body{zoom:1}}</style><style>.hid{display:none!important}</style>
+<style id="compact">
+.card{padding:14px 18px!important;margin-bottom:12px!important}
+.card h1{font-size:18px!important;margin:0 0 5px!important}
+.sub{font-size:13.5px!important;line-height:1.42!important;margin:0 0 7px!important}
+.hint{margin-top:0!important;margin-bottom:5px!important;line-height:1.4!important}
+.step{padding:9px 12px!important;margin:0 0 8px!important}
+.step h3,h3.ln{margin-top:6px!important;margin-bottom:3px!important}
+.step textarea{min-height:40px!important}
+.card textarea{min-height:44px}
+#answer,#check,#manAns,#plan,#parts{min-height:70px!important}
+.btn{padding:6px 12px!important;margin:0 5px 5px 0!important}
+.lib{padding:8px 12px!important;margin:0 0 8px!important}
+table.res th,table.res td{padding:5px 8px!important}
+.lm label{margin:5px 0 2px!important}
+</style>
+<style id="layout">
+#inCard{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+#inCard .step{margin:0!important}
+#bestOut{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+#bestOut .step{margin:0!important}
+#bestOut>p{grid-column:1 / -1}
+#stCard .grid{gap:10px}
+@media(max-width:900px){#inCard,#bestOut{grid-template-columns:1fr}}
+</style>
 </head>
 <body><div class="main-wrapper">
 <div class="top-utility-bar"><a href="aristotle.html" style="font-weight:600;color:#333;text-decoration:none">Languages ⌵</a></div>
@@ -65,9 +89,9 @@ h3.ln{font-size:15px;color:#1f4e78;margin:14px 0 6px}.mtx{font-size:12.5px;table
 <a href="index.html" class="nav-global-link"><span class="main-label">ABOUT</span><span class="sub-label">automated management system</span></a>
 <a href="flowsolve_en.html" class="nav-global-link"><span class="main-label">FLOWSOLVE</span><span class="sub-label">solution generator</span></a>
 <a href="aristotle_en.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">ARISTOTLE</span><span class="sub-label">technology generator</span></a>
-<a href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">efficiency generator</span></a>
-<a href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label">ASUIR — SERVICES</span><span class="sub-label">driver of ultra-efficient services</span></a>
-<a href="Catalog_en.html" class="nav-global-link"><span class="main-label">CATALOG</span><span class="sub-label">equipment, modules and products</span></a>
+<a href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">driver production</span></a>
+<a href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label">ASUIR — SERVICES</span><span class="sub-label">driver services</span></a>
+<a href="Catalog_en.html" class="nav-global-link"><span class="main-label">CATALOG</span><span class="sub-label">equipment, modules, products</span></a>
 <a href="Help_en.html" class="nav-global-link"><span class="main-label">Help</span><span class="sub-label">reference and formulas</span></a>
 </nav>
 <div class="divider"><div class="thin"></div><div class="thick"></div></div>
@@ -78,10 +102,10 @@ h3.ln{font-size:15px;color:#1f4e78;margin:14px 0 6px}.mtx{font-size:12.5px;table
 <p class="sub">Technology intelligence based on the “Socrates” methodology (M. Secora): Aristotle establishes which technologies competitors use and what their achievements are, compares them with our own technology (if we make the product ourselves) and, by means of technology maneuvers, finds how to neutralize the competitors’ achievements — so that customers buy from us.</p>
 </div>
 
-<div class="card">
+<div class="card" id="inCard">
 <div class="step"><h3>1. Task</h3><p class="hint">The product or component on which competitors must be surpassed.</p>
 <textarea id="prob" placeholder="For example: create a high-capacity, low-cost memory device"></textarea>
-<div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px"><div><label>Competitors (if unknown — the AI will identify them)</label><textarea id="comp" placeholder="who they are and where they are strong"></textarea></div><div><label>Our technology (if we make it ourselves; if not — leave empty)</label><textarea id="own" placeholder="how we make it now, equipment, people"></textarea></div><div class="hid"><label>Desired result (optional)</label><textarea id="ideal" placeholder="what the product should be like"></textarea></div></div></div>
+<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px"><div><label>Competitors (if unknown — the AI will identify them)</label><textarea id="comp" placeholder="who they are and where they are strong"></textarea></div><div><label>Our technology (if we make it ourselves; if not — leave empty)</label><textarea id="own" placeholder="how we make it now, equipment, people"></textarea></div><div class="hid"><label>Desired result (optional)</label><textarea id="ideal" placeholder="what the product should be like"></textarea></div></div></div>
 
 <div class="step"><h3>2. AI analysis</h3><p class="hint">Press “Request for AI”, paste the text into Claude, ChatGPT or Gemini, then paste the AI’s answer into the field below and press “Parse answer”.</p>
 <div class="no-print"><button class="btn" onclick="copyPrompt()">Request for AI</button><button class="btn alt aiOnly" style="display:none" onclick="aiStep('analysis')">Run via connected AI</button><span id="msg"></span></div>

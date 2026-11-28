@@ -56,19 +56,43 @@ div.q{color:#8a96a3;font-size:12px;font-style:italic;margin-bottom:3px}a.ed{colo
 h3.ln{font-size:15px;color:#1f4e78;margin:14px 0 6px}.mtx{font-size:12.5px;table-layout:fixed}.mtx th:first-child,.mtx td:first-child{width:20%}.mtx td{vertical-align:top}.mtx tr.thr td{background:#fff4e5}.mtx label{cursor:pointer}
 #msg{color:#2e7d32;font-size:12.5px}.bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
 @media print{.nav-global-menu,.top-utility-bar,.no-print{display:none}body{zoom:1}}</style><style>.hid{display:none!important}</style>
+<style id="compact">
+.card{padding:14px 18px!important;margin-bottom:12px!important}
+.card h1{font-size:18px!important;margin:0 0 5px!important}
+.sub{font-size:13.5px!important;line-height:1.42!important;margin:0 0 7px!important}
+.hint{margin-top:0!important;margin-bottom:5px!important;line-height:1.4!important}
+.step{padding:9px 12px!important;margin:0 0 8px!important}
+.step h3,h3.ln{margin-top:6px!important;margin-bottom:3px!important}
+.step textarea{min-height:40px!important}
+.card textarea{min-height:44px}
+#answer,#check,#manAns,#plan,#parts{min-height:70px!important}
+.btn{padding:6px 12px!important;margin:0 5px 5px 0!important}
+.lib{padding:8px 12px!important;margin:0 0 8px!important}
+table.res th,table.res td{padding:5px 8px!important}
+.lm label{margin:5px 0 2px!important}
+</style>
+<style id="layout">
+#inCard{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+#inCard .step{margin:0!important}
+#bestOut{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+#bestOut .step{margin:0!important}
+#bestOut>p{grid-column:1 / -1}
+#stCard .grid{gap:10px}
+@media(max-width:900px){#inCard,#bestOut{grid-template-columns:1fr}}
+</style>
 </head>
 <body><div class="main-wrapper">
 <div class="top-utility-bar"><a href="aristotle_en.html" style="font-weight:600;color:#333;text-decoration:none">Languages ⌵</a></div>
 <div class="brand-title-block"><h1 class="brand-title-text" style="color:#555;font-size:52px;margin:0">МАТРИЦА ТЕХНОЛОГИЙ</h1></div>
 <div style="height:1px;background:#d0d7dd;margin:15px 0 10px"></div>
 <nav class="nav-global-menu">
-<a href="index_ru.html" class="nav-global-link"><span class="main-label">О ПРОЕКТЕ</span><span class="sub-label">автоматизированная система управления</span></a>
-<a href="flowsolve.html" class="nav-global-link"><span class="main-label">FLOWSOLVE</span><span class="sub-label">генератор решений</span></a>
-<a href="aristotle.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">АРИСТОТЕЛЬ</span><span class="sub-label">генератор технологий</span></a>
-<a href="ASUIRGemeniCalculatOptimizer_ru.html" class="nav-global-link"><span class="main-label">АСУИР</span><span class="sub-label">генератор эффективности</span></a>
-<a href="ASUIRServices_ru.html" class="nav-global-link"><span class="main-label">АСУИР — УСЛУГИ</span><span class="sub-label">генератор сверхэффективных услуг</span></a>
-<a href="Catalog_ru.html" class="nav-global-link"><span class="main-label">КАТАЛОГ</span><span class="sub-label">оборудование, модули и продукция</span></a>
-<a href="Help_en.html" class="nav-global-link"><span class="main-label">Help</span><span class="sub-label">справка и формулы</span></a>
+    <a href="index_ru.html" class="nav-global-link"><span class="main-label">О ПРОЕКТЕ</span><span class="sub-label">автоматизированная система управления</span></a>
+    <a href="flowsolve.html" class="nav-global-link"><span class="main-label">FLOWSOLVE</span><span class="sub-label">генератор решений</span></a>
+    <a href="aristotle.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">АРИСТОТЕЛЬ</span><span class="sub-label">генератор технологий</span></a>
+    <a href="ASUIRGemeniCalculatOptimizer_ru.html" class="nav-global-link"><span class="main-label">АСУИР</span><span class="sub-label">генератор производств</span></a>
+    <a href="ASUIRServices_ru.html" class="nav-global-link"><span class="main-label">АСУИР — УСЛУГИ</span><span class="sub-label">генератор услуг</span></a>
+    <a href="Catalog_ru.html" class="nav-global-link"><span class="main-label">КАТАЛОГ</span><span class="sub-label">оборудование, модули, продукция</span></a>
+    <a href="Help_en.html" class="nav-global-link"><span class="main-label">Help</span><span class="sub-label">справка и формулы</span></a>
 </nav>
 <div class="divider"><div class="thin"></div><div class="thick"></div></div>
 
@@ -78,10 +102,10 @@ h3.ln{font-size:15px;color:#1f4e78;margin:14px 0 6px}.mtx{font-size:12.5px;table
 <p class="sub">Технологическая разведка по методике «Сократ» (М. Секора): Аристотель выясняет, на каких технологиях работают конкуренты и в чём их достижения, сравнивает с нашей технологией (если делаем сами) и с помощью технологических манёвров находит, как нивелировать достижения конкурентов — чтобы покупали у нас.</p>
 </div>
 
-<div class="card">
+<div class="card" id="inCard">
 <div class="step"><h3>1. Задача</h3><p class="hint">Изделие или узел, по которому нужно превзойти конкурентов.</p>
 <textarea id="prob" placeholder="Например: создать устройство памяти большой ёмкости при низкой стоимости"></textarea>
-<div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px"><div><label>Конкуренты (если не знаете — ИИ определит)</label><textarea id="comp" placeholder="кто и чем силён"></textarea></div><div><label>Наша технология (если делаем сами; если нет — оставьте пустым)</label><textarea id="own" placeholder="как делаем сейчас, оборудование, люди"></textarea></div><div class="hid"><label>Желаемый результат (необязательно)</label><textarea id="ideal" placeholder="каким должно быть изделие"></textarea></div></div></div>
+<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px"><div><label>Конкуренты (если не знаете — ИИ определит)</label><textarea id="comp" placeholder="кто и чем силён"></textarea></div><div><label>Наша технология (если делаем сами; если нет — оставьте пустым)</label><textarea id="own" placeholder="как делаем сейчас, оборудование, люди"></textarea></div><div class="hid"><label>Желаемый результат (необязательно)</label><textarea id="ideal" placeholder="каким должно быть изделие"></textarea></div></div></div>
 
 <div class="step"><h3>2. Анализ ИИ</h3><p class="hint">Нажмите «Запрос для ИИ», вставьте текст в Claude, ChatGPT или Gemini, затем вставьте ответ ИИ в поле ниже и нажмите «Разобрать ответ».</p>
 <div class="no-print"><button class="btn" onclick="copyPrompt()">Запрос для ИИ</button><button class="btn alt aiOnly" style="display:none" onclick="aiStep('analysis')">Выполнить через подключённый ИИ</button><span id="msg"></span></div>
