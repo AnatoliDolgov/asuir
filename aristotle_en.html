@@ -65,8 +65,8 @@ h3.ln{font-size:15px;color:#1f4e78;margin:14px 0 6px}.mtx{font-size:12.5px;table
 <a href="index.html" class="nav-global-link"><span class="main-label">ABOUT</span><span class="sub-label">automated management system</span></a>
 <a href="flowsolve_en.html" class="nav-global-link"><span class="main-label">FLOWSOLVE</span><span class="sub-label">solution generator</span></a>
 <a href="aristotle_en.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">ARISTOTLE</span><span class="sub-label">technology generator</span></a>
-<a href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">driver manufacturing</span></a>
-<a href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label">ASUIR — SERVICES</span><span class="sub-label">driver services</span></a>
+<a href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">efficiency generator</span></a>
+<a href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label">ASUIR — SERVICES</span><span class="sub-label">driver of ultra-efficient services</span></a>
 <a href="Catalog_en.html" class="nav-global-link"><span class="main-label">CATALOG</span><span class="sub-label">equipment, modules and products</span></a>
 <a href="Help_en.html" class="nav-global-link"><span class="main-label">Help</span><span class="sub-label">reference and formulas</span></a>
 </nav>
@@ -124,11 +124,14 @@ h3.ln{font-size:15px;color:#1f4e78;margin:14px 0 6px}.mtx{font-size:12.5px;table
 </div>
 
 <details class="card no-print" id="aiCard"><summary style="cursor:pointer;font-weight:600;color:#1f4e78">AI connection (optional) — analysis and check with one button, without copying between sites</summary>
-<p class="hint">Access keys (API keys) are stored only in this browser and are sent only directly to Anthropic and OpenAI. Billing is by your key’s plan. If both AIs are connected, one does the analysis and the other the check.</p>
-<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
-<div><label>Anthropic key (Claude)</label><input id="aiAk" type="password" placeholder="sk-ant-…" style="width:100%"><label>Claude model</label><input id="aiAm" style="width:100%"></div>
-<div><label>OpenAI key (ChatGPT)</label><input id="aiOk" type="password" placeholder="sk-…" style="width:100%"><label>ChatGPT model</label><input id="aiOm" style="width:100%"></div></div>
-<label>Analysis is done by</label><select id="aiMain"><option value="anthropic">Claude (check — ChatGPT)</option><option value="openai">ChatGPT (check — Claude)</option></select>
+<p class="hint">One key is enough. The Gemini key is free (aistudio.google.com → Get API key); ChatGPT and Claude keys are pay-as-you-go. Keys are stored only in this browser and sent only directly to Google, OpenAI or Anthropic. On the free tier Google may use requests to improve its products — keep this in mind for confidential developments.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:10px">
+<div><label>Google key (Gemini) — free</label><input id="aiGk" type="password" placeholder="AIza…" style="width:100%"><label>Gemini model for analysis</label><input id="aiGm" style="width:100%"><label>Gemini model for check</label><input id="aiGm2" style="width:100%"></div>
+<div><label>OpenAI key (ChatGPT)</label><input id="aiOk" type="password" placeholder="sk-…" style="width:100%"><label>ChatGPT model</label><input id="aiOm" style="width:100%"></div>
+<div><label>Anthropic key (Claude)</label><input id="aiAk" type="password" placeholder="sk-ant-…" style="width:100%"><label>Claude model</label><input id="aiAm" style="width:100%"></div></div>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><div><label>Analysis is done by</label><select id="aiMain"><option value="gemini">Gemini</option><option value="openai">ChatGPT</option><option value="anthropic">Claude</option></select></div>
+<div><label>Check is done by</label><select id="aiChk"><option value="openai">ChatGPT</option><option value="gemini">Gemini</option><option value="anthropic">Claude</option></select></div></div>
+<label style="font-weight:400;margin-top:6px"><input type="checkbox" id="aiSearch" checked> Gemini: verify competitor information with Google Search</label>
 <div style="margin-top:8px"><button class="btn" onclick="aiSave()">Save connection</button> <span id="aiState" class="m"></span></div>
 </details>
 <div class="card" id="stCard">
@@ -440,23 +443,33 @@ authUI();info();
 // ===== Direct AI connection (keys are stored only in this browser) =====
 const AIK="asuir_ai_keys";
 function aiCfg(){try{return JSON.parse(localStorage.getItem(AIK)||"{}")}catch(e){return{}}}
-function aiSave(){const c={ak:$("#aiAk").value.trim(),am:$("#aiAm").value.trim()||"claude-sonnet-5-5",ok:$("#aiOk").value.trim(),om:$("#aiOm").value.trim()||"gpt-5",main:$("#aiMain").value};try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}aiShow();showNext()}
-function aiShow(){const c=aiCfg();$("#aiAk").value=c.ak||"";$("#aiAm").value=c.am||"claude-sonnet-5-5";$("#aiOk").value=c.ok||"";$("#aiOm").value=c.om||"gpt-5";$("#aiMain").value=c.main||"anthropic";
- const n=(c.ak?1:0)+(c.ok?1:0);$("#aiState").textContent=n===2?"Both AIs connected: analysis — "+(c.main==="openai"?"ChatGPT":"Claude")+", check — "+(c.main==="openai"?"Claude":"ChatGPT")+".":n===1?"One AI connected: it will do both analysis and check (a check by another AI is more reliable).":"AI not connected — steps are done by copying the request."; aiBtns()}
-function aiReady(){const c=aiCfg();return !!(c.ak||c.ok)}
+const AID={gm:"gemini-2.5-flash",gm2:"gemini-2.5-pro",om:"gpt-5",am:"claude-sonnet-5-5"};
+const AIN={gemini:"Gemini",openai:"ChatGPT",anthropic:"Claude"};
+function aiKey(c,p){return p==="gemini"?c.gk:p==="openai"?c.ok:c.ak}
+function aiSave(){const v=id=>$("#"+id).value.trim();const c={gk:v("aiGk"),gm:v("aiGm")||AID.gm,gm2:v("aiGm2")||AID.gm2,ok:v("aiOk"),om:v("aiOm")||AID.om,ak:v("aiAk"),am:v("aiAm")||AID.am,main:$("#aiMain").value,chk:$("#aiChk").value,search:$("#aiSearch").checked};try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}aiShow()}
+function aiShow(){const c=aiCfg();$("#aiGk").value=c.gk||"";$("#aiGm").value=c.gm||AID.gm;$("#aiGm2").value=c.gm2||AID.gm2;$("#aiOk").value=c.ok||"";$("#aiOm").value=c.om||AID.om;$("#aiAk").value=c.ak||"";$("#aiAm").value=c.am||AID.am;$("#aiMain").value=c.main||"gemini";$("#aiChk").value=c.chk||"openai";$("#aiSearch").checked=c.search!==false;
+ if(!aiReady()){$("#aiState").textContent="AI not connected — steps are done by copying the request.";aiBtns();return}
+ const a=aiWho("main"),k=aiWho("check");$("#aiState").textContent="Analysis — "+AIN[a]+", check — "+AIN[k]+(a===k?" (same AI"+(a==="gemini"?", different model":"")+"; a check by another AI is more reliable)":"")+".";aiBtns()}
+function aiReady(){const c=aiCfg();return !!(c.gk||c.ok||c.ak)}
 function aiBtns(){const r=aiReady();document.querySelectorAll(".aiOnly").forEach(b=>b.style.display=r?"":"none")}
-function aiWho(role){const c=aiCfg();const main=c.main==="openai"?"openai":"anthropic";let p=role==="check"?(main==="openai"?"anthropic":"openai"):main;if(p==="anthropic"&&!c.ak)p="openai";if(p==="openai"&&!c.ok)p="anthropic";return p}
-async function aiCall(role,prompt,onTick){const c=aiCfg(),who=aiWho(role);const t0=Date.now();const tk=setInterval(()=>onTick&&onTick(Math.round((Date.now()-t0)/1000),who),1000);
- try{if(who==="anthropic"){const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":c.ak,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:c.am||"claude-sonnet-5-5",max_tokens:32000,messages:[{role:"user",content:prompt}]})});
-   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return{text:(j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join(""),who:"Claude ("+(c.am||"")+")"}}
-  else{const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+c.ok},body:JSON.stringify({model:c.om||"gpt-5",messages:[{role:"user",content:prompt}],max_completion_tokens:32000})});
-   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return{text:(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||"",who:"ChatGPT ("+(c.om||"")+")"}}}
+function aiWho(role){const c=aiCfg();let p=role==="check"?(c.chk||"openai"):(c.main||"gemini");if(!aiKey(c,p)){p=["gemini","openai","anthropic"].find(x=>aiKey(c,x))||p}return p}
+async function aiCall(role,prompt,onTick){const c=aiCfg(),who=aiWho(role==="check"?"check":"main");const t0=Date.now();const tk=setInterval(()=>onTick&&onTick(Math.round((Date.now()-t0)/1000),who),1000);
+ try{if(who==="anthropic"){const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":c.ak,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:c.am||AID.am,max_tokens:32000,messages:[{role:"user",content:prompt}]})});
+   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return{text:(j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join(""),who:"Claude ("+(c.am||AID.am)+")"}}
+  if(who==="openai"){const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+c.ok},body:JSON.stringify({model:c.om||AID.om,messages:[{role:"user",content:prompt}],max_completion_tokens:32000})});
+   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return{text:(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||"",who:"ChatGPT ("+(c.om||AID.om)+")"}}
+  const model=role==="check"&&aiWho("main")==="gemini"?(c.gm2||AID.gm2):(c.gm||AID.gm);
+  const go=async(search)=>{const body={contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:32000}};if(search)body.tools=[{google_search:{}}];
+   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":c.gk},body:JSON.stringify(body)});
+   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));const cd=(j.candidates||[])[0];return((cd&&cd.content&&cd.content.parts)||[]).map(x=>x.text||"").join("")};
+  let text;if(c.search!==false){try{text=await go(true)}catch(e){text=await go(false)}}else text=await go(false);
+  return{text,who:"Gemini ("+model+")"}}
  finally{clearInterval(tk)}}
 // run a step automatically: role, prompt builder, target field, parser
 async function aiStep(kind){const note=t=>{const n=document.getElementById(kind==="check"?"chkMsg":"msg");if(n)n.textContent=t};
  const map={analysis:["main",()=>mkPrompt(),"answer",()=>parseAnswer()],check:["check",()=>mkCheck(),"check",()=>parseCheck()],fix:["main",()=>mkFix(),"answer",()=>parseAnswer()],man:["main",()=>mkMan(window.__kids||[]),"manAns",()=>parseMan()],plan:["main",()=>planPrompt(),"plan",()=>parsePlan()]};
  const m=map[kind];if(!m)return;if(kind==="man"){try{window.__kids=window.stChildBest?await window.stChildBest():[]}catch(e){window.__kids=[]}}const b=document.getElementById("nextAuto");if(b)b.disabled=true;
- try{const res=await aiCall(m[0],m[1](),(s,w)=>note(`AI (${w==="openai"?"ChatGPT":"Claude"}) working… ${s} s. A full answer may take several minutes.`));
+ try{const res=await aiCall(m[0],m[1](),(s,w)=>note(`AI (${AIN[w]||w}) working… ${s} s. A full answer may take several minutes.`));
   let txt=res.text;if(kind==="check"){try{const a=txt.indexOf("{"),z=txt.lastIndexOf("}");const o=JSON.parse(txt.slice(a,z+1));if(!o.reviewer)o.reviewer=res.who;txt=JSON.stringify(o)}catch(e){}}
   document.getElementById(m[2]).value=txt;m[3]();note("✓ Done: "+res.who+". See the result on the page.")}
  catch(e){note("AI error: "+e.message+". Check the key and model name in the “AI connection” section.")}
