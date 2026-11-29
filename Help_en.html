@@ -457,7 +457,7 @@
                         </li>
                     </ul>
                 </li>
-                <li>
+                <li style="display:none">
                     4. Через 2–5 минут ИИ ответит таблицами: оборудование, детали, расходы цеха, цена такого же изделия за границей. Всё вам осталось выбрать тему и заполнить таблицы.
                 </li>
 
@@ -605,6 +605,66 @@
                 <li>Цены в таблице — первые ориентиры. Точные цены видны на странице поставщика по ссылке.</li>
                 <li>Пока линия не сохранена в базу, выбранные ссылки и цены хранятся только в этом браузере. На другом компьютере или телефоне их не будет.</li>
             </ul>
+            <!-- ДОБАВЛЕНО 28.11.2026: справка по Каталогу, FlowSolve и Аристотелю -->
+            <h2><b>🏛 Каталог: оборудование, модули, продукция</b></h2>
+            <p>Каталог собирает все готовые линии из генератора АСУИР в одну таблицу. Каждая строка — связка: <b>оборудование + модуль + продукция</b>. Одно и то же оборудование с разными модулями выпускает разные изделия; одно изделие можно сделать на разном оборудовании.</p>
+            <h3>Как пользоваться</h3>
+            <ol>
+                <li>Откройте вкладку <b>«Каталог»</b> в верхнем меню сайта.</li>
+                <li>Выберите, с чего начать, — одна из трёх кнопок над таблицей:
+                    <ul>
+                        <li><b>«Оборудование → Продукция → Модули»</b> — у вас уже есть оборудование, и вы хотите знать, что ещё на нём выпускать;</li>
+                        <li><b>«Продукция → Модули → Оборудование»</b> — вы знаете, что хотите выпускать, и ищете, на чём;</li>
+                        <li><b>«Модули → Оборудование → Продукция»</b> — смотрите, где ещё пригодится модуль.</li>
+                    </ul>
+                </li>
+                <li>Нажмите название в таблице — останутся только связки с ним. Чтобы вернуться ко всей таблице, нажмите «показать все».</li>
+                <li>Стрелка <b>↗</b> открывает эту линию в генераторе АСУИР с полным расчётом.</li>
+            </ol>
+            <h3>Что ещё есть над таблицей</h3>
+            <ul>
+                <li><b>Поле поиска</b> — найти линию по названию.</li>
+                <li><b>Режим расчёта</b> — основной режим; страна с низкими издержками; дорогая страна (США). Таблица сразу пересчитывается.</li>
+                <li><b>Сортировка</b> — по прибыли в месяц, по тому, хватает ли оборудования, по наибольшей зарплате или по числу работников.</li>
+            </ul>
+            <p>Колонка <b>«Хватает ли оборудования»</b>: «хватает» — линия обеспечивает зарплату $10 000 на работника; «нужен больший выпуск: роботы / автоматизация» — нужна более быстрая машина или роботы.</p>
+
+            <h2><b>🏛 FlowSolve — генератор решений</b></h2>
+            <p>FlowSolve решает любую задачу по методу рекурсивного приближения: <b>Идеал → Опции → Рекурсивное уточнение</b>. Вы описываете проблему — ИИ находит варианты решения.</p>
+            <h3>Как пользоваться</h3>
+            <ol>
+                <li>В поле <b>«1. Проблема»</b> напишите, что нужно решить.</li>
+                <li>В поле <b>«2. Что влияет»</b> перечислите, что действует на результат, — по одному на строку. Можно оставить пустым: ИИ определит сам.</li>
+                <li>Нажмите <b>«Запрос для ИИ»</b>, вставьте текст в ChatGPT, Gemini или Claude, а ответ ИИ — в поле ниже, и нажмите <b>«Разобрать ответ»</b>. Если ИИ подключён, достаточно кнопки <b>«Выполнить через подключённый ИИ»</b>.</li>
+                <li>В разделе <b>«3. Вывод: варианты решения»</b> появятся 2–4 варианта. Первый — основной.</li>
+            </ol>
+            <h3>Что делает ИИ</h3>
+            <ul>
+                <li>уточняет задачу до сути;</li>
+                <li>формулирует идеальное решение — такое, которое достигается, даже если кто-то нарушает правила;</li>
+                <li>разбирает, что влияет на результат, чем можно управлять и что уже есть;</li>
+                <li>строит решение от того, что уже есть, с наименьшими изменениями, и проверяет его на худший случай.</li>
+            </ul>
+            <p>Как получено решение, видно в свёрнутом блоке «Как получено решение (для специалиста)».</p>
+            <p><b>Куда дальше.</b> Если решение делается имеющимися средствами — кнопка ведёт в генератор АСУИР. Если нужна новая технология — в «Аристотель».</p>
+            <p><b>Пример.</b> Пешеход и машина не должны одновременно оказаться на переходе. Решение: датчик скорости в светофоре видит, что машина не успеет остановиться, и включает пешеходу красный.</p>
+
+            <h2><b>🏛 Аристотель — генератор технологий</b></h2>
+            <p>Аристотель показывает, на каких технологиях работают конкуренты, и как обойти их достижения, чтобы покупали ваше изделие.</p>
+            <h3>Как пользоваться</h3>
+            <ol>
+                <li>В разделе <b>«1. Задача»</b> опишите, что вы хотите делать. Конкурентов и свою технологию можно не указывать — ИИ определит сам.</li>
+                <li>Нажмите <b>«Запрос для ИИ»</b>, вставьте текст в ИИ, его ответ — обратно, и нажмите <b>«Разобрать ответ»</b>.</li>
+                <li>Раздел <b>«3. На каких технологиях работают конкуренты»</b> — таблица: технология, кто её использует, сильные и слабые стороны, источники.</li>
+                <li>Раздел <b>«4. Как нивелировать достижения конкурентов»</b> — что делать, чтобы обойти конкурента.</li>
+            </ol>
+            <p><b>Принцип.</b> Если деталь делаете не вы — смотрите, кто и как её делает, и выбирайте лучший вариант. Если делаете вы — сравнивайте свою технологию с технологией конкурента и меняйте свою, чтобы уйти в отрыв.</p>
+            <p><b>Проверка.</b> Ответ одного ИИ можно проверить другим: «Запрос на проверку» → ответ второго ИИ → «Разобрать проверку».</p>
+            <p><b>Хранилище.</b> Задачу и решение можно сохранить у себя или опубликовать для всех; вход — через аккаунт Google. Сложную задачу можно разложить на составляющие и решать каждую отдельно.</p>
+
+            <h2><b>🏛 Подключение ИИ (необязательно)</b></h2>
+            <p>Без подключения всё работает через копирование: запрос — в любой бесплатный ИИ, ответ — обратно. Чтобы не копировать, вставьте в блоке <b>«Подключение ИИ (необязательно)»</b> на странице «Аристотеля» свой ключ. Ключ Google (Gemini) бесплатный: его выдаёт сайт aistudio.google.com. Ключ хранится только в вашем браузере и действует и в FlowSolve.</p>
+
             <!-- БЛОК ПРЕДУПРЕЖДЕНИЯ -->
             <div class="platform-mission" style="background-color: #f0fdf4; border-left: 5px solid var(--primary-blue); margin-top: 30px;">
                 <h3 style="color: var(--primary-blue); font-size: 16px; margin-bottom: 12px;">⚠️ Внимание! АСУИР — не средство получения сверхдоходов "из воздуха", а инструмент, показывающий КАК ИМЕННО это сделать математически – делай как я!</h3>
@@ -830,6 +890,66 @@
                 <li>Prices in the table are first estimates. Exact prices are on the supplier's page behind the link.</li>
                 <li>Until the line is saved to the database, the chosen links and prices are kept only in this browser. They will not be on another computer or phone.</li>
             </ul>
+            <!-- ADDED 2026-11-28: help for Catalog, FlowSolve and Aristotle -->
+            <h2><b>🏛 Catalog: equipment, modules, products</b></h2>
+            <p>The Catalog puts all ready lines from the ASUIR generator into one table. Each row is a set: <b>equipment + module + product</b>. The same equipment with different modules makes different products; one product can be made on different equipment.</p>
+            <h3>How to use it</h3>
+            <ol>
+                <li>Open <b>"Catalog"</b> in the top menu of the site.</li>
+                <li>Choose where to start — one of the three buttons above the table:
+                    <ul>
+                        <li><b>"Equipment → Products → Modules"</b> — you already have equipment and want to know what else it can make;</li>
+                        <li><b>"Products → Modules → Equipment"</b> — you know what you want to make and look for what to make it on;</li>
+                        <li><b>"Modules → Equipment → Products"</b> — you see where else a module can be used.</li>
+                    </ul>
+                </li>
+                <li>Click a name in the table — only the sets with it remain. To return to the whole table, click "show all".</li>
+                <li>The <b>↗</b> arrow opens the line in the ASUIR generator with the full calculation.</li>
+            </ol>
+            <h3>What else is above the table</h3>
+            <ul>
+                <li><b>Search field</b> — find a line by name.</li>
+                <li><b>Calculation mode</b> — main mode; low-cost country; high-cost country (USA). The table is recalculated at once.</li>
+                <li><b>Sorting</b> — by profit per month, by whether the equipment is enough, by the highest wage or by the number of workers.</li>
+            </ul>
+            <p>The <b>"Is the equipment enough"</b> column: "enough" — the line provides a $10,000 wage per worker; "more output needed: robots / automation" — a faster machine or robots are needed.</p>
+
+            <h2><b>🏛 FlowSolve — solution generator</b></h2>
+            <p>FlowSolve solves any problem by recursive approximation: <b>Ideal → Options → Recursive refinement</b>. You describe the problem — the AI finds solution options.</p>
+            <h3>How to use it</h3>
+            <ol>
+                <li>In the field <b>"1. Problem"</b> write what needs to be solved.</li>
+                <li>In the field <b>"2. What affects it"</b> list what acts on the result, one per line. You may leave it empty: the AI will find it.</li>
+                <li>Click <b>"Request for AI"</b>, paste the text into ChatGPT, Gemini or Claude, paste the AI's answer into the field below and click <b>"Parse answer"</b>. If an AI is connected, one button is enough: <b>"Run via connected AI"</b>.</li>
+                <li>Section <b>"3. Conclusion: solution options"</b> shows 2–4 options. The first one is the main one.</li>
+            </ol>
+            <h3>What the AI does</h3>
+            <ul>
+                <li>narrows the problem down to its essence;</li>
+                <li>states the ideal solution — one that works even if someone breaks the rules;</li>
+                <li>sorts out what affects the result, what can be controlled and what already exists;</li>
+                <li>builds the solution from what already exists, with the fewest changes, and checks it against the worst case.</li>
+            </ul>
+            <p>How the solution was obtained is shown in the collapsed block "How the solution was obtained (for the specialist)".</p>
+            <p><b>Next step.</b> If the solution uses existing means, a button leads to the ASUIR generator. If a new technology is needed, it leads to Aristotle.</p>
+            <p><b>Example.</b> A pedestrian and a car must not be on the crossing at the same time. Solution: a speed sensor in the traffic light sees that the car cannot stop in time and turns the light red for the pedestrian.</p>
+
+            <h2><b>🏛 Aristotle — technology generator</b></h2>
+            <p>Aristotle shows which technologies competitors work on and how to get around their achievements so that buyers choose your product.</p>
+            <h3>How to use it</h3>
+            <ol>
+                <li>In section <b>"1. Task"</b> describe what you want to make. You may leave competitors and your own technology empty — the AI will find them.</li>
+                <li>Click <b>"Request for AI"</b>, paste the text into an AI, paste its answer back and click <b>"Parse answer"</b>.</li>
+                <li>Section <b>"3. Which technologies competitors use"</b> is a table: the technology, who uses it, strengths and weaknesses, sources.</li>
+                <li>Section <b>"4. How to neutralize the competitors’ achievements"</b> shows what to do to get ahead of the competitor.</li>
+            </ol>
+            <p><b>The principle.</b> If you do not make a part yourself, see who makes it and how, and choose the best option. If you make it, compare your technology with the competitor's and change yours to pull ahead.</p>
+            <p><b>Check.</b> One AI's answer can be checked by another: "Request for check" → the second AI's answer → "Parse check".</p>
+            <p><b>Storage.</b> A task and its solution can be kept for yourself or published for everyone; sign-in is with a Google account. A complex task can be split into parts, and each part solved separately.</p>
+
+            <h2><b>🏛 Connecting an AI (optional)</b></h2>
+            <p>Without a connection everything works by copying: the request goes to any free AI, the answer comes back. To skip copying, enter your key in the <b>"AI connection (optional)"</b> block on the Aristotle page. The Google (Gemini) key is free: it is issued at aistudio.google.com. The key is kept only in your browser and also works in FlowSolve.</p>
+
             <!-- БЛОК ПРЕДУПРЕЖДЕНИЯ -->
             <div class="platform-mission" style="background-color: #f0fdf4; border-left: 5px solid var(--primary-blue); margin-top: 30px;">
                 <h3 style="color: var(--primary-blue); font-size: 16px; margin-bottom: 12px;">
