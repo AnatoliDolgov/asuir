@@ -98,11 +98,11 @@ table.res th,table.res td{padding:5px 8px!important}
 .steps .step:has(#levels){grid-column:1 / -1}
 #levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#levels .lv{margin:0!important}
 .steps .step:has(#lever){grid-column:1 / -1}
-.steps .step:has(#sol){grid-column:span 2}
+.steps .step:has(#sol){grid-column:1 / -1}
 .steps .step:last-child{grid-column:1 / -1}
 @media(max-width:900px){.intro2,.steps,#levels{grid-template-columns:1fr}.steps .step{grid-column:auto!important}}
 </style>
-</head>
+<style id="fs3">.fsin{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fsin .step{margin:0!important}.fsin textarea{min-height:90px!important}@media(max-width:900px){.fsin{grid-template-columns:1fr}}</style></head>
 <body><div class="main-wrapper">
 <div class="top-utility-bar"><a href="flowsolve.html" style="cursor:pointer;font-weight:600;color:#333;text-decoration:none">Languages ⌵</a></div>
 <div class="brand-title-block"><h1 class="brand-title-text" style="color:#555;font-size:52px;margin:0">TECHNOLOGY MATRIX</h1></div>
@@ -119,100 +119,88 @@ table.res th,table.res td{padding:5px 8px!important}
 <div class="divider"><div class="thin"></div><div class="thick"></div></div>
 
 <div class="card">
-<h1>FlowSolve — a recursive problem-solving method</h1>
-<div class="intro2"><div>
-<p class="sub">FlowSolve is a problem-solving method the author has applied in practice for about 45 years: problem → ideal solution → the path to it; where needed, the solution found becomes a new problem with its own ideal solution. It differs from enumeration in that a branch is chosen before it is unfolded: first one establishes what affects the event, which factors are controllable and which already exist as means; the lever lies where these meet. A standard problem is then solved within three levels.</p>
-<p class="sub">In the ASUIR system FlowSolve is the first link. A problem that existing means can solve goes to the efficiency generator; a problem that needs new technology goes to the technology generator “Aristotle” (in development) and then to the efficiency generator.</p>
-</div><div><h2 style="font-size:16px;color:#1f4e78;margin:18px 0 6px">Branch selection rules</h2>
-<ol class="crit"><li>An existing means is not discarded on a general feature: first check whether a small refinement makes it reach the ideal solution.</li><li>If a participant is uncontrollable, act through a controllable participant.</li><li>Of the branches leading to the ideal solution, choose the one requiring the least change.</li></ol>
-<p class="note">Not allowed: going down the tree without an influence table; listing every possible branch “for completeness”; turning to new or expensive technology when refining what already exists is enough.</p>
-</div></div>
+<h1>FlowSolve — solution generator</h1>
+<p class="sub">Describe the problem and what affects it — the AI will find solution options.</p>
+<div class="no-print" style="margin:0 0 10px"><button class="btn alt" onclick="loadExample()">Example: crossing</button><button class="btn alt" onclick="clearAll()">Clear</button> <span id="saved" class="m"></span></div>
+<div class="fsin">
+<div class="step"><h3>1. Problem</h3><p class="hint">What needs to be solved.</p><textarea id="task"></textarea></div>
+<div class="step"><h3>2. What affects it</h3><p class="hint">Events and factors — one per line. May be left empty: the AI will identify them.</p><textarea id="factors"></textarea></div>
+</div>
+<div class="no-print" style="margin-top:10px"><button class="btn" onclick="copyPrompt()">Request for AI</button><button class="btn alt aiOnly" style="display:none" onclick="runAI()">Run via connected AI</button> <span id="msg" class="ok"></span></div>
+<p class="hint no-print" style="margin-top:4px;font-size:13px;color:#666">Press “Request for AI”, paste the text into ChatGPT, Gemini or Claude, and paste the answer into the field below.</p>
+<textarea id="answer" class="no-print" placeholder="Paste the AI's answer here" style="width:100%;min-height:60px;border:1px solid #d0d7dd;border-radius:4px;padding:8px;font:inherit;font-size:13px"></textarea>
+<div class="no-print"><button class="btn" onclick="parseAnswer()">Parse answer</button></div>
 </div>
 
-<div class="card">
-<h1>Solution template</h1>
-<p class="sub">Fill in the steps in order; the influence table comes before any branch is chosen. Rows where a factor is controllable and already exists as a means are highlighted in green: these are lever candidates. Saved problems are kept only in this browser.</p>
-<div class="no-print" style="margin:0 0 12px">
-<button class="btn alt" onclick="loadExample()">Load the example: crossing</button>
-<button class="btn alt" onclick="clearAll()">Clear</button>
-<span id="saved" class="m"></span>
-</div>
-<div class="steps">
-<div class="step"><h3>0. Problem</h3><p class="hint">How the problem was first stated.</p><textarea id="task"></textarea></div>
-<div class="step"><h3>1. Exact statement</h3><p class="hint">What precisely is prohibited or required. Narrow it to the essence: for example, what is prohibited is not paths crossing, but a real simultaneous crossing.</p><textarea id="stmt"></textarea></div>
-<div class="step"><h3>2. Ideal solution</h3><p class="hint">A result achieved regardless of uncontrollable participants and chance.</p><textarea id="ideal"></textarea></div>
-<div class="step"><h3>3. Influence table</h3><p class="hint">Everything that affects the event. For each factor: is it controllable, and does it already exist as a means? Filled in before a branch is chosen.</p>
-<div class="wrap"><table id="infl"><thead><tr><th>What affects</th><th style="width:150px">Controllable?</th><th style="width:150px">Already exists as a means?</th><th style="width:30px"></th></tr></thead><tbody></tbody></table></div>
-<button class="btn alt no-print" style="margin-top:8px" onclick="addRow()">+ row</button></div>
-<div class="step"><h3>4. Lever</h3><p class="hint">A factor that is controllable and already exists. If there is none, the factor needing the smallest addition.</p><input type="text" id="lever"> <button class="btn alt no-print" style="margin-top:6px" onclick="pickLever()">Take from the table</button></div>
-<div class="step"><h3>5. One branch — no deeper than three levels</h3><p class="hint">From the lever to the ideal solution. At each level: the problem, its ideal solution and one sentence on why this branch was chosen. A second branch is opened only if the first does not reach the ideal solution.</p><div id="levels"></div></div>
-<div class="step"><h3>6. Check</h3><p class="hint">Is the ideal solution reached under the worst behaviour of the uncontrollable participants?</p><textarea id="check"></textarea></div>
-<div class="step"><h3>7. Solution</h3><p class="hint">In one sentence.</p><textarea id="sol"></textarea></div>
-<div class="step"><h3>8. Next step</h3><p class="hint">If existing means solve the problem — select those means and calculate them in the efficiency generator. If new technology is needed — the technology generator “Aristotle”: advantage over competitors, then on to the efficiency generator.</p><a class="btn" id="goGen" href="ASUIRGeminiCalculationModule_en.html">Solved by simple means → efficiency generator</a> <a class="btn alt" href="#" onclick="goAr();return false">New technology needed → Aristotle</a></div>
-</div>
-<div class="no-print">
-<button class="btn" onclick="drawTree()">Build the tree</button>
-<button class="btn" onclick="copyPrompt()">Copy the request for AI</button>
-<button class="btn alt" onclick="saveCase()">Save in browser</button>
-<button class="btn alt" onclick="window.print()">Print / PDF</button>
-<span id="msg" class="ok"></span>
-</div>
-<p class="note no-print">“Copy the request for AI” copies the problem together with the rules of the method. Paste it into Claude, ChatGPT or Gemini — the answer comes back in the form of this template. A person checks the branch the AI proposes: AI tends to enumerate branches rather than choose them.</p>
+<div class="card" id="outCard" style="display:none">
+<h1>3. Conclusion: solution options</h1>
+<div id="vars"></div>
+<div class="no-print" style="margin-top:10px"><a class="btn" href="ASUIRGeminiCalculationModule_en.html">Solvable with existing means → efficiency generator</a> <a class="btn alt" href="#" onclick="goAr();return false">New technology needed → Aristotle</a></div>
+<div class="no-print" style="margin-top:6px"><button class="btn alt" onclick="saveCase()">Save in browser</button><button class="btn alt" onclick="window.print()">Print / PDF</button></div>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;color:#1f4e78">How the solution was obtained (for the specialist)</summary><div id="detail" style="margin-top:8px"></div></details>
 </div>
 
-<div class="card" id="treeCard" style="display:none">
-<h1>Solution tree</h1>
-<div id="tree" class="tree"></div>
-</div>
-
-<div class="card">
-<h1>Label library</h1>
-<p class="sub">Solved problems in template form. Before solving a new problem, check whether one of them has the same statement.</p>
-<div id="lib"></div>
-</div>
-
+<details class="card"><summary style="cursor:pointer;font-weight:600;color:#1f4e78;font-size:16px">Examples of solved problems</summary><div id="lib" style="margin-top:8px"></div></details>
 <footer>© Anatoli Dolgov, Los Angeles, California, USA. Free Use for Humanity.<br>Developed with technical support from the AI assistant Claude (Anthropic).<br>Code — <a href="https://opensource.org/licenses/MIT" target="_blank" style="color:#6c7a8a;">MIT License</a>, texts and methodology — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color:#6c7a8a;">CC BY 4.0</a>.<br><a href="/privacy.html" style="color:#6c7a8a;">Privacy Policy</a></footer>
 </div>
 <script>
-const L={"lang": "en", "ar": "aristotle.html", "level": "Level", "optional": "(if needed)", "lvP": "Problem", "lvI": "Ideal solution", "lvW": "Why this branch", "yes": "yes", "no": "no", "part": "partly", "del": "Delete", "noLever": "The table has no factor that is controllable and already exists as a means", "needTask": "Fill in the problem or the statement first", "nProblem": "Problem", "nIdeal": "Ideal solution", "nLever": "Lever", "nWhy": "Why this branch", "nSol": "Solution", "nCheck": "Check", "copied": "Request copied — paste it into the AI", "copyFail": "Could not copy", "savedOk": "Saved in this browser", "saveFail": "The browser did not allow saving", "mine": "My problems", "taskPh": "[your problem]", "prompt": "Solve this problem with the FlowSolve method (author: A. Dolgov). Rule: do NOT enumerate branches. First find the lever, then follow ONE branch, no deeper than 3 levels.\n\nOrder (do not skip or reorder steps):\n1. Exact statement: what precisely is prohibited or required; narrow it to the essence.\n2. Ideal solution: a result achieved regardless of uncontrollable participants and chance.\n3. Influence table — BEFORE any branching: everything that affects the event; for each, whether it is controllable and whether it already exists as a means.\n4. Lever: the factor where \"controllable\" and \"already exists\" meet. If there is none, the one that needs the smallest addition.\n5. One branch from the lever to the ideal solution, no deeper than 3 levels; at each level the problem, its ideal solution and one sentence on why this branch was chosen. Open a second branch only if the first does not reach the ideal solution.\n6. Check: is the ideal solution reached under the worst behaviour of the uncontrollable participants?\n7. Solution in one sentence.\n\nBranch selection criteria:\n— do not discard an existing means on a general feature; first check whether a small refinement makes it reach the ideal solution;\n— if a participant is uncontrollable, act through a controllable one;\n— of the branches that lead to the ideal solution, take the one needing the least change.\nProhibited: going down the tree without an influence table; listing all branches \"for completeness\"; turning to new or expensive technology when refining what exists is enough.\n\nExample (label \"Crossing\"): statement — a real simultaneous crossing of a car and a pedestrian is prohibited; ideal solution — no collision whatever the driver's state; influence table: driver — uncontrollable, car — partly, pedestrian — controllable, traffic light — controllable and already exists; lever — the traffic light acting on the pedestrian; solution — a speed sensor in the traffic light judges whether the approaching car will cross; if so, the pedestrian gets red. Typical AI error: discarding the traffic light as \"informing the driver\" without checking that it also controls the pedestrian.\n\nAnswer strictly in this form:\nSTATEMENT: ...\nIDEAL SOLUTION: ...\nINFLUENCE TABLE:\n| What affects | Controllable? | Already exists as a means? |\nLEVER: ... (why)\nBRANCH:\n  Level 1: problem → ideal solution → why this branch\n  Level 2: ...\n  Level 3: ... (if needed)\nCHECK: ...\nSOLUTION: ...\n\nProblem: {{TASK}}", "example": {"task": "Prevent a collision between a pedestrian and a car at a crossing where their paths meet at 90°", "stmt": "A real simultaneous crossing of a car and a pedestrian is prohibited", "ideal": "No collision whatever the driver's state (drunk, on drugs, distracted)", "infl": [{"f": "Driver", "c": "no", "e": "no"}, {"f": "Car (braking systems)", "c": "part", "e": "part"}, {"f": "Pedestrian", "c": "yes", "e": "no"}, {"f": "Traffic light", "c": "yes", "e": "yes"}], "lever": "The traffic light — it acts on the pedestrian, who is controllable", "lv": [{"p": "How to rule out a collision if the driver is uncontrollable?", "i": "Act through the controllable participant — the pedestrian — with the existing traffic light", "w": "The traffic light already exists and controls the pedestrian; neither the driver nor the car gives a guarantee"}, {"p": "How can the traffic light tell that the car will not stop?", "i": "The traffic light itself judges whether the approaching car will cross", "w": "The smallest addition to an existing means — one sensor"}, {}], "check": "Yes: even with a drunk driver the pedestrian does not step out — the light is red for them while the car may cross", "sol": "A speed sensor in the traffic light judges whether the approaching car will cross; if so, the pedestrian gets red"}, "lib": "<div class=\"lib\"><h4>Label 1. Crossing</h4>\n<p><b>Statement:</b> a real simultaneous crossing of a car and a pedestrian whose paths meet at 90° is prohibited.<br><b>Ideal solution:</b> no collision whatever the driver's state.</p>\n<table><tr><th>What affects</th><th>Controllable?</th><th>Already exists as a means?</th></tr><tr><td>Driver</td><td>no</td><td>—</td></tr><tr><td>Car</td><td>only if it has the system</td><td>not in every car</td></tr><tr><td>Pedestrian</td><td>yes, obeys the signal</td><td>—</td></tr><tr><td><b>Traffic light</b></td><td><b>yes</b></td><td><b>yes</b></td></tr></table>\n<p><b>Lever:</b> the traffic light acting on the pedestrian.<br><b>Solution:</b> a speed sensor in the traffic light judges whether the approaching car will cross; if so, the pedestrian gets red.<br><b>Why other branches are worse:</b> “help the driver” (signals, automatic braking, car-to-road links) depends on the driver or on a particular car's equipment; “stop the car physically” (barriers, grade-separated crossings) is costly and excessive.<br><b>Typical AI error:</b> the traffic light is discarded as “informing the driver” without checking that it also controls the pedestrian.</p>\n<button class=\"btn alt no-print\" onclick=\"loadExample()\">Open in the template</button></div>"};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-const KEY="asuir_flowsolve_"+L.lang;
-function lvHtml(i){return `<div class="lv"><b>${L.level} ${i+1}${i===2?" "+L.optional:""}</b><label>${L.lvP}</label><textarea id="lp${i}"></textarea><label>${L.lvI}</label><textarea id="li${i}"></textarea><label>${L.lvW}</label><textarea id="lw${i}"></textarea></div>`}
-$("#levels").innerHTML=[0,1,2].map(lvHtml).join("");
-function yn(v){return `<option value="yes"${v==="yes"?" selected":""}>${L.yes}</option><option value="no"${v==="no"?" selected":""}>${L.no}</option><option value="part"${v==="part"?" selected":""}>${L.part}</option>`}
-function addRow(f,c,e){const tr=document.createElement("tr");tr.innerHTML=`<td><input value="${esc(f||"")}"></td><td><select>${yn(c||"no")}</select></td><td><select>${yn(e||"no")}</select></td><td><button class="del" title="${L.del}">✕</button></td>`;
- tr.querySelector(".del").onclick=()=>{tr.remove();mark()};tr.querySelectorAll("select").forEach(s=>s.onchange=mark);$("#infl tbody").appendChild(tr);mark()}
-function rows(){return [...document.querySelectorAll("#infl tbody tr")].map(tr=>({f:tr.querySelector("input").value.trim(),c:tr.querySelectorAll("select")[0].value,e:tr.querySelectorAll("select")[1].value}))}
-function mark(){document.querySelectorAll("#infl tbody tr").forEach(tr=>{const s=tr.querySelectorAll("select");tr.classList.toggle("lever",s[0].value==="yes"&&s[1].value==="yes")})}
-function pickLever(){const r=rows().filter(x=>x.f&&x.c==="yes"&&x.e==="yes");$("#lever").value=r.length?r.map(x=>x.f).join("; "):"";msg(r.length?"":L.noLever)}
-function state(){return {task:$("#task").value,stmt:$("#stmt").value,ideal:$("#ideal").value,infl:rows(),lever:$("#lever").value,lv:[0,1,2].map(i=>({p:$("#lp"+i).value,i:$("#li"+i).value,w:$("#lw"+i).value})),check:$("#check").value,sol:$("#sol").value}}
-function setState(s){s=s||{};$("#task").value=s.task||"";$("#stmt").value=s.stmt||"";$("#ideal").value=s.ideal||"";$("#infl tbody").innerHTML="";(s.infl&&s.infl.length?s.infl:[{},{},{}]).forEach(r=>addRow(r.f,r.c,r.e));$("#lever").value=s.lever||"";
- [0,1,2].forEach(i=>{const v=(s.lv||[])[i]||{};$("#lp"+i).value=v.p||"";$("#li"+i).value=v.i||"";$("#lw"+i).value=v.w||""});$("#check").value=s.check||"";$("#sol").value=s.sol||""}
-function msg(t){$("#msg").textContent=t||"";if(t)setTimeout(()=>{if($("#msg").textContent===t)$("#msg").textContent=""},4000)}
-function loadExample(){setState(L.example);drawTree();window.scrollTo({top:$("#task").offsetTop-80,behavior:"smooth"})}
-function clearAll(){setState({});$("#treeCard").style.display="none"}
-function drawTree(){const s=state(),out=[];const ar='<div class="ar"></div>';
- if(!s.task.trim()&&!s.stmt.trim()){msg(L.needTask);return}
- out.push(`<div class="nd pr"><span class="k">${L.nProblem}</span>${esc(s.stmt||s.task)}</div>`);
- if(s.ideal.trim())out.push(ar,`<div class="nd id"><span class="k">${L.nIdeal}</span>${esc(s.ideal)}</div>`);
- if(s.lever.trim())out.push(`<div class="why"><b>${L.nLever}:</b> ${esc(s.lever)}</div>`);
- s.lv.forEach((v,i)=>{if(!(v.p.trim()||v.i.trim()))return;out.push(ar,`<div class="lvtag">${L.level} ${i+1}</div>`);
-  if(v.p.trim())out.push(`<div class="nd pr"><span class="k">${L.nProblem}</span>${esc(v.p)}</div>`);
-  if(v.i.trim())out.push(ar,`<div class="nd id"><span class="k">${L.nIdeal}</span>${esc(v.i)}</div>`);
-  if(v.w.trim())out.push(`<div class="why"><b>${L.nWhy}:</b> ${esc(v.w)}</div>`)});
- if(s.sol.trim())out.push(ar,`<div class="nd sol"><span class="k">${L.nSol}</span>${esc(s.sol)}</div>`);
- if(s.check.trim())out.push(`<div class="why"><b>${L.nCheck}:</b> ${esc(s.check)}</div>`);
- $("#tree").innerHTML=out.join("");$("#treeCard").style.display="block";$("#treeCard").scrollIntoView({behavior:"smooth"})}
-function mkPrompt(){const t=$("#task").value.trim()||$("#stmt").value.trim();return L.prompt.replace("{{TASK}}",t||L.taskPh)}
-async function copyPrompt(){const p=mkPrompt();try{await navigator.clipboard.writeText(p);msg(L.copied)}catch(e){const ta=document.createElement("textarea");ta.value=p;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");msg(L.copied)}catch(_){msg(L.copyFail)}ta.remove()}}
-function getSaved(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
-function putSaved(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
-function saveCase(){const s=state();if(!s.task.trim()&&!s.stmt.trim()){msg(L.needTask);return}const a=getSaved().filter(x=>x.task!==s.task);a.unshift(s);msg(putSaved(a.slice(0,30))?L.savedOk:L.saveFail);showSaved()}
-function showSaved(){const a=getSaved();$("#saved").innerHTML=a.length?L.mine+": "+a.map((x,i)=>`<a href="#" data-i="${i}">${esc((x.task||x.stmt).slice(0,40))}</a> <a href="#" data-d="${i}" title="${L.del}" style="color:#b12704">✕</a>`).join(" · "):""}
-$("#saved").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const s=getSaved();if(a.dataset.i!=null){setState(s[+a.dataset.i]);drawTree()}else if(a.dataset.d!=null){s.splice(+a.dataset.d,1);putSaved(s);showSaved()}};
-function goAr(){const s=state();location.href=L.ar+'?prob='+encodeURIComponent(s.stmt||s.task)+'&ideal='+encodeURIComponent(s.ideal)}
+const L={"h1": "FlowSolve — solution generator", "sub": "Describe the problem and what affects it — the AI will find solution options.", "s1": "1. Problem", "h1hint": "What needs to be solved.", "s2": "2. What affects it", "h2hint": "Events and factors — one per line. May be left empty: the AI will identify them.", "bReq": "Request for AI", "bAuto": "Run via connected AI", "bEx": "Example: crossing", "bClr": "Clear", "ansPh": "Paste the AI's answer here", "bParse": "Parse answer", "reqHint": "Press “Request for AI”, paste the text into ChatGPT, Gemini or Claude, and paste the answer into the field below.", "s3": "3. Conclusion: solution options", "main": "main", "means": "Means", "gGen": "Solvable with existing means → efficiency generator", "gAr": "New technology needed → Aristotle", "det": "How the solution was obtained (for the specialist)", "dStmt": "Exact statement", "dIdeal": "Ideal solution", "dFact": "What affects", "dCtl": "Controllable?", "dEx": "Already exists?", "dLever": "Basis of the solution (what already exists and can be controlled)", "dBranch": "Path to the solution", "dP": "What hinders", "dI": "How it should be", "dW": "Why this path", "dCheck": "Check", "bSave": "Save in browser", "bPrint": "Print / PDF", "mine": "My tasks", "delx": "Delete", "lib": "<div class=\"lib\"><h4>Label 1. Crossing</h4>\n<p><b>Statement:</b> a real simultaneous crossing of a car and a pedestrian whose paths meet at 90° is prohibited.<br><b>Ideal solution:</b> no collision whatever the driver's state.</p>\n<table><tr><th>What affects</th><th>Controllable?</th><th>Already exists as a means?</th></tr><tr><td>Driver</td><td>no</td><td>—</td></tr><tr><td>Car</td><td>only if it has the system</td><td>not in every car</td></tr><tr><td>Pedestrian</td><td>yes, obeys the signal</td><td>—</td></tr><tr><td><b>Traffic light</b></td><td><b>yes</b></td><td><b>yes</b></td></tr></table>\n<p><b>Lever:</b> the traffic light acting on the pedestrian.<br><b>Solution:</b> a speed sensor in the traffic light judges whether the approaching car will cross; if so, the pedestrian gets red.<br><b>Why other branches are worse:</b> “help the driver” (signals, automatic braking, car-to-road links) depends on the driver or on a particular car's equipment; “stop the car physically” (barriers, grade-separated crossings) is costly and excessive.<br><b>Typical AI error:</b> the traffic light is discarded as “informing the driver” without checking that it also controls the pedestrian.</p>\n<button class=\"btn alt no-print\" onclick=\"loadExample()\">Open in the template</button></div>", "copied": "Request copied — paste it into the AI", "copyFail": "Could not copy", "need": "Describe the problem first", "bad": "The answer cannot be read as JSON — ask the AI to answer as one JSON block", "savedOk": "Saved in this browser", "saveFail": "The browser did not allow saving", "work": "AI working…", "done": "Done", "err": "AI error", "gen": "ASUIRGeminiCalculationModule_en.html", "ar": "aristotle_en.html", "key": "asuir_flowsolve_en", "ex_task": "A pedestrian and a car must not be on the crossing at the same time where their paths meet at 90°.", "ex_f": "Driver\nCar\nPedestrian\nTraffic light", "prompt": "Solve the problem with the FlowSolve method (author: A. Dolgov). You do all the work; the user sees only the solution options, so write them briefly and in plain words.\n\nOrder (do not skip or reorder):\n1. Exact statement: what precisely is prohibited or required; narrow it to the essence.\n2. Ideal solution: a result achieved regardless of those we do not control and of chance.\n3. What affects — BEFORE any branching: everything that affects the event (take the user's factors into account and add missing ones); for each — whether it is controllable and whether it already exists as a means.\n4. Basis of the solution: a factor that is controllable and already exists. If there is none — the one needing the smallest addition.\n5. One branch from the basis to the ideal solution, no deeper than 3 levels; at each level — what hinders, how it should be, why this path. Open a second branch only if the first does not reach the ideal solution.\n6. Check: is the ideal solution reached under the worst behaviour of those we do not control.\n7. Solution options: 2–4 options; the first is the main one, obtained by steps 4–6 (least change, through what already exists); the others are alternatives. Each option — one short sentence, how to do it — one or two sentences, and the means: existing means or new technology needed.\n\nRules: do not discard an existing means on a general feature — first check whether a small refinement achieves the goal; if a participant is uncontrollable — act through a controllable one; of the paths to the ideal solution take the one needing the least change. Prohibited: branching without analysing what affects the event; listing all branches \"for completeness\"; turning to new or expensive technology when refining what exists is enough.\n\nExample: crossing — basis: the traffic light (controllable and already exists) acting on the pedestrian; main option: a speed sensor in the traffic light judges whether the car will cross and gives the pedestrian red.\n\nPROBLEM: {{TASK}}\nWHAT AFFECTS IT (according to the user): {{F}}\n\nAnswer as ONE JSON block with no explanations outside it:\n{\"statement\":\"\",\"ideal\":\"\",\"factors\":[{\"factor\":\"\",\"controllable\":\"yes / no / partly\",\"exists\":\"yes / no\"}],\"lever\":\"\",\"branch\":[{\"problem\":\"\",\"ideal\":\"\",\"why\":\"\"}],\"check\":\"\",\"variants\":[{\"title\":\"solution in one sentence\",\"how\":\"how to do it\",\"means\":\"existing means / new technology needed\"}]}", "lang": "en"};
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function msg(t){$("#msg").textContent=t}
+let R=null;
+const AIK="asuir_ai_keys";
+function aiCfg(){try{return JSON.parse(localStorage.getItem(AIK)||"{}")}catch(e){return{}}}
+const AID={gm:"gemini-2.5-flash",gm2:"gemini-2.5-pro",om:"gpt-5",am:"claude-sonnet-5-5"};
+const AIN={gemini:"Gemini",openai:"ChatGPT",anthropic:"Claude"};
+function aiKey(c,p){return p==="gemini"?c.gk:p==="openai"?c.ok:c.ak}
+function aiSave(){const v=id=>$("#"+id).value.trim();const c={gk:v("aiGk"),gm:v("aiGm")||AID.gm,gm2:v("aiGm2")||AID.gm2,ok:v("aiOk"),om:v("aiOm")||AID.om,ak:v("aiAk"),am:v("aiAm")||AID.am,main:$("#aiMain").value,chk:$("#aiChk").value,search:$("#aiSearch").checked};try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}aiShow()}
+function aiShow(){const c=aiCfg();$("#aiGk").value=c.gk||"";$("#aiGm").value=c.gm||AID.gm;$("#aiGm2").value=c.gm2||AID.gm2;$("#aiOk").value=c.ok||"";$("#aiOm").value=c.om||AID.om;$("#aiAk").value=c.ak||"";$("#aiAm").value=c.am||AID.am;$("#aiMain").value=c.main||"gemini";$("#aiChk").value=c.chk||"openai";$("#aiSearch").checked=c.search!==false;
+ if(!aiReady()){$("#aiState").textContent="ИИ не подключён — шаги выполняются через копирование запроса.";aiBtns();return}
+ const a=aiWho("main"),k=aiWho("check");$("#aiState").textContent="Анализ — "+AIN[a]+", проверка — "+AIN[k]+(a===k?" (тот же ИИ"+(a==="gemini"?", другая модель":"")+"; проверка другим ИИ надёжнее)":"")+".";aiBtns()}
+function aiReady(){const c=aiCfg();return !!(c.gk||c.ok||c.ak)}
+function aiBtns(){const r=aiReady();document.querySelectorAll(".aiOnly").forEach(b=>b.style.display=r?"":"none")}
+function aiWho(role){const c=aiCfg();let p=role==="check"?(c.chk||"openai"):(c.main||"gemini");if(!aiKey(c,p)){p=["gemini","openai","anthropic"].find(x=>aiKey(c,x))||p}return p}
+async function aiCall(role,prompt,onTick){const c=aiCfg(),who=aiWho(role==="check"?"check":"main");const t0=Date.now();const tk=setInterval(()=>onTick&&onTick(Math.round((Date.now()-t0)/1000),who),1000);
+ try{if(who==="anthropic"){const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":c.ak,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:c.am||AID.am,max_tokens:32000,messages:[{role:"user",content:prompt}]})});
+   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return{text:(j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join(""),who:"Claude ("+(c.am||AID.am)+")"}}
+  if(who==="openai"){const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+c.ok},body:JSON.stringify({model:c.om||AID.om,messages:[{role:"user",content:prompt}],max_completion_tokens:32000})});
+   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return{text:(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||"",who:"ChatGPT ("+(c.om||AID.om)+")"}}
+  const model=role==="check"&&aiWho("main")==="gemini"?(c.gm2||AID.gm2):(c.gm||AID.gm);
+  const go=async(search)=>{const body={contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:32000}};if(search)body.tools=[{google_search:{}}];
+   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":c.gk},body:JSON.stringify(body)});
+   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));const cd=(j.candidates||[])[0];return((cd&&cd.content&&cd.content.parts)||[]).map(x=>x.text||"").join("")};
+  let text;if(c.search!==false){try{text=await go(true)}catch(e){text=await go(false)}}else text=await go(false);
+  return{text,who:"Gemini ("+model+")"}}
+ finally{clearInterval(tk)}}
+function aiBtns(){const r=aiReady();document.querySelectorAll(".aiOnly").forEach(b=>b.style.display=r?"":"none")}
+function mkPrompt(){const f=$("#factors").value.split("\n").map(s=>s.trim()).filter(Boolean);return L.prompt.replace("{{TASK}}",$("#task").value.trim()).replace("{{F}}",f.length?f.join("; "):(L.lang==="ru"?"не указано — определи сам":"not specified — identify yourself"))}
+async function copyPrompt(){if(!$("#task").value.trim()){msg(L.need);return}const p=mkPrompt();try{await navigator.clipboard.writeText(p);msg(L.copied)}catch(e){const ta=document.createElement("textarea");ta.value=p;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");msg(L.copied)}catch(_){msg(L.copyFail)}ta.remove()}}
+async function runAI(){if(!$("#task").value.trim()){msg(L.need);return}try{const r=await aiCall("main",mkPrompt(),s=>msg(L.work+" "+s+" s"));$("#answer").value=r.text;parseAnswer();msg(L.done+": "+r.who)}catch(e){msg(L.err+": "+e.message)}}
+function parseAnswer(){const t=$("#answer").value,a=t.indexOf("{"),z=t.lastIndexOf("}");try{R=JSON.parse(t.slice(a,z+1))}catch(e){msg(L.bad);return}show();save()}
+const yn=v=>{const s=String(v||"").toLowerCase();return /^(да|yes)/.test(s)?'<span class="okk">'+esc(v)+'</span>':/^(част|part)/.test(s)?'<span class="wrn">'+esc(v)+'</span>':esc(v||"—")};
+function show(){if(!R)return;$("#outCard").style.display="block";
+ const V=R.variants||[];$("#vars").innerHTML=V.map((v,i)=>`<div class="step" style="margin:0 0 8px!important"><b style="color:#1f4e78;font-size:15px">${i+1}. ${esc(v.title)}</b>${i===0?` <span class="tag">${L.main}</span>`:""}<div style="margin-top:4px">${esc(v.how||"")}</div><div class="m" style="margin-top:3px">${L.means}: ${esc(v.means||"—")}</div></div>`).join("");
+ const F=R.factors||[],B=R.branch||[];
+ $("#detail").innerHTML=`<p><b>${L.dStmt}:</b> ${esc(R.statement||"—")}</p><p><b>${L.dIdeal}:</b> ${esc(R.ideal||"—")}</p>`+
+ (F.length?`<div class="wrap"><table><tr><th>${L.dFact}</th><th>${L.dCtl}</th><th>${L.dEx}</th></tr>${F.map(f=>`<tr><td>${esc(f.factor)}</td><td>${yn(f.controllable)}</td><td>${yn(f.exists)}</td></tr>`).join("")}</table></div>`:"")+
+ `<p style="margin-top:8px"><b>${L.dLever}:</b> ${esc(R.lever||"—")}</p>`+
+ (B.length?`<p><b>${L.dBranch}:</b></p><div class="wrap"><table><tr><th>#</th><th>${L.dP}</th><th>${L.dI}</th><th>${L.dW}</th></tr>${B.map((b,i)=>`<tr><td>${i+1}</td><td>${esc(b.problem)}</td><td>${esc(b.ideal)}</td><td>${esc(b.why)}</td></tr>`).join("")}</table></div>`:"")+
+ `<p style="margin-top:8px"><b>${L.dCheck}:</b> ${esc(R.check||"—")}</p>`;
+ $("#outCard").scrollIntoView({behavior:"smooth"})}
+function state(){return{task:$("#task").value,factors:$("#factors").value,answer:$("#answer").value,R}}
+function setState(s){s=s||{};$("#task").value=s.task||"";$("#factors").value=s.factors||"";$("#answer").value=s.answer||"";R=s.R||null;if(R)show();else $("#outCard").style.display="none"}
+function save(){try{localStorage.setItem(L.key+"_cur",JSON.stringify(state()))}catch(e){}}
+function getSaved(){try{return JSON.parse(localStorage.getItem(L.key)||"[]")}catch(e){return[]}}
+function putSaved(a){try{localStorage.setItem(L.key,JSON.stringify(a));return true}catch(e){return false}}
+function saveCase(){const s=state();if(!s.task.trim()){msg(L.need);return}const a=getSaved().filter(x=>x.task!==s.task);a.unshift(s);msg(putSaved(a.slice(0,30))?L.savedOk:L.saveFail);showSaved()}
+function showSaved(){const a=getSaved();$("#saved").innerHTML=a.length?L.mine+": "+a.map((x,i)=>`<a href="#" data-i="${i}">${esc(x.task.slice(0,40))}</a> <a href="#" data-d="${i}" title="${L.delx}" style="color:#b12704">✕</a>`).join(" · "):""}
+$("#saved").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const s=getSaved();if(a.dataset.i!=null)setState(s[+a.dataset.i]);else if(a.dataset.d!=null){s.splice(+a.dataset.d,1);putSaved(s);showSaved()}};
+function loadExample(){setState({task:L.ex_task,factors:L.ex_f})}
+function clearAll(){setState({});save()}
+function goAr(){const v=R&&R.variants&&R.variants[0];location.href=L.ar+"?prob="+encodeURIComponent($("#task").value)+"&ideal="+encodeURIComponent((R&&R.ideal)||"")}
 $("#lib").innerHTML=L.lib;
-setState({});showSaved();
+["#task","#factors","#answer"].forEach(s=>$(s).addEventListener("input",save));
+try{setState(JSON.parse(localStorage.getItem(L.key+"_cur")||"{}"))}catch(e){setState({})}
+showSaved();aiBtns();
 </script>
 </body></html>

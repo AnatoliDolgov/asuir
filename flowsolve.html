@@ -98,11 +98,11 @@ table.res th,table.res td{padding:5px 8px!important}
 .steps .step:has(#levels){grid-column:1 / -1}
 #levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#levels .lv{margin:0!important}
 .steps .step:has(#lever){grid-column:1 / -1}
-.steps .step:has(#sol){grid-column:span 2}
+.steps .step:has(#sol){grid-column:1 / -1}
 .steps .step:last-child{grid-column:1 / -1}
 @media(max-width:900px){.intro2,.steps,#levels{grid-template-columns:1fr}.steps .step{grid-column:auto!important}}
 </style>
-</head>
+<style id="fs3">.fsin{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fsin .step{margin:0!important}.fsin textarea{min-height:90px!important}@media(max-width:900px){.fsin{grid-template-columns:1fr}}</style></head>
 <body><div class="main-wrapper">
 <div class="top-utility-bar"><a href="flowsolve_en.html" style="cursor:pointer;font-weight:600;color:#333;text-decoration:none">Languages ⌵</a></div>
 <div class="brand-title-block"><h1 class="brand-title-text" style="color:#555;font-size:52px;margin:0">МАТРИЦА ТЕХНОЛОГИЙ</h1></div>
@@ -119,100 +119,88 @@ table.res th,table.res td{padding:5px 8px!important}
 <div class="divider"><div class="thin"></div><div class="thick"></div></div>
 
 <div class="card">
-<h1>FlowSolve — рекурсивный метод решения задач</h1>
-<div class="intro2"><div>
-<p class="sub">FlowSolve — метод решения задач, применяемый автором на практике около 45 лет: проблема → идеальное решение → путь его достижения; найденное решение при необходимости становится новой проблемой со своим идеальным решением. От перебора метод отличается тем, что ветвь выбирается до её развёртывания: сначала устанавливается, что влияет на событие, какие из факторов управляемы и какие уже существуют как средства; рычаг находится на их пересечении. Стандартная задача при этом решается не глубже трёх уровней.</p>
-<p class="sub">В системе АСУИР FlowSolve — первое звено. Задача, решаемая имеющимися средствами, передаётся в генератор эффективности; задача, требующая новой технологии, — в генератор технологий «Аристотель» (в разработке), а затем в генератор эффективности.</p>
-</div><div><h2 style="font-size:16px;color:#1f4e78;margin:18px 0 6px">Правила выбора ветви</h2>
-<ol class="crit"><li>Существующее средство не отбрасывается по общему признаку: сначала проверяется, не достигает ли оно идеального решения при небольшой доработке.</li><li>Если участник неуправляем, действие направляется на управляемого участника.</li><li>Из ветвей, ведущих к идеальному решению, выбирается требующая наименьшего изменения.</li></ol>
-<p class="note">Не допускается: спускаться по дереву, не составив таблицы влияний; перечислять все возможные ветви «для полноты»; переходить к новым или дорогим технологиям, когда достаточно доработки существующего.</p>
-</div></div>
+<h1>FlowSolve — генератор решений</h1>
+<p class="sub">Опишите проблему и что на неё влияет — ИИ найдёт варианты решения.</p>
+<div class="no-print" style="margin:0 0 10px"><button class="btn alt" onclick="loadExample()">Пример: перекрёсток</button><button class="btn alt" onclick="clearAll()">Очистить</button> <span id="saved" class="m"></span></div>
+<div class="fsin">
+<div class="step"><h3>1. Проблема</h3><p class="hint">Что нужно решить.</p><textarea id="task"></textarea></div>
+<div class="step"><h3>2. Что влияет</h3><p class="hint">События и факторы — по одному на строку. Можно оставить пустым: ИИ определит сам.</p><textarea id="factors"></textarea></div>
+</div>
+<div class="no-print" style="margin-top:10px"><button class="btn" onclick="copyPrompt()">Запрос для ИИ</button><button class="btn alt aiOnly" style="display:none" onclick="runAI()">Выполнить через подключённый ИИ</button> <span id="msg" class="ok"></span></div>
+<p class="hint no-print" style="margin-top:4px;font-size:13px;color:#666">Нажмите «Запрос для ИИ», вставьте текст в ChatGPT, Gemini или Claude, а ответ — в поле ниже.</p>
+<textarea id="answer" class="no-print" placeholder="Вставьте сюда ответ ИИ" style="width:100%;min-height:60px;border:1px solid #d0d7dd;border-radius:4px;padding:8px;font:inherit;font-size:13px"></textarea>
+<div class="no-print"><button class="btn" onclick="parseAnswer()">Разобрать ответ</button></div>
 </div>
 
-<div class="card">
-<h1>Шаблон решения</h1>
-<p class="sub">Шаги заполняются по порядку; таблица влияний — до выбора ветви. Строки, где фактор управляем и уже существует как средство, выделяются зелёным: это кандидаты в рычаг. Сохранённые задачи хранятся только в этом браузере.</p>
-<div class="no-print" style="margin:0 0 12px">
-<button class="btn alt" onclick="loadExample()">Загрузить пример: перекрёсток</button>
-<button class="btn alt" onclick="clearAll()">Очистить</button>
-<span id="saved" class="m"></span>
-</div>
-<div class="steps">
-<div class="step"><h3>0. Задача</h3><p class="hint">Как задача сформулирована изначально.</p><textarea id="task"></textarea></div>
-<div class="step"><h3>1. Точная постановка</h3><p class="hint">Что именно запрещено или требуется. Сузьте до сути: например, запрещено не пересечение путей, а реальное одновременное пересечение.</p><textarea id="stmt"></textarea></div>
-<div class="step"><h3>2. Идеальное решение</h3><p class="hint">Результат, который достигается независимо от неуправляемых участников и случайностей.</p><textarea id="ideal"></textarea></div>
-<div class="step"><h3>3. Таблица влияний</h3><p class="hint">Всё, что влияет на событие. Для каждого фактора: управляем ли он и существует ли уже как средство. Заполняется до выбора ветви.</p>
-<div class="wrap"><table id="infl"><thead><tr><th>Что влияет</th><th style="width:150px">Управляемо?</th><th style="width:150px">Уже есть как средство?</th><th style="width:30px"></th></tr></thead><tbody></tbody></table></div>
-<button class="btn alt no-print" style="margin-top:8px" onclick="addRow()">+ строка</button></div>
-<div class="step"><h3>4. Рычаг</h3><p class="hint">Фактор, который управляем и уже существует. Если такого нет — фактор, требующий наименьшего добавления.</p><input type="text" id="lever"> <button class="btn alt no-print" style="margin-top:6px" onclick="pickLever()">Взять из таблицы</button></div>
-<div class="step"><h3>5. Одна ветвь — не глубже трёх уровней</h3><p class="hint">От рычага к идеальному решению. На каждом уровне — проблема, её идеальное решение и одна фраза о том, почему выбрана именно эта ветвь. Вторая ветвь открывается, только если первая не достигает идеального решения.</p><div id="levels"></div></div>
-<div class="step"><h3>6. Проверка</h3><p class="hint">Достигается ли идеальное решение при наихудшем поведении неуправляемых участников?</p><textarea id="check"></textarea></div>
-<div class="step"><h3>7. Решение</h3><p class="hint">Одной фразой.</p><textarea id="sol"></textarea></div>
-<div class="step"><h3>8. Куда дальше</h3><p class="hint">Если задача решается имеющимися средствами — подбор этих средств и расчёт в генераторе эффективности. Если нужна новая технология — генератор технологий «Аристотель»: преимущество над конкурентами, затем доведение до генератора эффективности.</p><a class="btn" id="goGen" href="ASUIRGemeniCalculatOptimizer_ru.html">Решается простыми средствами → генератор эффективности</a> <a class="btn alt" href="#" onclick="goAr();return false">Нужна новая технология → Аристотель</a></div>
-</div>
-<div class="no-print">
-<button class="btn" onclick="drawTree()">Построить дерево</button>
-<button class="btn" onclick="copyPrompt()">Скопировать запрос для ИИ</button>
-<button class="btn alt" onclick="saveCase()">Сохранить в браузере</button>
-<button class="btn alt" onclick="window.print()">Печать / PDF</button>
-<span id="msg" class="ok"></span>
-</div>
-<p class="note no-print">«Скопировать запрос для ИИ» копирует задачу вместе с правилами метода. Вставьте текст в Claude, ChatGPT или Gemini — ответ придёт в форме этого шаблона. Ветвь, предложенную ИИ, проверяет человек: ИИ склонен перебирать ветви, а не выбирать их.</p>
+<div class="card" id="outCard" style="display:none">
+<h1>3. Вывод: варианты решения</h1>
+<div id="vars"></div>
+<div class="no-print" style="margin-top:10px"><a class="btn" href="ASUIRGemeniCalculatOptimizer_ru.html">Решается имеющимися средствами → генератор эффективности</a> <a class="btn alt" href="#" onclick="goAr();return false">Нужна новая технология → Аристотель</a></div>
+<div class="no-print" style="margin-top:6px"><button class="btn alt" onclick="saveCase()">Сохранить в браузере</button><button class="btn alt" onclick="window.print()">Печать / PDF</button></div>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;color:#1f4e78">Как получено решение (для специалиста)</summary><div id="detail" style="margin-top:8px"></div></details>
 </div>
 
-<div class="card" id="treeCard" style="display:none">
-<h1>Дерево решения</h1>
-<div id="tree" class="tree"></div>
-</div>
-
-<div class="card">
-<h1>Библиотека меток</h1>
-<p class="sub">Решённые задачи в форме шаблона. Перед решением новой задачи проверьте, нет ли среди них задачи с той же постановкой.</p>
-<div id="lib"></div>
-</div>
-
+<details class="card"><summary style="cursor:pointer;font-weight:600;color:#1f4e78;font-size:16px">Примеры решённых задач</summary><div id="lib" style="margin-top:8px"></div></details>
 <footer>© 2025 АСУИР. Материалы сайта являются интеллектуальной собственностью автора. Разработчик: Долгов Анатолий Владимирович<br>Разработано при технической поддержке ИИ-ассистента Claude (Anthropic).<br>Код — <a href="https://opensource.org/licenses/MIT" target="_blank" style="color:#6c7a8a;">лицензия MIT</a>, тексты и методика — <a href="https://creativecommons.org/licenses/by/4.0/deed.ru" target="_blank" style="color:#6c7a8a;">CC BY 4.0</a>.<br><a href="/privacy.html#ru" style="color:#6c7a8a;">Политика конфиденциальности</a></footer>
 </div>
 <script>
-const L={"lang": "ru", "ar": "aristotle.html", "level": "Уровень", "optional": "(при необходимости)", "lvP": "Проблема", "lvI": "Идеальное решение", "lvW": "Почему именно эта ветвь", "yes": "да", "no": "нет", "part": "частично", "del": "Удалить", "noLever": "В таблице нет фактора, который управляем и уже существует как средство", "needTask": "Сначала заполните задачу или постановку", "nProblem": "Проблема", "nIdeal": "Идеальное решение", "nLever": "Рычаг", "nWhy": "Почему эта ветвь", "nSol": "Решение", "nCheck": "Проверка", "copied": "Запрос скопирован — вставьте его в ИИ", "copyFail": "Не удалось скопировать", "savedOk": "Сохранено в этом браузере", "saveFail": "Браузер не разрешил сохранение", "mine": "Мои задачи", "taskPh": "[ваша задача]", "prompt": "Реши задачу методом FlowSolve (автор — А. Долгов). Правило: НЕ перебирать ветви. Сначала найти рычаг, потом идти ОДНОЙ ветвью, не глубже 3 уровней.\n\nПорядок (шаги не пропускать и не менять местами):\n1. Точная постановка: что именно запрещено или требуется; сузить до сути.\n2. Идеальное решение: результат, достигаемый независимо от неуправляемых участников и случайностей.\n3. Таблица влияний — ДО любого ветвления: всё, что влияет на событие; для каждого — управляемо ли, существует ли уже как средство.\n4. Рычаг: фактор на пересечении «управляемо» и «уже есть». Если такого нет — требующий наименьшего добавления.\n5. Одна ветвь от рычага к идеальному решению, не глубже 3 уровней; на каждом уровне — проблема, идеальное решение и одна фраза, почему выбрана эта ветвь. Вторую ветвь открывать, только если первая не достигает идеального решения.\n6. Проверка: достигается ли идеальное решение при наихудшем поведении неуправляемых участников?\n7. Решение одной фразой.\n\nКритерии выбора ветви:\n— не отбрасывать существующее средство по общему признаку; сначала проверить, не достигает ли оно идеального решения при небольшой доработке;\n— если участник неуправляем, действовать через управляемого;\n— из ветвей, ведущих к идеальному решению, брать требующую наименьшего изменения.\nЗапрещено: спускаться по дереву без таблицы влияний; перечислять все ветви «для полноты»; уходить в новые или дорогие технологии, когда достаточно доработки существующего.\n\nПример (метка «Перекрёсток»): постановка — запрещено реальное одновременное пересечение машины и пешехода; идеальное решение — столкновения нет при любом состоянии водителя; таблица влияний: водитель — неуправляем, машина — частично, пешеход — управляем, светофор — управляем и уже есть; рычаг — светофор, действующий на пешехода; решение — датчик скорости в светофоре оценивает, пересечёт ли машина переход; если да — пешеходу горит красный. Типичная ошибка ИИ: отбросить светофор как «сообщающий водителю», не проверив, что он управляет и пешеходом.\n\nОтвет дай строго в этой форме:\nПОСТАНОВКА: ...\nИДЕАЛЬНОЕ РЕШЕНИЕ: ...\nТАБЛИЦА ВЛИЯНИЙ:\n| Что влияет | Управляемо? | Уже есть как средство? |\nРЫЧАГ: ... (почему)\nВЕТВЬ:\n  Уровень 1: проблема → идеальное решение → почему эта ветвь\n  Уровень 2: ...\n  Уровень 3: ... (если нужен)\nПРОВЕРКА: ...\nРЕШЕНИЕ: ...\n\nЗадача: {{TASK}}", "example": {"task": "Не допустить столкновения пешехода и машины на переходе, пути которых пересекаются под 90°", "stmt": "Запрещено реальное одновременное пересечение машины и пешехода", "ideal": "Столкновения нет при любом состоянии водителя (пьян, под наркотиками, отвлёкся)", "infl": [{"f": "Водитель", "c": "no", "e": "no"}, {"f": "Машина (системы торможения)", "c": "part", "e": "part"}, {"f": "Пешеход", "c": "yes", "e": "no"}, {"f": "Светофор", "c": "yes", "e": "yes"}], "lever": "Светофор — действует на пешехода, который управляем", "lv": [{"p": "Как исключить столкновение, если водитель неуправляем?", "i": "Действовать через управляемого участника — пешехода — существующим светофором", "w": "Светофор уже есть и управляет пешеходом; водитель и машина гарантии не дают"}, {"p": "Как светофору определить, что машина не остановится?", "i": "Светофор сам оценивает, пересечёт ли приближающаяся машина переход", "w": "Наименьшее добавление к существующему средству — один датчик"}, {}], "check": "Да: даже при пьяном водителе пешеход не выходит на переход — ему горит красный, пока машина может пересечь переход", "sol": "Датчик скорости в светофоре оценивает, пересечёт ли приближающаяся машина переход; если да — пешеходу горит красный"}, "lib": "<div class=\"lib\"><h4>Метка 1. Перекрёсток</h4>\n<p><b>Постановка:</b> запрещено реальное одновременное пересечение машины и пешехода, пути которых пересекаются под 90°.<br><b>Идеальное решение:</b> столкновения нет при любом состоянии водителя.</p>\n<table><tr><th>Что влияет</th><th>Управляемо?</th><th>Уже есть как средство?</th></tr><tr><td>Водитель</td><td>нет</td><td>—</td></tr><tr><td>Машина</td><td>только при наличии системы</td><td>не у всех</td></tr><tr><td>Пешеход</td><td>да, подчиняется сигналу</td><td>—</td></tr><tr><td><b>Светофор</b></td><td><b>да</b></td><td><b>да</b></td></tr></table>\n<p><b>Рычаг:</b> светофор, действующий на пешехода.<br><b>Решение:</b> датчик скорости в светофоре оценивает, пересечёт ли приближающаяся машина переход; если да — пешеходу горит красный.<br><b>Почему другие ветви хуже:</b> «помочь водителю» (сигналы, автоторможение, связь машин с дорогой) зависит от водителя или от оборудования конкретной машины; «физически остановить машину» (ограждения, разноуровневые переходы) — дорого и избыточно.<br><b>Типичная ошибка ИИ:</b> светофор отбрасывается как «сообщающий водителю» без проверки того, что он управляет и пешеходом.</p>\n<button class=\"btn alt no-print\" onclick=\"loadExample()\">Открыть в шаблоне</button></div>"};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-const KEY="asuir_flowsolve_"+L.lang;
-function lvHtml(i){return `<div class="lv"><b>${L.level} ${i+1}${i===2?" "+L.optional:""}</b><label>${L.lvP}</label><textarea id="lp${i}"></textarea><label>${L.lvI}</label><textarea id="li${i}"></textarea><label>${L.lvW}</label><textarea id="lw${i}"></textarea></div>`}
-$("#levels").innerHTML=[0,1,2].map(lvHtml).join("");
-function yn(v){return `<option value="yes"${v==="yes"?" selected":""}>${L.yes}</option><option value="no"${v==="no"?" selected":""}>${L.no}</option><option value="part"${v==="part"?" selected":""}>${L.part}</option>`}
-function addRow(f,c,e){const tr=document.createElement("tr");tr.innerHTML=`<td><input value="${esc(f||"")}"></td><td><select>${yn(c||"no")}</select></td><td><select>${yn(e||"no")}</select></td><td><button class="del" title="${L.del}">✕</button></td>`;
- tr.querySelector(".del").onclick=()=>{tr.remove();mark()};tr.querySelectorAll("select").forEach(s=>s.onchange=mark);$("#infl tbody").appendChild(tr);mark()}
-function rows(){return [...document.querySelectorAll("#infl tbody tr")].map(tr=>({f:tr.querySelector("input").value.trim(),c:tr.querySelectorAll("select")[0].value,e:tr.querySelectorAll("select")[1].value}))}
-function mark(){document.querySelectorAll("#infl tbody tr").forEach(tr=>{const s=tr.querySelectorAll("select");tr.classList.toggle("lever",s[0].value==="yes"&&s[1].value==="yes")})}
-function pickLever(){const r=rows().filter(x=>x.f&&x.c==="yes"&&x.e==="yes");$("#lever").value=r.length?r.map(x=>x.f).join("; "):"";msg(r.length?"":L.noLever)}
-function state(){return {task:$("#task").value,stmt:$("#stmt").value,ideal:$("#ideal").value,infl:rows(),lever:$("#lever").value,lv:[0,1,2].map(i=>({p:$("#lp"+i).value,i:$("#li"+i).value,w:$("#lw"+i).value})),check:$("#check").value,sol:$("#sol").value}}
-function setState(s){s=s||{};$("#task").value=s.task||"";$("#stmt").value=s.stmt||"";$("#ideal").value=s.ideal||"";$("#infl tbody").innerHTML="";(s.infl&&s.infl.length?s.infl:[{},{},{}]).forEach(r=>addRow(r.f,r.c,r.e));$("#lever").value=s.lever||"";
- [0,1,2].forEach(i=>{const v=(s.lv||[])[i]||{};$("#lp"+i).value=v.p||"";$("#li"+i).value=v.i||"";$("#lw"+i).value=v.w||""});$("#check").value=s.check||"";$("#sol").value=s.sol||""}
-function msg(t){$("#msg").textContent=t||"";if(t)setTimeout(()=>{if($("#msg").textContent===t)$("#msg").textContent=""},4000)}
-function loadExample(){setState(L.example);drawTree();window.scrollTo({top:$("#task").offsetTop-80,behavior:"smooth"})}
-function clearAll(){setState({});$("#treeCard").style.display="none"}
-function drawTree(){const s=state(),out=[];const ar='<div class="ar"></div>';
- if(!s.task.trim()&&!s.stmt.trim()){msg(L.needTask);return}
- out.push(`<div class="nd pr"><span class="k">${L.nProblem}</span>${esc(s.stmt||s.task)}</div>`);
- if(s.ideal.trim())out.push(ar,`<div class="nd id"><span class="k">${L.nIdeal}</span>${esc(s.ideal)}</div>`);
- if(s.lever.trim())out.push(`<div class="why"><b>${L.nLever}:</b> ${esc(s.lever)}</div>`);
- s.lv.forEach((v,i)=>{if(!(v.p.trim()||v.i.trim()))return;out.push(ar,`<div class="lvtag">${L.level} ${i+1}</div>`);
-  if(v.p.trim())out.push(`<div class="nd pr"><span class="k">${L.nProblem}</span>${esc(v.p)}</div>`);
-  if(v.i.trim())out.push(ar,`<div class="nd id"><span class="k">${L.nIdeal}</span>${esc(v.i)}</div>`);
-  if(v.w.trim())out.push(`<div class="why"><b>${L.nWhy}:</b> ${esc(v.w)}</div>`)});
- if(s.sol.trim())out.push(ar,`<div class="nd sol"><span class="k">${L.nSol}</span>${esc(s.sol)}</div>`);
- if(s.check.trim())out.push(`<div class="why"><b>${L.nCheck}:</b> ${esc(s.check)}</div>`);
- $("#tree").innerHTML=out.join("");$("#treeCard").style.display="block";$("#treeCard").scrollIntoView({behavior:"smooth"})}
-function mkPrompt(){const t=$("#task").value.trim()||$("#stmt").value.trim();return L.prompt.replace("{{TASK}}",t||L.taskPh)}
-async function copyPrompt(){const p=mkPrompt();try{await navigator.clipboard.writeText(p);msg(L.copied)}catch(e){const ta=document.createElement("textarea");ta.value=p;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");msg(L.copied)}catch(_){msg(L.copyFail)}ta.remove()}}
-function getSaved(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
-function putSaved(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
-function saveCase(){const s=state();if(!s.task.trim()&&!s.stmt.trim()){msg(L.needTask);return}const a=getSaved().filter(x=>x.task!==s.task);a.unshift(s);msg(putSaved(a.slice(0,30))?L.savedOk:L.saveFail);showSaved()}
-function showSaved(){const a=getSaved();$("#saved").innerHTML=a.length?L.mine+": "+a.map((x,i)=>`<a href="#" data-i="${i}">${esc((x.task||x.stmt).slice(0,40))}</a> <a href="#" data-d="${i}" title="${L.del}" style="color:#b12704">✕</a>`).join(" · "):""}
-$("#saved").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const s=getSaved();if(a.dataset.i!=null){setState(s[+a.dataset.i]);drawTree()}else if(a.dataset.d!=null){s.splice(+a.dataset.d,1);putSaved(s);showSaved()}};
-function goAr(){const s=state();location.href=L.ar+'?prob='+encodeURIComponent(s.stmt||s.task)+'&ideal='+encodeURIComponent(s.ideal)}
+const L={"h1": "FlowSolve — генератор решений", "sub": "Опишите проблему и что на неё влияет — ИИ найдёт варианты решения.", "s1": "1. Проблема", "h1hint": "Что нужно решить.", "s2": "2. Что влияет", "h2hint": "События и факторы — по одному на строку. Можно оставить пустым: ИИ определит сам.", "bReq": "Запрос для ИИ", "bAuto": "Выполнить через подключённый ИИ", "bEx": "Пример: перекрёсток", "bClr": "Очистить", "ansPh": "Вставьте сюда ответ ИИ", "bParse": "Разобрать ответ", "reqHint": "Нажмите «Запрос для ИИ», вставьте текст в ChatGPT, Gemini или Claude, а ответ — в поле ниже.", "s3": "3. Вывод: варианты решения", "main": "основной", "means": "Средства", "gGen": "Решается имеющимися средствами → генератор эффективности", "gAr": "Нужна новая технология → Аристотель", "det": "Как получено решение (для специалиста)", "dStmt": "Точная постановка", "dIdeal": "Идеальное решение", "dFact": "Что влияет", "dCtl": "Управляемо?", "dEx": "Уже есть?", "dLever": "Опора решения (что уже есть и чем можно управлять)", "dBranch": "Путь к решению", "dP": "Что мешает", "dI": "Как должно быть", "dW": "Почему этот путь", "dCheck": "Проверка", "bSave": "Сохранить в браузере", "bPrint": "Печать / PDF", "mine": "Мои задачи", "delx": "Удалить", "lib": "<div class=\"lib\"><h4>Метка 1. Перекрёсток</h4>\n<p><b>Постановка:</b> запрещено реальное одновременное пересечение машины и пешехода, пути которых пересекаются под 90°.<br><b>Идеальное решение:</b> столкновения нет при любом состоянии водителя.</p>\n<table><tr><th>Что влияет</th><th>Управляемо?</th><th>Уже есть как средство?</th></tr><tr><td>Водитель</td><td>нет</td><td>—</td></tr><tr><td>Машина</td><td>только при наличии системы</td><td>не у всех</td></tr><tr><td>Пешеход</td><td>да, подчиняется сигналу</td><td>—</td></tr><tr><td><b>Светофор</b></td><td><b>да</b></td><td><b>да</b></td></tr></table>\n<p><b>Рычаг:</b> светофор, действующий на пешехода.<br><b>Решение:</b> датчик скорости в светофоре оценивает, пересечёт ли приближающаяся машина переход; если да — пешеходу горит красный.<br><b>Почему другие ветви хуже:</b> «помочь водителю» (сигналы, автоторможение, связь машин с дорогой) зависит от водителя или от оборудования конкретной машины; «физически остановить машину» (ограждения, разноуровневые переходы) — дорого и избыточно.<br><b>Типичная ошибка ИИ:</b> светофор отбрасывается как «сообщающий водителю» без проверки того, что он управляет и пешеходом.</p>\n<button class=\"btn alt no-print\" onclick=\"loadExample()\">Открыть в шаблоне</button></div>", "copied": "Запрос скопирован — вставьте его в ИИ", "copyFail": "Не удалось скопировать", "need": "Сначала опишите проблему", "bad": "Ответ не читается как JSON — попросите ИИ ответить одним блоком JSON", "savedOk": "Сохранено в этом браузере", "saveFail": "Браузер не разрешил сохранение", "work": "ИИ работает…", "done": "Готово", "err": "Ошибка ИИ", "gen": "ASUIRGemeniCalculatOptimizer_ru.html", "ar": "aristotle.html", "key": "asuir_flowsolve_ru", "ex_task": "Пешеход и машина не должны одновременно оказаться на переходе, где их пути пересекаются под 90°.", "ex_f": "Водитель\nМашина\nПешеход\nСветофор", "prompt": "Реши задачу методом FlowSolve (автор — А. Долгов). Всю работу делаешь ты; пользователь видит только варианты решения, поэтому пиши их коротко и простыми словами.\n\nПорядок (не пропускать, не менять местами):\n1. Точная постановка: что именно запрещено или требуется; сузить до сути.\n2. Идеальное решение: результат, достигаемый независимо от тех, на кого мы не влияем, и от случайностей.\n3. Что влияет — ДО любого ветвления: всё, что влияет на событие (учти факторы, названные пользователем, и добавь пропущенные); для каждого — управляем ли он и есть ли уже как средство.\n4. Опора решения: фактор, который управляем и уже есть. Если такого нет — требующий наименьшего добавления.\n5. Одна ветвь от опоры к идеальному решению, не глубже 3 уровней; на каждом уровне — что мешает, как должно быть, почему этот путь. Вторую ветвь открывать, только если первая не достигает идеального решения.\n6. Проверка: достигается ли идеальное решение при наихудшем поведении тех, на кого мы не влияем.\n7. Варианты решения: 2–4 варианта; первый — основной, полученный по шагам 4–6 (наименьшее изменение, через то, что уже есть); остальные — альтернативы. Каждый вариант — одна короткая фраза, как сделать — одна-две фразы, и чем решается: имеющимися средствами или нужна новая технология.\n\nПравила: не отбрасывать существующее средство по общему признаку — сначала проверить, не достигает ли оно цели при небольшой доработке; если участник неуправляем — действовать через управляемого; из путей к идеальному решению брать требующий наименьшего изменения. Запрещено: ветвиться без анализа того, что влияет; перечислять все ветви «для полноты»; уходить в новые или дорогие технологии, когда достаточно доработки существующего.\n\nПример: перекрёсток — опора: светофор (управляем и уже есть), действующий на пешехода; основной вариант: датчик скорости в светофоре оценивает, пересечёт ли машина переход, и включает пешеходу красный.\n\nПРОБЛЕМА: {{TASK}}\nЧТО ВЛИЯЕТ (по мнению пользователя): {{F}}\n\nОтвет дай ОДНИМ блоком JSON без пояснений вне блока:\n{\"statement\":\"\",\"ideal\":\"\",\"factors\":[{\"factor\":\"\",\"controllable\":\"да / нет / частично\",\"exists\":\"да / нет\"}],\"lever\":\"\",\"branch\":[{\"problem\":\"\",\"ideal\":\"\",\"why\":\"\"}],\"check\":\"\",\"variants\":[{\"title\":\"решение одной фразой\",\"how\":\"как сделать\",\"means\":\"имеющимися средствами / нужна новая технология\"}]}", "lang": "ru"};
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function msg(t){$("#msg").textContent=t}
+let R=null;
+const AIK="asuir_ai_keys";
+function aiCfg(){try{return JSON.parse(localStorage.getItem(AIK)||"{}")}catch(e){return{}}}
+const AID={gm:"gemini-2.5-flash",gm2:"gemini-2.5-pro",om:"gpt-5",am:"claude-sonnet-5-5"};
+const AIN={gemini:"Gemini",openai:"ChatGPT",anthropic:"Claude"};
+function aiKey(c,p){return p==="gemini"?c.gk:p==="openai"?c.ok:c.ak}
+function aiSave(){const v=id=>$("#"+id).value.trim();const c={gk:v("aiGk"),gm:v("aiGm")||AID.gm,gm2:v("aiGm2")||AID.gm2,ok:v("aiOk"),om:v("aiOm")||AID.om,ak:v("aiAk"),am:v("aiAm")||AID.am,main:$("#aiMain").value,chk:$("#aiChk").value,search:$("#aiSearch").checked};try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}aiShow()}
+function aiShow(){const c=aiCfg();$("#aiGk").value=c.gk||"";$("#aiGm").value=c.gm||AID.gm;$("#aiGm2").value=c.gm2||AID.gm2;$("#aiOk").value=c.ok||"";$("#aiOm").value=c.om||AID.om;$("#aiAk").value=c.ak||"";$("#aiAm").value=c.am||AID.am;$("#aiMain").value=c.main||"gemini";$("#aiChk").value=c.chk||"openai";$("#aiSearch").checked=c.search!==false;
+ if(!aiReady()){$("#aiState").textContent="ИИ не подключён — шаги выполняются через копирование запроса.";aiBtns();return}
+ const a=aiWho("main"),k=aiWho("check");$("#aiState").textContent="Анализ — "+AIN[a]+", проверка — "+AIN[k]+(a===k?" (тот же ИИ"+(a==="gemini"?", другая модель":"")+"; проверка другим ИИ надёжнее)":"")+".";aiBtns()}
+function aiReady(){const c=aiCfg();return !!(c.gk||c.ok||c.ak)}
+function aiBtns(){const r=aiReady();document.querySelectorAll(".aiOnly").forEach(b=>b.style.display=r?"":"none")}
+function aiWho(role){const c=aiCfg();let p=role==="check"?(c.chk||"openai"):(c.main||"gemini");if(!aiKey(c,p)){p=["gemini","openai","anthropic"].find(x=>aiKey(c,x))||p}return p}
+async function aiCall(role,prompt,onTick){const c=aiCfg(),who=aiWho(role==="check"?"check":"main");const t0=Date.now();const tk=setInterval(()=>onTick&&onTick(Math.round((Date.now()-t0)/1000),who),1000);
+ try{if(who==="anthropic"){const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":c.ak,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:c.am||AID.am,max_tokens:32000,messages:[{role:"user",content:prompt}]})});
+   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return{text:(j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join(""),who:"Claude ("+(c.am||AID.am)+")"}}
+  if(who==="openai"){const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+c.ok},body:JSON.stringify({model:c.om||AID.om,messages:[{role:"user",content:prompt}],max_completion_tokens:32000})});
+   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return{text:(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||"",who:"ChatGPT ("+(c.om||AID.om)+")"}}
+  const model=role==="check"&&aiWho("main")==="gemini"?(c.gm2||AID.gm2):(c.gm||AID.gm);
+  const go=async(search)=>{const body={contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:32000}};if(search)body.tools=[{google_search:{}}];
+   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":c.gk},body:JSON.stringify(body)});
+   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));const cd=(j.candidates||[])[0];return((cd&&cd.content&&cd.content.parts)||[]).map(x=>x.text||"").join("")};
+  let text;if(c.search!==false){try{text=await go(true)}catch(e){text=await go(false)}}else text=await go(false);
+  return{text,who:"Gemini ("+model+")"}}
+ finally{clearInterval(tk)}}
+function aiBtns(){const r=aiReady();document.querySelectorAll(".aiOnly").forEach(b=>b.style.display=r?"":"none")}
+function mkPrompt(){const f=$("#factors").value.split("\n").map(s=>s.trim()).filter(Boolean);return L.prompt.replace("{{TASK}}",$("#task").value.trim()).replace("{{F}}",f.length?f.join("; "):(L.lang==="ru"?"не указано — определи сам":"not specified — identify yourself"))}
+async function copyPrompt(){if(!$("#task").value.trim()){msg(L.need);return}const p=mkPrompt();try{await navigator.clipboard.writeText(p);msg(L.copied)}catch(e){const ta=document.createElement("textarea");ta.value=p;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");msg(L.copied)}catch(_){msg(L.copyFail)}ta.remove()}}
+async function runAI(){if(!$("#task").value.trim()){msg(L.need);return}try{const r=await aiCall("main",mkPrompt(),s=>msg(L.work+" "+s+" s"));$("#answer").value=r.text;parseAnswer();msg(L.done+": "+r.who)}catch(e){msg(L.err+": "+e.message)}}
+function parseAnswer(){const t=$("#answer").value,a=t.indexOf("{"),z=t.lastIndexOf("}");try{R=JSON.parse(t.slice(a,z+1))}catch(e){msg(L.bad);return}show();save()}
+const yn=v=>{const s=String(v||"").toLowerCase();return /^(да|yes)/.test(s)?'<span class="okk">'+esc(v)+'</span>':/^(част|part)/.test(s)?'<span class="wrn">'+esc(v)+'</span>':esc(v||"—")};
+function show(){if(!R)return;$("#outCard").style.display="block";
+ const V=R.variants||[];$("#vars").innerHTML=V.map((v,i)=>`<div class="step" style="margin:0 0 8px!important"><b style="color:#1f4e78;font-size:15px">${i+1}. ${esc(v.title)}</b>${i===0?` <span class="tag">${L.main}</span>`:""}<div style="margin-top:4px">${esc(v.how||"")}</div><div class="m" style="margin-top:3px">${L.means}: ${esc(v.means||"—")}</div></div>`).join("");
+ const F=R.factors||[],B=R.branch||[];
+ $("#detail").innerHTML=`<p><b>${L.dStmt}:</b> ${esc(R.statement||"—")}</p><p><b>${L.dIdeal}:</b> ${esc(R.ideal||"—")}</p>`+
+ (F.length?`<div class="wrap"><table><tr><th>${L.dFact}</th><th>${L.dCtl}</th><th>${L.dEx}</th></tr>${F.map(f=>`<tr><td>${esc(f.factor)}</td><td>${yn(f.controllable)}</td><td>${yn(f.exists)}</td></tr>`).join("")}</table></div>`:"")+
+ `<p style="margin-top:8px"><b>${L.dLever}:</b> ${esc(R.lever||"—")}</p>`+
+ (B.length?`<p><b>${L.dBranch}:</b></p><div class="wrap"><table><tr><th>#</th><th>${L.dP}</th><th>${L.dI}</th><th>${L.dW}</th></tr>${B.map((b,i)=>`<tr><td>${i+1}</td><td>${esc(b.problem)}</td><td>${esc(b.ideal)}</td><td>${esc(b.why)}</td></tr>`).join("")}</table></div>`:"")+
+ `<p style="margin-top:8px"><b>${L.dCheck}:</b> ${esc(R.check||"—")}</p>`;
+ $("#outCard").scrollIntoView({behavior:"smooth"})}
+function state(){return{task:$("#task").value,factors:$("#factors").value,answer:$("#answer").value,R}}
+function setState(s){s=s||{};$("#task").value=s.task||"";$("#factors").value=s.factors||"";$("#answer").value=s.answer||"";R=s.R||null;if(R)show();else $("#outCard").style.display="none"}
+function save(){try{localStorage.setItem(L.key+"_cur",JSON.stringify(state()))}catch(e){}}
+function getSaved(){try{return JSON.parse(localStorage.getItem(L.key)||"[]")}catch(e){return[]}}
+function putSaved(a){try{localStorage.setItem(L.key,JSON.stringify(a));return true}catch(e){return false}}
+function saveCase(){const s=state();if(!s.task.trim()){msg(L.need);return}const a=getSaved().filter(x=>x.task!==s.task);a.unshift(s);msg(putSaved(a.slice(0,30))?L.savedOk:L.saveFail);showSaved()}
+function showSaved(){const a=getSaved();$("#saved").innerHTML=a.length?L.mine+": "+a.map((x,i)=>`<a href="#" data-i="${i}">${esc(x.task.slice(0,40))}</a> <a href="#" data-d="${i}" title="${L.delx}" style="color:#b12704">✕</a>`).join(" · "):""}
+$("#saved").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const s=getSaved();if(a.dataset.i!=null)setState(s[+a.dataset.i]);else if(a.dataset.d!=null){s.splice(+a.dataset.d,1);putSaved(s);showSaved()}};
+function loadExample(){setState({task:L.ex_task,factors:L.ex_f})}
+function clearAll(){setState({});save()}
+function goAr(){const v=R&&R.variants&&R.variants[0];location.href=L.ar+"?prob="+encodeURIComponent($("#task").value)+"&ideal="+encodeURIComponent((R&&R.ideal)||"")}
 $("#lib").innerHTML=L.lib;
-setState({});showSaved();
+["#task","#factors","#answer"].forEach(s=>$(s).addEventListener("input",save));
+try{setState(JSON.parse(localStorage.getItem(L.key+"_cur")||"{}"))}catch(e){setState({})}
+showSaved();aiBtns();
 </script>
 </body></html>
