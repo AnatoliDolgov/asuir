@@ -137,15 +137,15 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 <div class="no-print"><button class="btn" onclick="parseMan()">Разобрать решения</button></div></div>
 </div>
 
-<div class="card lm hid" id="spCard" style="display:none">
-<h1>5. С кем создавать и передача в производство</h1>
-<p class="sub">Изделие создаётся вместе со смежниками — институтами и предприятиями: разработка, опытный образец, испытания, пилотная партия. Итог — исходные данные серийного производства для АСУИР Производство.</p>
-<div class="no-print"><button class="btn" onclick="copyPlan()">Запрос для ИИ: путь, смежники, этапы, серийное производство</button> <span id="planMsg" class="okk" style="font-size:13.5px"></span></div>
+<div class="card lm" id="spCard" style="display:none">
+<h1>5. Партнёры: разработка и опытный образец</h1>
+<p class="sub">По каждой части изделия ИИ находит, кто её уже делает или может сделать: что партнёр вносит, что получает и в какой форме вы работаете вместе.</p>
+<div class="no-print"><button class="btn" onclick="copyPlan()">Запрос для ИИ: партнёры по частям изделия</button> <span id="planMsg" class="okk" style="font-size:13.5px"></span></div>
 <textarea id="plan" placeholder="Вставьте сюда ответ ИИ" style="min-height:80px;margin-top:6px"></textarea>
-<div class="no-print" style="margin-top:6px"><button class="btn" onclick="parsePlan()">Разобрать план</button></div>
+<div class="no-print" style="margin-top:6px"><button class="btn" onclick="parsePlan()">Разобрать партнёров</button></div>
 <div id="planOut"></div>
-<button class="btn no-print" style="margin-top:10px" onclick="handoff()">Передать в АСУИР Производство →</button>
-<p class="note">Кнопка открывает АСУИР Производство с уже заполненными полями: изделие, оборудование, выпуск, работники, цеховые расходы, комплектующие, цена. Сохранить линию в Каталог можно там же кнопкой генератора.</p>
+<button class="btn no-print" style="margin-top:10px;display:none" onclick="handoff()">Передать в АСУИР Производство →</button>
+<p class="note" style="display:none">Кнопка открывает АСУИР Производство с уже заполненными полями: изделие, оборудование, выпуск, работники, цеховые расходы, комплектующие, цена. Сохранить линию в Каталог можно там же кнопкой генератора.</p>
 </div>
 
 <details class="card no-print" id="aiCard"><summary style="cursor:pointer;font-weight:600;color:#1f4e78">Подключение ИИ (необязательно) — анализ и проверка одной кнопкой, без копирования между сайтами</summary>
@@ -160,7 +160,7 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 <div style="margin-top:8px"><button class="btn" onclick="aiSave()">Сохранить подключение</button> <span id="aiState" class="m"></span></div>
 </details>
 <div class="card" id="stCard">
-<h1>5. Хранилище задач и решений</h1>
+<h1>6. Хранилище задач и решений</h1>
 <p class="sub">Задачи и решения накапливаются в хранилище. Запись по умолчанию закрыта — её видит только автор; после публикации её видят все. Сложная задача раскладывается на составляющие; найденное решение можно превратить в новую задачу. Так в хранилище растёт дерево задач.</p>
 <div id="auth" class="bar2"></div>
 <div class="grid" style="margin:8px 0"><div><label>Статус</label><select id="st_status"><option value="announced">объявлена</option><option value="solving">решается</option><option value="solved">решена</option></select></div>
@@ -360,6 +360,23 @@ function combo(){const sel=BR.filter(x=>SOL[x.id]&&SOL[x.id]._sel).map(x=>({x,o:
 function selected(){return BR.filter(x=>SOL[x.id]&&SOL[x.id]._sel).map(x=>({x,o:SOL[x.id]}))}
 function selectedText(){const a=BEST.filter(b=>b._sel).map(b=>`- ${b.title}: ${b.why||""}`),b=selected().map(s=>`- ${s.o.solution}${s.o.technology?" ("+s.o.technology+")":""}`);return a.concat(b).join("\n")}
 function planPrompt(){
+ return `Ты работаешь как генератор технологий «Аристотель» (методика «Сократ», М. Секора). Задача — симбиотическая стратегия: найти партнёров для разработки и опытного образца.
+ИЗДЕЛИЕ / ЗАДАЧА: ${$("#prob").value.trim()}
+КОНКУРЕНТЫ: ${$("#comp").value.trim()||"—"}
+НАША ТЕХНОЛОГИЯ: ${$("#own").value.trim()||"—"}
+ЖЕЛАЕМЫЙ РЕЗУЛЬТАТ: ${$("#ideal").value.trim()||"—"}
+ВЫВОДЫ СРАВНЕНИЯ ТЕХНОЛОГИЙ: ${CMP&&CMP.conclusions?Object.values(CMP.conclusions).join("; "):"—"}
+ВЫБРАННЫЕ РЕШЕНИЯ:
+${selectedText()||BEST.map(b=>`- ${b.title}: ${b.why||""}`).join("\n")||"- [решений нет]"}
+
+ЦЕЛЬ КЛИЕНТА НЕИЗМЕННА: он создаёт изделие ЦЕЛИКОМ. Не предлагай продавать узлы или менять задачу. Речь только о разработке и опытном образце, не о серийном производстве.
+Принцип: изделие делится на части (узлы, технологии, работы). Для каждой части, которую клиент сам не делает или делает хуже конкурентов, найди партнёра по принципу «кто уже делает или может делать»: реальные предприятия, институты, лаборатории (если не уверен в названии — тип организации и знак ≈). Для каждой части укажи: часть; делает ли клиент её сам; кто делает или может делать; что партнёр вносит (технологию, образцы, оборудование, испытательную базу, специалистов); что получает (оплату, долю, заказ на серию, права, доступ к технологии); форму работы (контракт, совместная разработка, лицензия, альянс). Партнёр должен усиливать клиента против конкурентов, а не быть союзником конкурента.
+Этапы — только до опытного образца и его испытаний, с участниками и ориентировочными сроками.
+Симбиотический эффект — одной-двумя фразами: какое преимущество клиент получает вместе с партнёрами, которого не получил бы один.
+
+Ответ дай ОДНИМ блоком JSON без пояснений вне блока:
+{"parts":[{"part":"","own":"да / нет / частично","who":"","contributes":"","gets":"","form":""}],"stages":["этап 1","этап 2"],"effect":""}`}
+function planPromptOld(){
  return `Ты работаешь как генератор технологий «Аристотель» (методика «Сократ», М. Секора) в связке с генератором эффективности АСУИР (asuir.org).
 ПРОБЛЕМА / ЦЕЛЬ: ${$("#prob").value.trim()}
 КОНКУРЕНТЫ: ${$("#comp").value.trim()||"—"}
@@ -376,11 +393,18 @@ ${selectedText()||BEST.map(b=>`- ${b.title}: ${b.why||""}`).join("\n")||"- [ре
 Ответ дай ОДНИМ блоком JSON без пояснений вне блока:
 {"partners":[{"who":"","contributes":"","gets":"","form":""}],"production":{"product":"","equipment":"","equipment_cost":число,"perf":число,"staff":число,"shop_cost_per_day":число,"price":число,"components":[{"name":"","qty":число,"price":число}]},"stages":["этап 1","этап 2"]}
 Сомнительные цифры помечай знаком ≈ в названиях.`}
-async function copyPlan(){const pm=t=>{$("#planMsg").textContent=t};const p=planPrompt();try{await navigator.clipboard.writeText(p);pm("✓ Запрос скопирован. Вставьте его в ИИ (Ctrl+V); ответ — в поле ниже, затем «Разобрать план».")}catch(e){const t=document.createElement("textarea");t.value=p;document.body.appendChild(t);t.select();try{document.execCommand("copy");pm("✓ Запрос скопирован.")}catch(_){pm("Не удалось скопировать")}t.remove()}}
+async function copyPlan(){const pm=t=>{$("#planMsg").textContent=t};const p=planPrompt();try{await navigator.clipboard.writeText(p);pm("✓ Запрос скопирован. Вставьте его в ИИ (Ctrl+V); ответ — в поле ниже, затем «Разобрать партнёров».")}catch(e){const t=document.createElement("textarea");t.value=p;document.body.appendChild(t);t.select();try{document.execCommand("copy");pm("✓ Запрос скопирован.")}catch(_){pm("Не удалось скопировать")}t.remove()}}
 let PLAN=null;
 function parsePlan(){const t=$("#plan").value,a=t.indexOf("{"),z=t.lastIndexOf("}");if(a<0||z<a){$("#planOut").innerHTML='<p class="wrn">В ответе не найден блок { … }</p>';return}
  try{PLAN=JSON.parse(t.slice(a,z+1))}catch(e){$("#planOut").innerHTML='<p class="wrn">Ответ не читается как JSON: '+esc(e.message)+'</p>';return}drawPlan();save(true)}
-function drawPlan(){if(!PLAN){$("#planOut").innerHTML="";return}const P=PLAN.partners||[],pr=PLAN.production||{},c=pr.components||[],st=PLAN.stages||[];
+function drawPlan(){if(!PLAN){$("#planOut").innerHTML="";return}
+ if(PLAN.parts){const Q=PLAN.parts,st=PLAN.stages||[];
+  $("#planOut").innerHTML=`<h3 class="ln">Партнёры по частям изделия</h3><div class="wrap"><table class="res"><tr><th>Часть изделия</th><th>Делаем сами?</th><th>Кто делает или может делать</th><th>Что вносит</th><th>Что получает</th><th>Форма</th></tr>${Q.map(x=>`<tr><td><b>${esc(x.part)}</b></td><td>${esc(x.own)}</td><td>${esc(x.who)}</td><td>${esc(x.contributes)}</td><td>${esc(x.gets)}</td><td>${esc(x.form)}</td></tr>`).join("")}</table></div>`+
+  (st.length?`<h3 class="ln">Этапы до опытного образца</h3><ol style="padding-left:20px;font-size:13.5px;line-height:1.6">${st.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"")+
+  (PLAN.effect?`<p class="sub" style="margin-top:8px"><b>Симбиотический эффект:</b> ${esc(PLAN.effect)}</p>`:"");
+  if(PLAN.effect&&!$("#lm_sym").value.trim())$("#lm_sym").value=PLAN.effect;return}
+ drawPlanOld()}
+function drawPlanOld(){if(!PLAN){$("#planOut").innerHTML="";return}const P=PLAN.partners||[],pr=PLAN.production||{},c=pr.components||[],st=PLAN.stages||[];
  const bom=c.reduce((s,x)=>s+(+x.qty||0)*(+x.price||0),0);let calcHtml="";
  if(+pr.perf>0&&bom>0){const s=.10,W=10000,staff=+pr.staff||1,fixed=(+pr.equipment_cost||0)/5/365+(+pr.shop_cost_per_day||0),dir=fixed+staff*W/30,unit=bom+dir/pr.perf,req=Math.ceil(dir/(bom*s));
   const ok=pr.perf>=req,profit=pr.price?Math.round(pr.perf*(pr.price-unit)*30):null;

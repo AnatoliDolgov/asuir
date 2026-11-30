@@ -137,15 +137,15 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 <div class="no-print"><button class="btn" onclick="parseMan()">Parse solutions</button></div></div>
 </div>
 
-<div class="card lm hid" id="spCard" style="display:none">
-<h1>5. Partners and transfer to production</h1>
-<p class="sub">The product is created together with partners — institutes and enterprises: development, prototype, tests, pilot batch. The result is the input data for serial production in ASUIR Production.</p>
-<div class="no-print"><button class="btn" onclick="copyPlan()">Request for AI: partners, stages, serial production</button> <span id="planMsg" class="okk" style="font-size:13.5px"></span></div>
+<div class="card lm" id="spCard" style="display:none">
+<h1>5. Partners: development and prototype</h1>
+<p class="sub">For each part of the product the AI finds who already makes it or can make it: what the partner contributes, what it gets, and in what form you work together.</p>
+<div class="no-print"><button class="btn" onclick="copyPlan()">Request for AI: partners by product part</button> <span id="planMsg" class="okk" style="font-size:13.5px"></span></div>
 <textarea id="plan" placeholder="Paste the AI’s answer here" style="min-height:80px;margin-top:6px"></textarea>
-<div class="no-print" style="margin-top:6px"><button class="btn" onclick="parsePlan()">Parse plan</button></div>
+<div class="no-print" style="margin-top:6px"><button class="btn" onclick="parsePlan()">Parse partners</button></div>
 <div id="planOut"></div>
-<button class="btn no-print" style="margin-top:10px" onclick="handoff()">Transfer to ASUIR Production →</button>
-<p class="note">The button opens ASUIR Production with the fields already filled in: product, equipment, output, workers, shop costs, components, price.</p>
+<button class="btn no-print" style="margin-top:10px;display:none" onclick="handoff()">Transfer to ASUIR Production →</button>
+<p class="note" style="display:none">The button opens ASUIR Production with the fields already filled in: product, equipment, output, workers, shop costs, components, price.</p>
 </div>
 
 <details class="card no-print" id="aiCard"><summary style="cursor:pointer;font-weight:600;color:#1f4e78">AI connection (optional) — analysis and check with one button, without copying between sites</summary>
@@ -160,7 +160,7 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 <div style="margin-top:8px"><button class="btn" onclick="aiSave()">Save connection</button> <span id="aiState" class="m"></span></div>
 </details>
 <div class="card" id="stCard">
-<h1>5. Repository of tasks and solutions</h1>
+<h1>6. Repository of tasks and solutions</h1>
 <p class="sub">Tasks and solutions accumulate in the repository. A record is private by default — only the author sees it; once published, everyone sees it. A complex task is decomposed into components; a solution found can be turned into a new task. This is how the task tree grows in the repository.</p>
 <div id="auth" class="bar2"></div>
 <div class="grid" style="margin:8px 0"><div><label>Status</label><select id="st_status"><option value="announced">announced</option><option value="solving">in progress</option><option value="solved">solved</option></select></div>
@@ -360,6 +360,23 @@ function combo(){const sel=BR.filter(x=>SOL[x.id]&&SOL[x.id]._sel).map(x=>({x,o:
 function selected(){return BR.filter(x=>SOL[x.id]&&SOL[x.id]._sel).map(x=>({x,o:SOL[x.id]}))}
 function selectedText(){const a=BEST.filter(b=>b._sel).map(b=>`- ${b.title}: ${b.why||""}`),b=selected().map(s=>`- ${s.o.solution}${s.o.technology?" ("+s.o.technology+")":""}`);return a.concat(b).join("\n")}
 function planPrompt(){
+ return `You work as the "Aristotle" technology generator (the "Socrates" methodology, M. Sekora). The task is a symbiotic strategy: find partners for development and the prototype.
+PRODUCT / TASK: ${$("#prob").value.trim()}
+COMPETITORS: ${$("#comp").value.trim()||"—"}
+OUR TECHNOLOGY: ${$("#own").value.trim()||"—"}
+DESIRED RESULT: ${$("#ideal").value.trim()||"—"}
+TECHNOLOGY COMPARISON CONCLUSIONS: ${CMP&&CMP.conclusions?Object.values(CMP.conclusions).join("; "):"—"}
+SELECTED SOLUTIONS:
+${selectedText()||BEST.map(b=>`- ${b.title}: ${b.why||""}`).join("\n")||"- [no solutions]"}
+
+THE CLIENT'S GOAL IS FIXED: he creates the WHOLE product. Do not propose selling components or changing the task. This is only about development and the prototype, not serial production.
+Principle: the product is divided into parts (units, technologies, work). For each part the client does not make himself or makes worse than competitors, find a partner by the principle "who already makes it or can make it": real companies, institutes, laboratories (if unsure of the name — the type of organization and the sign ≈). For each part give: the part; whether the client makes it himself; who makes or can make it; what the partner contributes (technology, samples, equipment, test facilities, specialists); what the partner gets (payment, a share, an order for the series, rights, access to the technology); the form of work (contract, joint development, license, alliance). The partner must strengthen the client against competitors, not be an ally of a competitor.
+Stages — only up to the prototype and its testing, with participants and approximate timing.
+Symbiotic effect — in one or two sentences: what advantage the client gets together with the partners that he would not get alone.
+
+Give the answer as ONE JSON block with no explanations outside the block:
+{"parts":[{"part":"","own":"yes / no / partly","who":"","contributes":"","gets":"","form":""}],"stages":["stage 1","stage 2"],"effect":""}`}
+function planPromptOld(){
  return `You act as the technology generator “Aristotle” (methodology “Socrates”, M. Secora) together with the ASUIR efficiency generator (asuir.org).
 PROBLEM / GOAL: ${$("#prob").value.trim()}
 COMPETITORS: ${$("#comp").value.trim()||"—"}
@@ -376,11 +393,18 @@ Task 2 — serial production: parameters for the efficiency generator at a wage 
 Give the answer as ONE JSON block with no explanations outside it:
 {"partners":[{"who":"","contributes":"","gets":"","form":""}],"production":{"product":"","equipment":"","equipment_cost":number,"perf":number,"staff":number,"shop_cost_per_day":number,"price":number,"components":[{"name":"","qty":number,"price":number}]},"stages":["stage 1","stage 2"]}
 Mark doubtful figures with ≈ in the names.`}
-async function copyPlan(){const pm=t=>{$("#planMsg").textContent=t};const p=planPrompt();try{await navigator.clipboard.writeText(p);pm("✓ Request copied. Paste it into the AI (Ctrl+V); the answer — into the field below, then “Parse plan”.")}catch(e){const t=document.createElement("textarea");t.value=p;document.body.appendChild(t);t.select();try{document.execCommand("copy");pm("✓ Request copied.")}catch(_){pm("Could not copy")}t.remove()}}
+async function copyPlan(){const pm=t=>{$("#planMsg").textContent=t};const p=planPrompt();try{await navigator.clipboard.writeText(p);pm("✓ Request copied. Paste it into the AI (Ctrl+V); paste the answer into the field below, then click “Parse partners”.")}catch(e){const t=document.createElement("textarea");t.value=p;document.body.appendChild(t);t.select();try{document.execCommand("copy");pm("✓ Request copied.")}catch(_){pm("Could not copy")}t.remove()}}
 let PLAN=null;
 function parsePlan(){const t=$("#plan").value,a=t.indexOf("{"),z=t.lastIndexOf("}");if(a<0||z<a){$("#planOut").innerHTML='<p class="wrn">No { … } block found in the answer { … }</p>';return}
  try{PLAN=JSON.parse(t.slice(a,z+1))}catch(e){$("#planOut").innerHTML='<p class="wrn">The answer cannot be read as JSON: '+esc(e.message)+'</p>';return}drawPlan();save(true)}
-function drawPlan(){if(!PLAN){$("#planOut").innerHTML="";return}const P=PLAN.partners||[],pr=PLAN.production||{},c=pr.components||[],st=PLAN.stages||[];
+function drawPlan(){if(!PLAN){$("#planOut").innerHTML="";return}
+ if(PLAN.parts){const Q=PLAN.parts,st=PLAN.stages||[];
+  $("#planOut").innerHTML=`<h3 class="ln">Partners by product part</h3><div class="wrap"><table class="res"><tr><th>Product part</th><th>Do we make it?</th><th>Who makes or can make it</th><th>Contributes</th><th>Gets</th><th>Form</th></tr>${Q.map(x=>`<tr><td><b>${esc(x.part)}</b></td><td>${esc(x.own)}</td><td>${esc(x.who)}</td><td>${esc(x.contributes)}</td><td>${esc(x.gets)}</td><td>${esc(x.form)}</td></tr>`).join("")}</table></div>`+
+  (st.length?`<h3 class="ln">Stages up to the prototype</h3><ol style="padding-left:20px;font-size:13.5px;line-height:1.6">${st.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"")+
+  (PLAN.effect?`<p class="sub" style="margin-top:8px"><b>Symbiotic effect:</b> ${esc(PLAN.effect)}</p>`:"");
+  if(PLAN.effect&&!$("#lm_sym").value.trim())$("#lm_sym").value=PLAN.effect;return}
+ drawPlanOld()}
+function drawPlanOld(){if(!PLAN){$("#planOut").innerHTML="";return}const P=PLAN.partners||[],pr=PLAN.production||{},c=pr.components||[],st=PLAN.stages||[];
  const bom=c.reduce((s,x)=>s+(+x.qty||0)*(+x.price||0),0);let calcHtml="";
  if(+pr.perf>0&&bom>0){const s=.10,W=10000,staff=+pr.staff||1,fixed=(+pr.equipment_cost||0)/5/365+(+pr.shop_cost_per_day||0),dir=fixed+staff*W/30,unit=bom+dir/pr.perf,req=Math.ceil(dir/(bom*s));
   const ok=pr.perf>=req,profit=pr.price?Math.round(pr.perf*(pr.price-unit)*30):null;
