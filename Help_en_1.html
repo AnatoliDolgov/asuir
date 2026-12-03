@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ASUIR v4 - Help & Documentation</title>
+    <style>
+        :root {
+            --primary-blue: #1f4e78;
+            --light-blue: #2b5b84;
+            --accent-blue: #31859c;
+            --orange-brown: #c65911;
+            --dark-green: #375623;
+            --light-green-bg: #e2efda;
+            --main-green-bg: #c6e0b4;
+            --text-dark: #333333;
+            --border-color: #bfbfbf;
+            --accent-orange: #ed7d31;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6f8;
+            color: var(--text-dark);
+            padding: 30px 15px;
+        }
+
+        /* GLOBAL NAVIGATION PANEL STYLES */
+        .nav-tabs-container {
+            max-width: 950px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 10px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+            .nav-tab:hover {
+                color: var(--orange-brown);
+                border-color: var(--orange-brown);
+                background: #fff8f5;
+            }
+
+            .nav-tab.active-page {
+                color: #ffffff;
+                border-color: var(--primary-blue);
+                background: var(--primary-blue);
+                pointer-events: none;
+                box-shadow: none;
+            }
+
+        /* LANGUAGE SWITCHER TABS */
+        .lang-switcher {
+            max-width: 950px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .lang-btn {
+            padding: 12px 25px;
+            font-size: 14px;
+            font-weight: bold;
+            background: #e2e8f0;
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            cursor: pointer;
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
+            margin-right: 5px;
+            color: #475569;
+            transition: all 0.2s;
+        }
+
+            .lang-btn:hover {
+                background: #f1f5f9;
+            }
+
+            .lang-btn.active-lang {
+                background: #ffffff;
+                color: var(--primary-blue);
+                border-top: 3px solid var(--primary-blue);
+                position: relative;
+                top: 2px;
+            }
+
+        /* MAIN CONTENT HOLDER */
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+            padding: 35px;
+        }
+
+        .help-content {
+            display: none;
+        }
+
+            .help-content.active-content {
+                display: block;
+            }
+
+        /* TYPOGRAPHY & LAYOUT STYLES */
+        h1 {
+            color: var(--primary-blue);
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--light-blue);
+            font-size: 16px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            color: var(--primary-blue);
+            font-size: 14px;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #334155;
+            text-align: justify;
+        }
+
+        /* CALLOUT BOXES */
+        .platform-mission {
+            background-color: #fdf5f0;
+            border-left: 5px solid var(--accent-orange);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+            .platform-mission h3 {
+                color: var(--orange-brown);
+                font-size: 15px;
+                margin-bottom: 10px;
+            }
+
+        .info-highlight {
+            background-color: #e2efda;
+            border-left: 4px solid var(--dark-green);
+            padding: 12px 15px;
+            margin: 15px 0;
+            font-size: 13.5px;
+            border-radius: 3px;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        li {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        strong {
+            color: #0f172a;
+        }
+
+        /* ИЛЛЮСТРАЦИИ / СКРИНШОТЫ */
+        .image-container {
+            margin: 15px 0 25px 0;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .screenshot-img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .image-caption {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 6px;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .meta-box {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+
+            .meta-box p {
+                margin-bottom: 8px;
+                font-size: 13px;
+            }
+
+                .meta-box p:last-child {
+                    margin-bottom: 0;
+                }
+
+        .appendix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+            .appendix-table th, .appendix-table td {
+                border: 1px solid var(--border-color);
+                padding: 10px 12px;
+                font-size: 13px;
+                text-align: left;
+            }
+
+            .appendix-table th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+                color: var(--primary-blue);
+            }
+
+        /* МОДАЛЬНОЕ ОКНО ОБРАТНОЙ СВЯЗИ */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            padding-top: 60px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: #fff;
+            max-width: 500px;
+            margin: auto;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 16px;
+            top: 12px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6c7a8a;
+        }
+
+            .modal-close:hover {
+                color: #1a2632;
+            }
+    </style>
+
+    <!-- Счётчик GoatCounter ОТКЛЮЧЁН, НЕ УДАЛЁН (12.11.2026, на время рассмотрения заявки DPGA). Чтобы вернуть, снимите этот комментарий.
+    <script data-goatcounter="https://anatolidolgov.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+    -->
+
+    <!-- Google Analytics -->
+    <!-- Google Analytics: включается только после согласия посетителя; выбор хранится в браузере (asuir_ga_consent) -->
+    <script>
+                (function () {
+                    var KEY = 'asuir_ga_consent', ID = 'G-KWFQ8P31GG';
+                    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+                    function set(v) { try { localStorage.setItem(KEY, v); } catch (e) { } }
+                    function loadGA() {
+                        var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.appendChild(s);
+                        window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+                        gtag('js', new Date()); gtag('config', ID);
+                    }
+                    if (get() === 'yes') { loadGA(); return; }
+                    if (get() === 'no') return;
+                    document.addEventListener('DOMContentLoaded', function () {
+                        var L = (function () { var q = new URLSearchParams(location.search).get('lang'); if (q === 'ru' || q === 'en') return q; var r = (document.referrer || '').toLowerCase(); if (r.indexOf('_en') > -1) return 'en'; if (r.indexOf('_ru') > -1) return 'ru'; try { return localStorage.getItem('asuir_lang') || 'ru'; } catch (e) { return 'ru'; } })();
+                        var TX = { ru: ["Сайт считает посещения с помощью Google Analytics. Разрешить?", "Согласен", "Нет", "Подробнее", "/privacy.html#ru"], en: ["This site counts visits with Google Analytics. Allow it?", "Agree", "No", "Details", "/privacy.html"] }[L];
+                        var b = document.createElement('div');
+                        b.id = 'ga-consent';
+                        b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#1f4e78;color:#fff;padding:10px 16px;font:14px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;box-shadow:0 -2px 8px rgba(0,0,0,.2);';
+                        b.innerHTML = '<span>' + TX[0] + ' <a href="' + TX[4] + '" style="color:#cfe3f7;">' + TX[3] + '</a></span>' +
+                            '<button type="button" data-v="yes" style="background:#fff;color:#1f4e78;border:0;border-radius:4px;padding:6px 16px;font-weight:700;cursor:pointer;">' + TX[1] + '</button>' +
+                            '<button type="button" data-v="no" style="background:transparent;color:#fff;border:1px solid #cfe3f7;border-radius:4px;padding:6px 16px;cursor:pointer;">' + TX[2] + '</button>';
+                        b.addEventListener('click', function (e) {
+                            var v = e.target.getAttribute && e.target.getAttribute('data-v'); if (!v) return;
+                            set(v); b.remove(); document.body.style.paddingBottom = ''; if (v === 'yes') loadGA();
+                        });
+                        document.body.appendChild(b); var padGA = function () { if (b.isConnected) document.body.style.paddingBottom = b.offsetHeight + 'px'; }; padGA(); window.addEventListener('resize', padGA);
+                    });
+                })();
+    </script>
+</head>
+<body>
+
+    <!-- Навигационная панель АСУИР верхнего уровня -->
+    <div class="nav-tabs-container">
+        <a href="index_ru.html" id="nav-link-dashboard" class="nav-tab">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span id="txt-tab-dashboard">Главная панель</span>
+        </a>
+
+        <a href="ASUIRGemeniCalculatOptimizer_ru.html" id="nav-link-optimizer" class="nav-tab">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="15" x2="15" y2="15"></line><line x1="12" y1="9" x2="12" y2="15"></line></svg>
+            <span id="txt-tab-asuir">АСУИР</span>
+        </a>
+        <a href="ASUIRServices_ru.html" id="nav-link-optimizer" class="nav-tab">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="15" x2="15" y2="15"></line><line x1="12" y1="9" x2="12" y2="15"></line></svg>
+            <span id="txt-tab-asuir">АСУИР — УСЛУГИ</span>
+        </a>
+
+        <a href="#" class="nav-tab active-page">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span id="txt-tab-doc">Documentation</span>
+        </a>
+        <!-- ВКЛАДКА ОБРАТНОЙ СВЯЗИ -->
+        <a href="#" onclick="openModal('feedback-modal')" class="nav-tab">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span id="txt-tab-feedback">Обратная связь</span>
+        </a>
+    </div>
+
+    <!-- Переключатель языков -->
+    <div class="lang-switcher">
+        <button id="btn-ru" class="lang-btn" onclick="switchLang('ru')">Русский (RU)</button>
+        <button id="btn-en" class="lang-btn" onclick="switchLang('en')">English (EN)</button>
+    </div>
+
+    <div class="container">
+
+        <!-- ======================================================== -->
+        <!-- РУССКАЯ ВЕРСИЯ СПРАВКИ -->
+        <!-- ======================================================== -->
+        <div id="content-ru" class="help-content">
+            <h1>АСУИР - бесплатный автоматизированный генератор сверхэффективных производств</h1>
+
+
+            <p>
+                Производство с возможностью переналадки оборудования на новый вид продукции.
+            </p>
+            <p>Создание собственного производства в автоматическом режиме с помощью ИИ Claude (Anthropic) – все за один клик</p>
+
+            <p>
+                Добро пожаловать, АСУИР – технология создания производств и возвращения промышленности, с одновременным улучшением и выравниванием уровня жизни во всех странах. При параметрах производства, выбранных с помощью АСУИР, обеспечивается себестоимость на еденицу продукции на уровне Бангладеш, зарплат на уровне США и выше, а также предпринимательского дохода наивысшего.
+            </p>
+
+            <p>Алгоритмы экономики платформы АСУИР идентичны везде – в любой стране: <b>Цены произведенной продукции:</b> уровень Бангладеш + <b>Зарплата наемного рабочего:</b> на уровне Швейцарии и округа Колумбия (США) + <b>доход предпринимателя:</b> $100к – $1,000к / мес.</p>
+            <p>При этом предпринимателю нет необходимости работать самому – в расчетах заложена оплата наемного персонала на уровне $10,000 / мес каждому.</p>
+            <p><b>В системе обеспечивается производство с возможностью переналадки оборудования на новый вид продукции </b>- создание нового производства на основе уже имеющегося оборудования для производства родственной для него продукции;</p>
+
+            <div class="meta-box">
+                <p><strong>🏛 Государственная экспертиза и верификация:</strong></p>
+                <p>
+                    • Алгоритмы, положенные в основу платформы АСУИР, прошли экспертизу в Министерстве экономического развития России в 2011 году. По инициативе Президента Д. А. Медведева платформа была рекомендована к рассмотрению в профильных
+                    экспертных группах для выработки единой стратегии формирования экономической политики России (исх. ОГ-Д19-2366 от 09.12.2011).
+                </p>
+                <p>• Сертификация платформы АСУИР произведена в 2025 году. Сертификат подписан генеральным директором АСИ С. В. Чупшевой и директором Фонда Росконгресс А. А. Стуглевым.</p>
+            </div>
+
+            <h2><b>🏛 Пример сгенерированных производств с доходом домохозяйств от $23,000 до $3,000,000 в месяц</b></h2>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="11111.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок11111">
+            </div>
+
+            <h2><b>🏛 Создание собственного производства в автоматическом режиме с помощью ИИ Claude (Anthropic), ChatGPT или Gemini</b></h2>
+            <p>
+                При необходимости создание производственной линии может быть доверено ИИ Claude (Anthropic) — он автоматически подберёт оборудование, оснастку, цеховые расходы, сырьё и комплектующие, произведёт все расчёты,
+                в том числе экономической эффективности и предпринимательского дохода. Производственную линию может собрать любой человек без опыта в бизнесе или технике — достаточно уметь сформулировать, что вы хотите производить
+            </p>
+
+
+            <h2>Как это сделать?</h2>
+            <ul>
+                <li>Откройте <b>Claude</b>— ИИ-ассистент Anthropic (сайт claude.ai), ChatGPT (https://chatgpt.com) или Gemini(https://gemini.google.com)</li>
+                <li>
+                    1. Откройте свой ИИ. В поле для текста внизу экрана вставьте запрос:
+                    «Прочитай https://asuir.org/asuir-ai.txt и сформируй по нему производственную линию для: [ваше изделие]. Страна: [ваша страна]». Нажмите Enter
+                </li>
+                <li>
+                    2. Через 2–5 минут ИИ ответит таблицами: оборудование, детали, расходы цеха, цена такого же изделия за границей. Всё вам осталось выбрать тему и заполнить таблицы.
+                </li>
+                <li>
+                    3. На asuir.org откройте «Создать свою производственную линию», выберите похожую тему и замените цифры на цифры из ответа ИИ:
+                    <ul>
+                        <li> <b>Вкладка 1</b>— стоимость оборудования, штук в день, количество рабочих;</li>
+                        <li>
+                            <b>Вкладка 2</b>- расходы цеха;
+                        </li>
+                        <li>
+                            <b>Вкладка 3</b>— комлектующие;
+                        </li>
+                        <li>
+                            Готовый расчёт — на вкладке «🎯 5. Результаты».
+                        </li>
+                    </ul>
+                </li>
+                <li style="display:none">
+                    4. Через 2–5 минут ИИ ответит таблицами: оборудование, детали, расходы цеха, цена такого же изделия за границей. Всё вам осталось выбрать тему и заполнить таблицы.
+                </li>
+
+            </ul>
+            <p>
+                Останется только просмотреть результат — ИИ самостоятельно подберёт производственную линию, комплектующие, сырье, с реальными ссылками и ценами и покажет итоговый расчёт: себестоимость, точку безубыточности,
+                срок окупаемости оборудования и прогнозируемый доход в месяц.
+            </p>
+            <p>
+                печатать код, разбираться в формулах или самостоятельно искать поставщиков не нужно.
+            </p>
+
+
+            <h2><b>🏛 Создание собственного производства на основе уже имеющихся</b></h2>
+            <p>Создание собственного производства на основе уже имеющихся в листинге осуществляется выбором линии в листинге, с последующим выбором <b>«Спецификации»</b> и нажатием кнопки <b>«Загрузить производственную линию в калькулятор».</b> Все!.</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="2222.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок2222">
+            </div>
+
+            <p>Просмотр выбранной производственной линии производится после выбора раздела <b>«Загрузка новой производственной линии»</b> и разблокирования загрузки нажатия кнопки <b>«Активировать режим Админа»</b>.</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="3333.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок3333">
+            </div>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="4444.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок4444">
+            </div>
+
+            <p>После чего вы можете:</p>
+            <p>• либо просто записать в базу загруженную производственную линию как свою собственную, путем нажатия кнопки <b>«Зафиксировать станок, оснастку и комплектующую в Базу»</b> в секции 1 .</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="5555.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок5555">
+            </div>
+            <p>
+                • либо сделать это после коррекции характеристик загруженной производственной линии – начав  выбора темы производства (вручную или из каталога – раздел «Тематика производства»)
+                и самой производственной линии в Алибабе (раздел <b>«Название станка»</b>) в секции 1, отметив ссылку в текстовом поле.
+            </p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="6666.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок6666">
+            </div>
+
+            <p>При необходимости вы можете изменить состав затрат на бизнес и комплектующие, выбрав необходимые в Алибабе – результаты немедленно отображаются в 5-й секции.</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="7777.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок7777">
+            </div>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="8888.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок8888">
+            </div>
+
+            <p>Откорректированный результат вы можете записать в базу как собственное производство путем нажатия в секции 1 кнопки <b>«Зафиксировать станок, оснастку и комплектующие в базу»</b>.</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="9999.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок9999">
+            </div>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="10000.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок10000">
+            </div>
+
+            <h2><b>🏛 Удаление из базы собственной производственной линии</b></h2>
+            <p>После нажатия «Аdmin Active» выберите в <b>«Листинге производственных линий»</b> необходимую собственную производственную линии и отправьте ее в корзину.</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="11000.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок11000">
+            </div>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="12000.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок12000">
+            </div>
+            <h2><b>🏛 Создание нового производства на основе уже имеющегося оборудования для производства родственной для него продукции </b></h2>
+            <p>
+                Создав производственную линию вы можете с помощью перестроечного модуля дополнить ее для производства новых изделий
+            </p>
+            <p><b>Что такое модуль. Это набор дополнений к оборудованию: формы, приспособления, инструмент, программы. Само оборудование, рабочие и помещение остаются тем же. Вы докупаете только этот набор, и линия начинает выпускать другое изделие. Например, линия сборки простых кварцевых часов после покупки модуля за $300 выпускает женские кварцевые часы, а переход занимает 1 час.</b></p>
+
+            <h3>Выбор новых модулей под производства новых продуктов</h3>
+            <ol>
+                <li>Откройте на asuir.org вкладку <b>«Создать свою производственную линию»</b>.</li>
+                <li>Выберите тему в каталоге, например <b>«Сборка часов»</b>, и класс изделия.</li>
+                <li>Вверху страницы нажмите вкладку <b>«🧩 6. Модули: другие изделия»</b>.</li>
+            </ol>
+            <p>Откроется таблица. Над ней написано, какое оборудование остаётся тем же («Оборудование остаётся то же») и сколько в день стоят ваши постоянные расходы: оборудование, зарплата рабочим по $10 000 в месяц, помещение.</p>
+            <p>Если для темы модули ещё не подобраны, вместо таблицы будет надпись «Для этой темы модули пока не подобраны».</p>
+
+            <h3>Что показывает таблица</h3>
+            <p>Каждая строка — одно изделие, которое можно выпускать на этом оборудовании. Колонки слева направо:</p>
+            <table class="appendix-table">
+                <tr><th>Колонка на экране</th><th>Что в ней</th></tr>
+                <tr><td>Что ещё можно выпускать</td><td>Название изделия и метка под ним (см. ниже)</td></tr>
+                <tr><td>Что докупить к оборудованию (модуль)</td><td>Состав модуля. Подчёркнутое название со знаком ↗ открывает товар у поставщика</td></tr>
+                <tr><td>Сколько стоит модуль</td><td>Цена модуля; под ней — сколько длится переход на изделие и во сколько обходится простой линии на это время</td></tr>
+                <tr><td>Выпуск за день</td><td>Сколько изделий линия делает за день</td></tr>
+                <tr><td>Детали на 1 изделие</td><td>Сколько деталей нужно на одно изделие и сколько они стоят вместе</td></tr>
+                <tr><td>Во сколько вам обходится 1 изделие</td><td>Себестоимость вашего изделия</td></tr>
+                <tr><td>Такое же изделие, привезённое из-за границы</td><td>Цена такого же изделия с завода за границей, вместе с доставкой и пошлиной</td></tr>
+                <tr><td>Ваше дешевле привезённого на</td><td>На сколько долларов ваше изделие дешевле привезённого; если дороже — «ваше дороже на …»</td></tr>
+                <tr><td>Ваша прибыль за месяц</td><td>Сколько вы зарабатываете в месяц на этом изделии</td></tr>
+            </table>
+            <p>Метки под названием изделия:</p>
+            <ul>
+                <li>«есть в каталоге» — для этого изделия на сайте есть полный готовый расчёт;</li>
+                <li>«новый» — изделие посчитано только здесь;</li>
+                <li>«нужно другое оборудование» — модулем уже не обойтись;</li>
+                <li>«сейчас открыто» — то, что ваша линия выпускает сейчас.</li>
+            </ul>
+
+            <h3>Как выбрать поставщиков для модуля и деталей</h3>
+            <ol>
+                <li>Под строкой изделия нажмите <b>«📋 Ссылки и цены: оснастка модуля и детали — выбрано … из …»</b>.</li>
+                <li>Откроется таблица из двух частей: <b>«🧩 Оснастка модуля»</b> (то, что докупается к оборудованию один раз) и <b>«📦 Детали на 1 изделие»</b>.</li>
+                <li>
+                    В каждой строке:
+                    <ul>
+                        <li>в поле <b>«Ссылка»</b> уже стоит начальная ссылка на товар; кнопка 🔗 рядом открывает его у поставщика;</li>
+                        <li>чтобы найти другой вариант, выберите поставщика в списке (Alibaba, 1688, Made-in-China и др.) и нажмите 🔍 — откроется поиск этого товара;</li>
+                        <li>нашли подходящий товар — скопируйте адрес его страницы из браузера и вставьте в поле «Ссылка»; если знаете цену, впишите её в поле «Цена 1 шт. ($)».</li>
+                    </ul>
+                </li>
+                <li>Рядом с выбранной позицией появится зелёная галочка ✓, а счётчик «выбрано … из …» увеличится. Расчёт в таблице сразу пересчитается по вашей цене.</li>
+            </ol>
+            <p>Ваши ссылки и цены сохраняются в вашем браузере и остаются после перезагрузки страницы. Если вы впишете цены всех частей модуля, цена модуля будет считаться по вашим ценам, и под ней появится пометка «по вашим ценам».</p>
+
+            <h3>Как перенастроить линию на другое изделие</h3>
+            <ol>
+                <li>В строке нужного изделия нажмите синюю кнопку <b>«🔧 Перенастроить линию на это изделие»</b>.</li>
+                <li>Появится сообщение: линия перенастроена, оборудование, рабочие и помещение те же, к стоимости оборудования добавлен модуль. Нажмите «ОК».</li>
+                <li>Откроется вкладка <b>«🎯 5. Результаты»</b> с расчётом нового изделия.</li>
+                <li>Чтобы сохранить линию, на вкладке <b>«💰 1. Прямые затраты бизнеса»</b> нажмите <b>«💾 Зафиксировать станок, оснастку и комплектующие в Базу»</b>. Линия появится в листинге под названием нового изделия, со всеми ссылками.</li>
+            </ol>
+            <p>Что изменилось после перенастройки:</p>
+            <ul>
+                <li>на вкладке «💰 1. Прямые затраты бизнеса» стоимость оборудования выросла на цену модуля, а ниже появился список оснастки модуля со ссылками;</li>
+                <li>на вкладке «⚙️ 3. Сырьё и комплектующие» стоят детали нового изделия — вместе с вашими ссылками и ценами, если вы их выбрали;</li>
+                <li>выпуск за день и цена такого же изделия за границей — уже для нового изделия.</li>
+            </ul>
+
+            <h3>Что важно знать</h3>
+            <ul>
+                <li>Цены в таблице — первые ориентиры. Точные цены видны на странице поставщика по ссылке.</li>
+                <li>Пока линия не сохранена в базу, выбранные ссылки и цены хранятся только в этом браузере. На другом компьютере или телефоне их не будет.</li>
+            </ul>
+            <!-- ДОБАВЛЕНО 28.11.2026: справка по Каталогу, FlowSolve и Аристотелю -->
+            <h2><b>🏛 Каталог: оборудование, модули, продукция</b></h2>
+            <p>Каталог собирает все готовые линии из генератора АСУИР в одну таблицу. Каждая строка — связка: <b>оборудование + модуль + продукция</b>. Одно и то же оборудование с разными модулями выпускает разные изделия; одно изделие можно сделать на разном оборудовании.</p>
+            <h3>Как пользоваться</h3>
+            <ol>
+                <li>Откройте вкладку <b>«Каталог»</b> в верхнем меню сайта.</li>
+                <li>Выберите, с чего начать, — одна из трёх кнопок над таблицей:
+                    <ul>
+                        <li><b>«Оборудование → Продукция → Модули»</b> — у вас уже есть оборудование, и вы хотите знать, что ещё на нём выпускать;</li>
+                        <li><b>«Продукция → Модули → Оборудование»</b> — вы знаете, что хотите выпускать, и ищете, на чём;</li>
+                        <li><b>«Модули → Оборудование → Продукция»</b> — смотрите, где ещё пригодится модуль.</li>
+                    </ul>
+                </li>
+                <li>Нажмите название в таблице — останутся только связки с ним. Чтобы вернуться ко всей таблице, нажмите «показать все».</li>
+                <li>Стрелка <b>↗</b> открывает эту линию в генераторе АСУИР с полным расчётом.</li>
+            </ol>
+            <h3>Что ещё есть над таблицей</h3>
+            <ul>
+                <li><b>Поле поиска</b> — найти линию по названию.</li>
+                <li><b>Режим расчёта</b> — основной режим; страна с низкими издержками; дорогая страна (США). Таблица сразу пересчитывается.</li>
+                <li><b>Сортировка</b> — по прибыли в месяц, по тому, хватает ли оборудования, по наибольшей зарплате или по числу работников.</li>
+            </ul>
+            <p>Колонка <b>«Хватает ли оборудования»</b>: «хватает» — линия обеспечивает зарплату $10 000 на работника; «нужен больший выпуск: роботы / автоматизация» — нужна более быстрая машина или роботы.</p>
+
+            <h2><b>🏛 FlowSolve — генератор решений</b></h2>
+            <p>FlowSolve решает любую задачу по методу рекурсивного приближения: <b>Идеал → Опции → Рекурсивное уточнение</b>. Вы описываете проблему — ИИ находит варианты решения.</p>
+            <h3>Как пользоваться</h3>
+            <ol>
+                <li>В поле <b>«1. Проблема»</b> напишите, что нужно решить.</li>
+                <li>В поле <b>«2. Что влияет»</b> перечислите, что действует на результат, — по одному на строку. Можно оставить пустым: ИИ определит сам.</li>
+                <li>Нажмите <b>«Запрос для ИИ»</b>, вставьте текст в ChatGPT, Gemini или Claude, а ответ ИИ — в поле ниже, и нажмите <b>«Разобрать ответ»</b>. Если ИИ подключён, достаточно кнопки <b>«Выполнить через подключённый ИИ»</b>.</li>
+                <li>В разделе <b>«3. Вывод: варианты решения»</b> появятся 2–4 варианта. Первый — основной.</li>
+            </ol>
+            <h3>Что делает ИИ</h3>
+            <ul>
+                <li>уточняет задачу до сути;</li>
+                <li>формулирует идеальное решение — такое, которое достигается, даже если кто-то нарушает правила;</li>
+                <li>разбирает, что влияет на результат, чем можно управлять и что уже есть;</li>
+                <li>строит решение от того, что уже есть, с наименьшими изменениями, и проверяет его на худший случай.</li>
+            </ul>
+            <p>Как получено решение, видно в свёрнутом блоке «Как получено решение (для специалиста)».</p>
+            <p><b>Куда дальше.</b> Если решение делается имеющимися средствами — кнопка ведёт в генератор АСУИР. Если нужна новая технология — в «Аристотель».</p>
+            <p><b>Пример.</b> Пешеход и машина не должны одновременно оказаться на переходе. Решение: датчик скорости в светофоре видит, что машина не успеет остановиться, и включает пешеходу красный.</p>
+
+            <h2><b>🏛 Аристотель — генератор технологий</b></h2>
+            <p>Аристотель показывает, на каких технологиях работают конкуренты, и как обойти их достижения, чтобы покупали ваше изделие.</p>
+            <h3>Как пользоваться</h3>
+            <ol>
+                <li>В разделе <b>«1. Задача»</b> опишите, что вы хотите делать. Конкурентов и свою технологию можно не указывать — ИИ определит сам.</li>
+                <li>Нажмите <b>«Запрос для ИИ»</b>, вставьте текст в ИИ, его ответ — обратно, и нажмите <b>«Разобрать ответ»</b>.</li>
+                <li>Раздел <b>«3. На каких технологиях работают конкуренты»</b> — таблица: технология, кто её использует, сильные и слабые стороны, источники.</li>
+                <li>Раздел <b>«4. Как нивелировать достижения конкурентов»</b> — что делать, чтобы обойти конкурента.</li>
+            </ol>
+            <p><b>Принцип.</b> Если деталь делаете не вы — смотрите, кто и как её делает, и выбирайте лучший вариант. Если делаете вы — сравнивайте свою технологию с технологией конкурента и меняйте свою, чтобы уйти в отрыв.</p>
+            <p><b>Партнёры.</b> Раздел <b>«5. Партнёры: разработка и опытный образец»</b> — симбиотическая стратегия. Изделие делится на части, и по каждой части, которую вы не делаете сами, ИИ находит, кто её уже делает или может сделать: что партнёр вносит, что получает и в какой форме вы работаете вместе (контракт, совместная разработка, лицензия, альянс). Итог — этапы до опытного образца и то, что вы получаете вместе с партнёрами, чего не получили бы в одиночку.</p>
+            <p><b>Проверка.</b> Ответ одного ИИ можно проверить другим: «Запрос на проверку» → ответ второго ИИ → «Разобрать проверку».</p>
+            <p><b>Хранилище.</b> Задачу и решение можно сохранить у себя или опубликовать для всех; вход — через аккаунт Google. Сложную задачу можно разложить на составляющие и решать каждую отдельно.</p>
+
+            <h2><b>🏛 Подключение ИИ (необязательно)</b></h2>
+            <p>Без подключения всё работает через копирование: запрос — в любой бесплатный ИИ, ответ — обратно. Чтобы не копировать, вставьте в блоке <b>«Подключение ИИ (необязательно)»</b> на странице «Аристотеля» свой ключ. Ключ Google (Gemini) бесплатный: его выдаёт сайт aistudio.google.com. Ключ хранится только в вашем браузере и действует и в FlowSolve.</p>
+
+            <!-- БЛОК ПРЕДУПРЕЖДЕНИЯ -->
+            <div class="platform-mission" style="background-color: #f0fdf4; border-left: 5px solid var(--primary-blue); margin-top: 30px;">
+                <h3 style="color: var(--primary-blue); font-size: 16px; margin-bottom: 12px;">⚠️ Внимание! АСУИР — не средство получения сверхдоходов "из воздуха", а инструмент, показывающий КАК ИМЕННО это сделать математически – делай как я!</h3>
+                <ol style="padding-left: 20px;">
+                    <li>Это, в первую очередь, нивелирование всех производственных расходов (стоимость станков, аренда, зарплаты), чтобы итоговая себестоимость продукции была не выше уровня Бангладеш.</li>
+                    <li>Как следствие, появляется возможность не работать самому (использовать труд роботов), выплачивая наемному персоналу зарплату на уровне Америки/Швейцарии — $10,000.</li>
+                    <li>Как следствие, возможность получения дохода домохозяйством в сотни тысяч в месяц.</li>
+                </ol>
+            </div>
+
+            <div style="font-size: 11px; color: #888888; text-align: justify; margin-top: 30px; padding-top: 15px; border-top: 1px dashed #bfbfbf; line-height: 1.4;">
+                Ограничение ответственности: Информация, представленная на платформе, носит справочно-информационный характер. Разработчики не дают никаких гарантий достижения указанных финансовых результатов. Эта модель является математической абстракцией рентабельности бизнеса. Пользователь самостоятельно несет профессиональные и юридические риски, связанные с коммерческой деятельностью.
+            </div>
+            <div class="footer">
+                © АСУИР. Анатолий Долгов, Лос-Анджелес, Калифорния, США.
+                <br>Разработано при технической поддержке ИИ-ассистента Claude (Anthropic).
+                <a href="https://doi.org/10.5281/zenodo.23789163"><img src="https://zenodo.org/badge/1325356812.svg" alt="DOI"></a>
+                <br>Код — <a href="https://opensource.org/licenses/MIT" target="_blank" style="color:#6c7a8a;">лицензия MIT</a>, тексты и методика — <a href="https://creativecommons.org/licenses/by/4.0/deed.ru" target="_blank" style="color:#6c7a8a;">CC BY 4.0</a>.
+                <br><a href="/privacy.html#ru" style="color:#6c7a8a;">Политика конфиденциальности</a>
+            </div>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- ENGLISH VERSION OF HELP -->
+        <!-- ======================================================== -->
+        <div id="content-en" class="help-content">
+
+            <h1>ASUIR is a fully automated, free system that ensures highly efficient production.</h1>
+
+
+            <p>
+                Welcome to ASUIR, a technology that establishes manufacturing facilities and revives industry while improving and equalising living standards across all countries. When production parameters are selected using ASUIR, the cost per unit of output remains at the level of Bangladesh, while wages are at the level of the United States or higher and entrepreneurial income is maximised.
+            </p>
+            <p>
+                The economic algorithms of the ASUIR platform are identical everywhere, enabling production systems to be created for any country that ensure:
+            </p>
+            <p>The economic algorithms of the ASUIR platform are the same everywhere, regardless of country <b>Prices of manufactured goods: </b> Bangladesh level + <b>Wages for hired workers: </b> at the level of Switzerland and Washington, D.C. + <b>Entrepreneur’s income: </b> $100k – $1,000k / month.</p>
+            <p>At the same time, the entrepreneur does not need to work personally. The calculations include compensation for hired staff at a rate of $10,000 per month per employee.</p>
+
+            <p><b>The system supports production by enabling you to retool equipment for a new product type</b> — that is, to create a new production line based on existing equipment for manufacturing related products</p>
+
+            <div class="meta-box">
+                <p><strong>🏛 Government Review and Verification:</strong></p>
+                <p>
+                    • The algorithms underlying the ASUIR platform were reviewed by the Russian Ministry of Economic Development in 2011. At the initiative of President Dmitry Medvedev, relevant expert groups were recommended to review the platform and develop a unified
+                    strategy for shaping Russia’s economic policy (Ref. OG-D19-2366, December 9, 2011).
+                </p>
+                <p>• The ASUIR platform was certified in 2025. The certificate was signed by ASI Director General S. V. Chupsheva and Roscongress Foundation Director A. A. Stuglev.</p>
+            </div>
+
+            <h2>🏛 Here is an example of a generated business with a household income ranging from $23,000 to $3,000,000 per month.</h2>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="22222.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 22222">
+            </div>
+
+
+
+            <h2><b>🏛 Setting up your own production automatically with AI: Claude (Anthropic), ChatGPT or Gemini</b></h2>
+            <p>
+                If you wish, you can entrust building a production line to AI — Claude (Anthropic), ChatGPT or Gemini. It will select the equipment, tooling, shop expenses, raw materials and components. Anyone can build a production line,
+                with no experience in business or engineering — all you need is to say what you want to produce.
+            </p>
+            <h2>How do I do this?</h2>
+            <ol>
+                <li>
+                    Open your AI: <b>Claude</b> (claude.ai), <b>ChatGPT</b> (chatgpt.com) or <b>Gemini</b> (gemini.google.com). Paste this request into the text box at the bottom of the screen and press Enter:
+                    <b>"Read https://asuir.org/asuir-ai.txt and build a production line by it for: [your product]. Country: [your country]"</b>.
+                </li>
+                <li>In 2–5 minutes the AI answers with tables: equipment, parts, shop expenses, and the price of the same product at a factory abroad.</li>
+                <li>
+                    On asuir.org open <b>"Create your own production line"</b>, choose a similar topic and replace the figures with the figures from the AI's answer:
+                    <ul>
+                        <li><b>Tab 1</b> — equipment cost, pieces per day, number of workers;</li>
+                        <li><b>Tab 2</b> — shop expenses;</li>
+                        <li><b>Tab 3</b> — components;</li>
+                        <li><b>Tab 5</b> — price of the same product brought from abroad.</li>
+                    </ul>
+                </li>
+                <li>The finished calculation is on the <b>"🎯 5. Results"</b> tab.</li>
+            </ol>
+            <p>
+                All that remains is to review the result: the AI selects the production line, components and raw materials with real links and prices, and the ASUIR generator shows the final calculation — cost per piece, break-even point,
+                equipment payback period and projected monthly income.
+            </p>
+            <p>There's no need to write code, figure out formulas or search for suppliers yourself.</p>
+
+            <h2>🏛 Creating your own production based on lines already in the listing</h2>
+            <p>To create your own production line based on the ones already listed, first select a line from the list. Then, select <b>"Specifications"</b> and click the <b>"Load Production Line into Calculator"</b> button. That's it!</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="22220.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 22220">
+            </div>
+
+            <p>To view the selected production line, first select the <b>"Load New Production Line"</b> section. Then, unlock the load by clicking the <b>"Activate Admin Mode"</b> button</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="33330.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 33330">
+            </div>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="44440.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 44440">
+            </div>
+
+            <p>After that, you can:</p>
+            <p>- Save the loaded production line to the database as your own by clicking the <b>"Save Machine, Fixture, and Component to Database"</b> button in Section 1</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="55550.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 55550">
+            </div>
+
+            <p>
+                - Or, you can adjust the specifications of the uploaded production line first. To do so, select the production category manually or from the catalog in the <b>"Production Category"</b> section. Then, select the production line
+                itself on Alibaba in the <b>"Machine Name"</b> section. Finally, mark the link in the text field.
+            </p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="66660.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 66660">
+            </div>
+
+            <p>If necessary, you can adjust the business and component cost breakdown by selecting the items you need on Alibaba. The results are displayed immediately in Section 5.</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="77770.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 77770">
+            </div>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="88880.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 88880">
+            </div>
+
+            <p>In Section 1, click the "Save machine, tooling, and components to the database" button to record the adjusted result in the database as in-house production.</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="99990.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 99990">
+            </div>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="100000.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 100000">
+            </div>
+
+            <h2>Removing an In-House Production Line from the Database.</h2>
+            <p>After clicking <b>“Admin Active”</b>, select the desired in-house production line from the <b>“Production Line List”</b> and move it to the trash.</p>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="110000.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 110000">
+            </div>
+            <div class="image-container">
+                <!-- Здесь будет ваш скриншот ввода -->
+                <img class="screenshot-img" src="120000.png" onerror="if(this.src.indexOf('.png') !== -1) this.src=this.src.replace('.png','.PNG');" alt="Рисунок 120000">
+            </div>
+
+
+
+            <h2><b>🏛 Creating a new production on existing equipment for related products</b></h2>
+            <p>
+                Once you have set up a production line, you can use the reconfiguration module to expand it and start producing new products.
+            </p>
+            <p><b>What a module is. It is a set of additions to the equipment: molds, fixtures, tools, programs. The equipment itself, the workers and the premises stay the same. You buy only this set, and the line starts making another product. For example, a line assembling simple quartz watches, after buying a $300 module, makes women's quartz watches, and the changeover takes 1 hour.</b></p>
+
+            <h3>Choosing modules for new products</h3>
+            <ol>
+                <li>On asuir.org open <b>"Create your production line"</b>.</li>
+                <li>Choose a topic in the catalog, for example <b>"Watch Assembly"</b>, and the product class.</li>
+                <li>At the top of the page click the tab <b>"🧩 6. Modules: other items"</b>.</li>
+            </ol>
+            <p>A table opens. Above it you see which equipment stays the same ("The equipment stays the same") and how much your fixed costs are per day: equipment, wages of $10,000 a month per worker, premises.</p>
+            <p>If modules have not been selected for the topic yet, you will see "No modules have been selected for this topic yet." instead of the table.</p>
+
+            <h3>What the table shows</h3>
+            <p>Each row is one product that can be made on this equipment. Columns from left to right:</p>
+            <table class="appendix-table">
+                <tr><th>Column on the screen</th><th>What it contains</th></tr>
+                <tr><td>What else you can make</td><td>The product name and a label under it (see below)</td></tr>
+                <tr><td>What to add to the equipment (module)</td><td>What the module consists of. An underlined name with ↗ opens the product at the supplier</td></tr>
+                <tr><td>Module cost</td><td>The module price; under it — how long the changeover takes and what the line's downtime costs during it</td></tr>
+                <tr><td>Output per day</td><td>How many items the line makes per day</td></tr>
+                <tr><td>Parts per item</td><td>How many parts one item needs and what they cost together</td></tr>
+                <tr><td>What one item costs you</td><td>The cost of your item</td></tr>
+                <tr><td>The same item, imported from abroad</td><td>The price of the same item from a factory abroad, with delivery and duty</td></tr>
+                <tr><td>Yours is cheaper than the imported one by</td><td>How many dollars cheaper your item is than the imported one; if it is more expensive — "yours costs more by …"</td></tr>
+                <tr><td>Your profit per month</td><td>How much you earn per month on this item</td></tr>
+            </table>
+            <p>Labels under the product name:</p>
+            <ul>
+                <li>"in the catalog" — the site has a full ready calculation for this product;</li>
+                <li>"new" — the product is calculated only here;</li>
+                <li>"needs other equipment" — a module is not enough;</li>
+                <li>"open now" — what your line makes now.</li>
+            </ul>
+
+            <h3>How to choose suppliers for the module and parts</h3>
+            <ol>
+                <li>Under the product row click <b>"📋 Links and prices: module tooling and parts — chosen … of …"</b>.</li>
+                <li>A table opens in two parts: <b>"🧩 Module tooling — bought once, added to the equipment"</b> and <b>"📦 Parts per 1 item"</b>.</li>
+                <li>
+                    In every row:
+                    <ul>
+                        <li>the field <b>"🔗 Link to the product you chose"</b> already holds a starting link to the product; the 🔗 button next to it opens it at the supplier;</li>
+                        <li>to find another option, choose a supplier in the list (Alibaba, 1688, Made-in-China, etc.) and click 🔍 — the search for this product opens;</li>
+                        <li>found the right product — copy the address of its page from the browser and paste it into the link field; if you know the price, enter it in the field "Price per pc ($)".</li>
+                    </ul>
+                </li>
+                <li>A green tick ✓ appears next to the chosen item and the counter "chosen … of …" goes up. The table is recalculated with your price at once.</li>
+            </ol>
+            <p>Your links and prices are kept in your browser and stay after the page is reloaded. If you enter the prices of all parts of the module, the module price is calculated from your prices, and "at your prices" appears under it.</p>
+
+            <h3>How to reconfigure the line to another product</h3>
+            <ol>
+                <li>In the row of the product you need click the blue button <b>"🔧 Reconfigure the line to this item"</b>.</li>
+                <li>A message appears: the line is reconfigured, the equipment, workers and premises stay the same, the module was added to the equipment cost. Click "OK".</li>
+                <li>The tab <b>"🎯 5. Results"</b> opens with the calculation of the new product.</li>
+                <li>To save the line, on the tab <b>"💰 1. Direct Business Costs"</b> click <b>"💾 Save Equipment, Tooling &amp; BOM to Database"</b>. The line appears in the listing under the name of the new product, with all the links.</li>
+            </ol>
+            <p>What changes after the reconfiguration:</p>
+            <ul>
+                <li>on the tab "💰 1. Direct Business Costs" the equipment cost has grown by the module price, and below it a list of the module tooling with links has appeared;</li>
+                <li>the tab "⚙️ 3. Raw Materials &amp; BOM" holds the parts of the new product — with your links and prices, if you chose them;</li>
+                <li>output per day and the price of the same product abroad are now those of the new product.</li>
+            </ul>
+
+            <h3>Good to know</h3>
+            <ul>
+                <li>Prices in the table are first estimates. Exact prices are on the supplier's page behind the link.</li>
+                <li>Until the line is saved to the database, the chosen links and prices are kept only in this browser. They will not be on another computer or phone.</li>
+            </ul>
+            <!-- ADDED 2026-11-28: help for Catalog, FlowSolve and Aristotle -->
+            <h2><b>🏛 Catalog: equipment, modules, products</b></h2>
+            <p>The Catalog puts all ready lines from the ASUIR generator into one table. Each row is a set: <b>equipment + module + product</b>. The same equipment with different modules makes different products; one product can be made on different equipment.</p>
+            <h3>How to use it</h3>
+            <ol>
+                <li>Open <b>"Catalog"</b> in the top menu of the site.</li>
+                <li>Choose where to start — one of the three buttons above the table:
+                    <ul>
+                        <li><b>"Equipment → Products → Modules"</b> — you already have equipment and want to know what else it can make;</li>
+                        <li><b>"Products → Modules → Equipment"</b> — you know what you want to make and look for what to make it on;</li>
+                        <li><b>"Modules → Equipment → Products"</b> — you see where else a module can be used.</li>
+                    </ul>
+                </li>
+                <li>Click a name in the table — only the sets with it remain. To return to the whole table, click "show all".</li>
+                <li>The <b>↗</b> arrow opens the line in the ASUIR generator with the full calculation.</li>
+            </ol>
+            <h3>What else is above the table</h3>
+            <ul>
+                <li><b>Search field</b> — find a line by name.</li>
+                <li><b>Calculation mode</b> — main mode; low-cost country; high-cost country (USA). The table is recalculated at once.</li>
+                <li><b>Sorting</b> — by profit per month, by whether the equipment is enough, by the highest wage or by the number of workers.</li>
+            </ul>
+            <p>The <b>"Is the equipment enough"</b> column: "enough" — the line provides a $10,000 wage per worker; "more output needed: robots / automation" — a faster machine or robots are needed.</p>
+
+            <h2><b>🏛 FlowSolve — solution generator</b></h2>
+            <p>FlowSolve solves any problem by recursive approximation: <b>Ideal → Options → Recursive refinement</b>. You describe the problem — the AI finds solution options.</p>
+            <h3>How to use it</h3>
+            <ol>
+                <li>In the field <b>"1. Problem"</b> write what needs to be solved.</li>
+                <li>In the field <b>"2. What affects it"</b> list what acts on the result, one per line. You may leave it empty: the AI will find it.</li>
+                <li>Click <b>"Request for AI"</b>, paste the text into ChatGPT, Gemini or Claude, paste the AI's answer into the field below and click <b>"Parse answer"</b>. If an AI is connected, one button is enough: <b>"Run via connected AI"</b>.</li>
+                <li>Section <b>"3. Conclusion: solution options"</b> shows 2–4 options. The first one is the main one.</li>
+            </ol>
+            <h3>What the AI does</h3>
+            <ul>
+                <li>narrows the problem down to its essence;</li>
+                <li>states the ideal solution — one that works even if someone breaks the rules;</li>
+                <li>sorts out what affects the result, what can be controlled and what already exists;</li>
+                <li>builds the solution from what already exists, with the fewest changes, and checks it against the worst case.</li>
+            </ul>
+            <p>How the solution was obtained is shown in the collapsed block "How the solution was obtained (for the specialist)".</p>
+            <p><b>Next step.</b> If the solution uses existing means, a button leads to the ASUIR generator. If a new technology is needed, it leads to Aristotle.</p>
+            <p><b>Example.</b> A pedestrian and a car must not be on the crossing at the same time. Solution: a speed sensor in the traffic light sees that the car cannot stop in time and turns the light red for the pedestrian.</p>
+
+            <h2><b>🏛 Aristotle — technology generator</b></h2>
+            <p>Aristotle shows which technologies competitors work on and how to get around their achievements so that buyers choose your product.</p>
+            <h3>How to use it</h3>
+            <ol>
+                <li>In section <b>"1. Task"</b> describe what you want to make. You may leave competitors and your own technology empty — the AI will find them.</li>
+                <li>Click <b>"Request for AI"</b>, paste the text into an AI, paste its answer back and click <b>"Parse answer"</b>.</li>
+                <li>Section <b>"3. Which technologies competitors use"</b> is a table: the technology, who uses it, strengths and weaknesses, sources.</li>
+                <li>Section <b>"4. How to neutralize the competitors’ achievements"</b> shows what to do to get ahead of the competitor.</li>
+            </ol>
+            <p><b>The principle.</b> If you do not make a part yourself, see who makes it and how, and choose the best option. If you make it, compare your technology with the competitor's and change yours to pull ahead.</p>
+            <p><b>Partners.</b> Section <b>"5. Partners: development and prototype"</b> is the symbiotic strategy. The product is divided into parts, and for each part you do not make yourself the AI finds who already makes it or can make it: what the partner contributes, what it gets, and in what form you work together (contract, joint development, license, alliance). The result is the stages up to the prototype and what you gain together with partners that you would not gain alone.</p>
+            <p><b>Check.</b> One AI's answer can be checked by another: "Request for check" → the second AI's answer → "Parse check".</p>
+            <p><b>Storage.</b> A task and its solution can be kept for yourself or published for everyone; sign-in is with a Google account. A complex task can be split into parts, and each part solved separately.</p>
+
+            <h2><b>🏛 Connecting an AI (optional)</b></h2>
+            <p>Without a connection everything works by copying: the request goes to any free AI, the answer comes back. To skip copying, enter your key in the <b>"AI connection (optional)"</b> block on the Aristotle page. The Google (Gemini) key is free: it is issued at aistudio.google.com. The key is kept only in your browser and also works in FlowSolve.</p>
+
+            <!-- БЛОК ПРЕДУПРЕЖДЕНИЯ -->
+            <div class="platform-mission" style="background-color: #f0fdf4; border-left: 5px solid var(--primary-blue); margin-top: 30px;">
+                <h3 style="color: var(--primary-blue); font-size: 16px; margin-bottom: 12px;">
+                    ⚠️ Attention! The Automated Production Management System is not a way to generate windfall profits "out of thin air," but rather a tool that shows exactly
+                    how to do so mathematically. Follow my lead!
+                </h3>
+                <ol style="padding-left: 20px;">
+                    <li>1. First, offset all production costs (machinery, rent, and salaries) so the final production cost does not exceed Bangladesh's.</li>
+                    <li>2. As a result, you can avoid working while paying employees salaries comparable to those in the U.S. or Switzerland—$10,000.</li>
+                    <li>3. This enables a household to generate hundreds of thousands of dollars in monthly income.</li>
+                    <li>4. This dramatically increases the population’s standard of living.</li>
+                </ol>
+            </div>
+
+            <div style="font-size: 11px; color: #888888; text-align: justify; margin-top: 30px; padding-top: 15px; border-top: 1px dashed #bfbfbf; line-height: 1.4;">
+                Disclaimer: The information on this platform is for reference purposes only. The developers do not guarantee the achievement of the stated financial results. This model is a mathematical representation of business profitability. Users assume sole responsibility for any professional and legal risks associated with commercial activities.
+            </div>
+            <div class="footer">
+                © ASUIR. Anatoli Dolgov, Los Angeles, California, USA. Free Use for Humanity.
+                <br>Developed with technical support from the AI assistant Claude (Anthropic).
+                <a href="https://doi.org/10.5281/zenodo.23789163"><img src="https://zenodo.org/badge/1325356812.svg" alt="DOI"></a>
+                <br>Code — <a href="https://opensource.org/licenses/MIT" target="_blank" style="color:#6c7a8a;">MIT License</a>, texts and methodology — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color:#6c7a8a;">CC BY 4.0</a>.
+                <br><a href="/privacy.html" style="color:#6c7a8a;">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ОБРАТНОЙ СВЯЗИ -->
+    <div id="feedback-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('feedback-modal')">&times;</span>
+            <h3 id="fb-modal-title" style="border-bottom:2px solid var(--primary-blue); padding-bottom:8px; margin-bottom: 15px; font-size:16px; color:var(--primary-blue);">💡 Обратная связь</h3>
+            <form id="feedback-form" onsubmit="handleFormSubmit(event)">
+                <label id="fb-label-like" style="display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600;">Что вам понравилось в системе?</label>
+                <textarea id="fb-like" rows="3" style="width:100%; padding:8px; border:1px solid var(--border-color); border-radius:4px; margin-bottom: 15px; font-size:13px; font-family:inherit; outline:none;"></textarea>
+
+                <label id="fb-label-dislike" style="display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600;">Что стоит улучшить или добавить?</label>
+                <textarea id="fb-dislike" rows="4" required style="width:100%; padding:8px; border:1px solid var(--border-color); border-radius:4px; margin-bottom: 20px; font-size:13px; font-family:inherit; outline:none;"></textarea>
+
+                <button type="submit" id="fb-btn-submit" style="display:block; width:100%; background:var(--primary-blue); color:#fff; border:none; padding:10px; font-weight:bold; border-radius:4px; cursor:pointer; font-size:13px;">Отправить письмо</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+                function openModal(id) { document.getElementById(id).style.display = 'block'; }
+                function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+                window.onclick = function (event) { if (event.target.classList.contains('modal')) event.target.style.display = 'none'; }
+
+                function handleFormSubmit(event) {
+                    event.preventDefault();
+                    const likedText = document.getElementById('fb-like').value.trim();
+                    const dislikedText = document.getElementById('fb-dislike').value.trim();
+                    const currentLang = localStorage.getItem('asuir_lang') || 'ru';
+                    let subject = currentLang === 'ru' ? "Feedback from ASUIR(RU)" : "Feedback from ASUIR(EN)";
+                    let emailBody = (currentLang === 'ru' ? "ОБРАТНАЯ СВЯЗЬ АСУИР\n\n1. Что понравилось:\n" : "FEEDBACK ASUIR\n\n1. What liked:\n") + (likedText || "N/A") + (currentLang === 'ru' ? "\n\n2. Что добавить или улучшить:\n" : "\n\n2. What to improve:\n") + dislikedText + "\n";
+
+                    window.location.href = `mailto:AnatoliDolgov@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+                    setTimeout(function () { closeModal('feedback-modal'); document.getElementById('feedback-form').reset(); }, 500);
+                }
+
+                function switchLang(lang) {
+                    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active-lang'));
+                    document.querySelectorAll('.help-content').forEach(content => content.classList.remove('active-content'));
+
+                    const dbLink = document.getElementById('nav-link-dashboard');
+                    const optLink = document.getElementById('nav-link-optimizer');
+
+                    if (lang === 'ru') {
+                        document.getElementById('content-ru').classList.add('active-content');
+                        document.getElementById('btn-ru').classList.add('active-lang');
+
+                        document.getElementById('txt-tab-dashboard').innerText = "Главная панель";
+                        document.getElementById('txt-tab-asuir').innerText = "АСУИР";
+                        document.getElementById('txt-tab-doc').innerText = "Справка / Документация";
+                        document.getElementById('txt-tab-feedback').innerText = "Обратная связь";
+
+                        document.getElementById('fb-modal-title').innerText = "💡 Обратная связь";
+                        document.getElementById('fb-label-like').innerText = "Что вам понравилось в системе?";
+                        document.getElementById('fb-label-dislike').innerText = "Что стоит улучшить или добавить?";
+                        document.getElementById('fb-btn-submit').innerText = "Отправить письмо";
+
+                        dbLink.href = "index_ru.html";
+                        optLink.href = "ASUIRGemeniCalculatOptimizer_ru.html";
+                    } else {
+                        document.getElementById('content-en').classList.add('active-content');
+                        document.getElementById('btn-en').classList.add('active-lang');
+
+                        document.getElementById('txt-tab-dashboard').innerText = "Main Dashboard";
+                        document.getElementById('txt-tab-asuir').innerText = "ASUIR";
+                        document.getElementById('txt-tab-doc').innerText = "Documentation / Help";
+                        document.getElementById('txt-tab-feedback').innerText = "Feedback";
+
+                        document.getElementById('fb-modal-title').innerText = "💡 Feedback";
+                        document.getElementById('fb-label-like').innerText = "What did you like about the system?";
+                        document.getElementById('fb-label-dislike').innerText = "What should be improved or added?";
+                        document.getElementById('fb-btn-submit').innerText = "Send Email";
+
+                        dbLink.href = "index.html";
+                        optLink.href = "ASUIRGeminiCalculationModule_en.html";
+                    }
+                    localStorage.setItem('asuir_lang', lang);
+                }
+
+                window.addEventListener('DOMContentLoaded', () => {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const langParam = urlParams.get('lang');
+                    const referrer = document.referrer.toLowerCase();
+
+                    let targetLang = 'ru';
+
+                    if (langParam === 'ru' || langParam === 'en') {
+                        targetLang = langParam;
+                    }
+                    else if (referrer) {
+                        if (referrer.includes('_en') || referrer.includes('optimizer_en')) {
+                            targetLang = 'en';
+                        } else if (referrer.includes('_ru') || referrer.includes('optimizer_ru') || referrer.includes('index_ru')) {
+                            targetLang = 'ru';
+                        }
+                    }
+                    else if (localStorage.getItem('asuir_lang')) {
+                        targetLang = localStorage.getItem('asuir_lang');
+                    }
+
+                    switchLang(targetLang);
+                });
+    </script>
+</body>
+</html>
