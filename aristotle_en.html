@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASUIR — Aristotle: technology generator</title>
+<title>ASUIR — agentic AI system · Aristotle, technology generator</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#fff;color:#222;padding:20px 40px 60px}
@@ -84,16 +84,17 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 </head>
 <body><div class="main-wrapper">
 <div class="top-utility-bar"><a href="aristotle.html" style="font-weight:600;color:#333;text-decoration:none">Languages ⌵</a></div>
-<div class="brand-title-block"><h1 class="brand-title-text" style="color:#555;font-size:52px;margin:0">TECHNOLOGY MATRIX</h1></div>
+<div class="brand-title-block"><h1 class="brand-title-text" style="color:#555;font-size:40px;margin:0">ASUIR — AGENTIC AI SYSTEM</h1></div>
 <div style="height:1px;background:#d0d7dd;margin:15px 0 10px"></div>
 <nav class="nav-global-menu">
-<a href="index.html" class="nav-global-link"><span class="main-label">ABOUT</span><span class="sub-label">automated management system</span></a>
-<a href="flowsolve_en.html" class="nav-global-link"><span class="main-label">FLOWSOLVE</span><span class="sub-label">solution generator</span></a>
+<a href="index.html" class="nav-global-link"><span class="main-label">HOME</span><span class="sub-label">agentic AI system</span></a>
+    <a href="about.html" class="nav-global-link"><span class="main-label">ABOUT</span><span class="sub-label">history, expertise, author</span></a>
+<a style="display:none" href="flowsolve_en.html" class="nav-global-link"><span class="main-label">FLOWSOLVE</span><span class="sub-label">solution generator</span></a>
 <a href="aristotle_en.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">ARISTOTLE</span><span class="sub-label">technology generator</span></a>
-<a href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">driver production</span></a>
-<a href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label">ASUIR — SERVICES</span><span class="sub-label">driver services</span></a>
-<a href="Catalog_en.html" class="nav-global-link"><span class="main-label">CATALOG</span><span class="sub-label">equipment, modules, products</span></a>
-<a href="Help_en.html" class="nav-global-link"><span class="main-label">Help</span><span class="sub-label">reference and formulas</span></a>
+<a style="display:none" href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">driver production</span></a>
+<a style="display:none" href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label">ASUIR — SERVICES</span><span class="sub-label">driver services</span></a>
+<a style="display:none" href="Catalog_en.html" class="nav-global-link"><span class="main-label">CATALOG</span><span class="sub-label">equipment, modules, products</span></a>
+<a href="Help_en.html" class="nav-global-link"><span class="main-label">HELP</span><span class="sub-label">how to use</span></a>
 </nav>
 <div class="divider"><div class="thin"></div><div class="thick"></div></div>
 
@@ -426,7 +427,7 @@ function restore(){let s;try{s=JSON.parse(localStorage.getItem(KEY)||"null")}cat
 $("#onlyFound").onchange=render;$("#ord").onchange=render;
 restore();if(!Object.keys(SOL).length)render();
 window.__AR={SOL:()=>SOL,PLAN:()=>PLAN,CMP:()=>CMP,BEST:()=>BEST,load:(S,P,C,B)=>{SOL=S;PLAN=P;try{$("#plan").value=P?JSON.stringify(P):""}catch(e){}CMP=C||null;BEST=B||[];render();renderCmp();renderBest();drawPlan();save(true)}};
-(()=>{const q=new URLSearchParams(location.search);if(q.get('prob')){$('#prob').value=q.get('prob');$('#ideal').value=q.get('ideal')||'';msg('Task transferred from FlowSolve')}})();
+(()=>{const q=new URLSearchParams(location.search);if(q.get('prob')){$('#prob').value=q.get('prob');$('#ideal').value=q.get('ideal')||'';msg(q.get('from')==='start'?'Task transferred from the home page':'Task transferred from FlowSolve')}})();
 </script>
 
 <script type="module">

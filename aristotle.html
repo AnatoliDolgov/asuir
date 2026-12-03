@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>АСУИР — Аристотель: генератор технологий</title>
+<title>АСУИР — агентная ИИ-система · Аристотель, генератор технологий</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#fff;color:#222;padding:20px 40px 60px}
@@ -84,16 +84,17 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 </head>
 <body><div class="main-wrapper">
 <div class="top-utility-bar"><a href="aristotle_en.html" style="font-weight:600;color:#333;text-decoration:none">Languages ⌵</a></div>
-<div class="brand-title-block"><h1 class="brand-title-text" style="color:#555;font-size:52px;margin:0">МАТРИЦА ТЕХНОЛОГИЙ</h1></div>
+<div class="brand-title-block"><h1 class="brand-title-text" style="color:#555;font-size:40px;margin:0">АСУИР — АГЕНТНАЯ ИИ-СИСТЕМА</h1></div>
 <div style="height:1px;background:#d0d7dd;margin:15px 0 10px"></div>
 <nav class="nav-global-menu">
-    <a href="index_ru.html" class="nav-global-link"><span class="main-label">О ПРОЕКТЕ</span><span class="sub-label">автоматизированная система управления</span></a>
-    <a href="flowsolve.html" class="nav-global-link"><span class="main-label">FLOWSOLVE</span><span class="sub-label">генератор решений</span></a>
+    <a href="index_ru.html" class="nav-global-link"><span class="main-label">ГЛАВНАЯ</span><span class="sub-label">агентная ИИ-система</span></a>
+    <a href="about_ru.html" class="nav-global-link"><span class="main-label">О ПРОЕКТЕ И АВТОРЕ</span><span class="sub-label">история, экспертиза, автор</span></a>
+    <a style="display:none" href="flowsolve.html" class="nav-global-link"><span class="main-label">FLOWSOLVE</span><span class="sub-label">генератор решений</span></a>
     <a href="aristotle.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">АРИСТОТЕЛЬ</span><span class="sub-label">генератор технологий</span></a>
-    <a href="ASUIRGemeniCalculatOptimizer_ru.html" class="nav-global-link"><span class="main-label">АСУИР</span><span class="sub-label">генератор производств</span></a>
-    <a href="ASUIRServices_ru.html" class="nav-global-link"><span class="main-label">АСУИР — УСЛУГИ</span><span class="sub-label">генератор услуг</span></a>
-    <a href="Catalog_ru.html" class="nav-global-link"><span class="main-label">КАТАЛОГ</span><span class="sub-label">оборудование, модули, продукция</span></a>
-    <a href="Help_en.html" class="nav-global-link"><span class="main-label">Help</span><span class="sub-label">справка и формулы</span></a>
+    <a style="display:none" href="ASUIRGemeniCalculatOptimizer_ru.html" class="nav-global-link"><span class="main-label">АСУИР</span><span class="sub-label">генератор производств</span></a>
+    <a style="display:none" href="ASUIRServices_ru.html" class="nav-global-link"><span class="main-label">АСУИР — УСЛУГИ</span><span class="sub-label">генератор услуг</span></a>
+    <a style="display:none" href="Catalog_ru.html" class="nav-global-link"><span class="main-label">КАТАЛОГ</span><span class="sub-label">оборудование, модули, продукция</span></a>
+    <a href="Help_en.html" class="nav-global-link"><span class="main-label">СПРАВКА</span><span class="sub-label">как пользоваться</span></a>
 </nav>
 <div class="divider"><div class="thin"></div><div class="thick"></div></div>
 
@@ -426,7 +427,7 @@ function restore(){let s;try{s=JSON.parse(localStorage.getItem(KEY)||"null")}cat
 $("#onlyFound").onchange=render;$("#ord").onchange=render;
 restore();if(!Object.keys(SOL).length)render();
 window.__AR={SOL:()=>SOL,PLAN:()=>PLAN,CMP:()=>CMP,BEST:()=>BEST,load:(S,P,C,B)=>{SOL=S;PLAN=P;try{$("#plan").value=P?JSON.stringify(P):""}catch(e){}CMP=C||null;BEST=B||[];render();renderCmp();renderBest();drawPlan();save(true)}};
-(()=>{const q=new URLSearchParams(location.search);if(q.get('prob')){$('#prob').value=q.get('prob');$('#ideal').value=q.get('ideal')||'';msg('Задача перенесена из FlowSolve')}})();
+(()=>{const q=new URLSearchParams(location.search);if(q.get('prob')){$('#prob').value=q.get('prob');$('#ideal').value=q.get('ideal')||'';msg(q.get('from')==='start'?'Задача перенесена с главной страницы':'Задача перенесена из FlowSolve')}})();
 </script>
 
 <script type="module">

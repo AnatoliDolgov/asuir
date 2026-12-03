@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASUIR — Catalog: equipment, modules and products</title>
+<title>ASUIR — agentic AI system · Catalog: equipment, modules, products</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#fff;color:#222;padding:20px 40px 60px}
@@ -40,17 +40,18 @@ footer{text-align:center;color:#6c7a8a;font-size:12px;margin-top:30px;line-heigh
 .tl{color:inherit;text-decoration:none;border-bottom:1px dotted #888}.tl:hover{color:#0a58ca;border-bottom-color:#0a58ca}.arr{color:#1f4e78;text-decoration:none;font-weight:700;font-size:13px}.arr:hover{color:#0a58ca}.sg{display:block;padding:7px 10px;color:#222;text-decoration:none;border-bottom:1px solid #eef1f4;font-size:13px}.sg:hover{background:#eef6ff}.chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border:1px solid #c3ccd3;border-radius:12px;color:#1f4e78;text-decoration:none;font-size:12.5px;background:#fff}.chip:hover{background:#eef6ff}</style>
 <style>.okk{color:#2e7d32;font-weight:700;white-space:nowrap}.wrn{color:#b26a00;font-weight:700;white-space:nowrap}#mode{font-weight:600;color:#1f4e78}.nav-global-menu{gap:18px}</style></head>
 <body><div class="main-wrapper">
-<div class="top-utility-bar"><div style="cursor:pointer;font-weight:600;" onclick="window.location.href='index.html'">Languages ⌵</div></div>
-<div class="brand-title-block"><h1 class="brand-title-text" style="color:#555;font-size:52px;margin:0">TECHNOLOGY MATRIX</h1></div>
+<div class="top-utility-bar"><div style="cursor:pointer;font-weight:600;" onclick="window.location.href='Catalog_ru.html'">Languages ⌵</div></div>
+<div class="brand-title-block"><h1 class="brand-title-text" style="color:#555;font-size:40px;margin:0">ASUIR — AGENTIC AI SYSTEM</h1></div>
 <div style="height:1px;background:#d0d7dd;margin:15px 0 10px"></div>
 <nav class="nav-global-menu">
-<a href="index.html" class="nav-global-link"><span class="main-label">ABOUT</span><span class="sub-label">automated management system</span></a>
-<a href="flowsolve_en.html" class="nav-global-link"><span class="main-label">FLOWSOLVE</span><span class="sub-label">solution generator</span></a>
- <a href="aristotle_en.html" class="nav-global-link"><span class="main-label">ARISTOTLE</span><span class="sub-label">technology generator</span></a>
-<a href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">driver of ultra-efficient production</span></a>
-<a href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label">ASUIR — SERVICES</span><span class="sub-label">driver of ultra-efficient services</span></a>
+<a href="index.html" class="nav-global-link"><span class="main-label">HOME</span><span class="sub-label">agentic AI system</span></a>
+    <a href="about.html" class="nav-global-link"><span class="main-label">ABOUT</span><span class="sub-label">history, expertise, author</span></a>
+<a style="display:none" href="flowsolve_en.html" class="nav-global-link"><span class="main-label">FLOWSOLVE</span><span class="sub-label">solution generator</span></a>
+ <a style="display:none" href="aristotle_en.html" class="nav-global-link"><span class="main-label">ARISTOTLE</span><span class="sub-label">technology generator</span></a>
+<a style="display:none" href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">driver of ultra-efficient production</span></a>
+<a style="display:none" href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label">ASUIR — SERVICES</span><span class="sub-label">driver of ultra-efficient services</span></a>
 <a href="Catalog_en.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">CATALOG</span><span class="sub-label">equipment, modules and products</span></a>
-<a href="Help_en.html" class="nav-global-link"><span class="main-label">Help</span><span class="sub-label">reference and formulas</span></a>
+<a href="Help_en.html" class="nav-global-link"><span class="main-label">HELP</span><span class="sub-label">how to use</span></a>
 </nav>
 <div class="divider"><div class="thin"></div><div class="thick"></div></div>
 <div class="card">
@@ -158,4 +159,5 @@ $("#mode").onchange=()=>{SH=+$("#mode").value;LINES.forEach(derive);draw()};
  const r=await fetch(DB);const d=await r.json();
  LINES=Object.entries(d||{}).map(([id,v])=>v&&v.name&&+v.perf>0&&!HIDDEN.has(id)?build(id,v):null).filter(Boolean).sort((x,y)=>x.id<y.id?-1:1);mkSku();LINES.forEach(r=>{if(!FIRST.eq[r.eq])FIRST.eq[r.eq]=r.id;if(!FIRST.prod[r.prod])FIRST.prod[r.prod]=r.id});draw();
 }catch(e){$("#tb").innerHTML=`<tr><td colspan="13" class="m">${T.fail}</td></tr>`}})();
-</script></body></html>
+</script><script>(function(){var v=new URLSearchParams(location.search).get('view');if(['eq','prod','mod'].indexOf(v)>-1){V=v;F=null;draw()}})();</script>
+</body></html>
