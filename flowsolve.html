@@ -165,6 +165,16 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 <h1>3. Вывод: варианты решения</h1>
 <div id="vars"></div>
 <div id="partners"></div>
+<div class="step no-print" id="rzBox" style="margin-top:12px!important">
+<h3>4. Реализация: что у вас есть и что докупить</h3>
+<p class="hint" style="margin:4px 0 8px">Для основного варианта ИИ разберёт, что из вашего уже подойдёт, что нужно докупить, и — если в результате выпускается изделие на продажу — сколько это даст.</p>
+<label style="font-size:14px">Что у вас уже есть — оборудование, помещение, люди, деньги. Можно оставить пустым.</label>
+<textarea id="rzHave" style="min-height:54px" oninput="rzSave()"></textarea>
+<div style="margin:8px 0"><button class="btn" onclick="rzCopy()">Запрос для ИИ</button> <button class="btn aiOnly" style="display:none" onclick="rzAuto()">Выполнить через подключённый ИИ</button> <span id="rzMsg" class="ok"></span></div>
+<textarea id="rzAns" placeholder="Вставьте сюда ответ ИИ" style="min-height:54px" oninput="rzSave()"></textarea>
+<div style="margin-top:6px"><button class="btn" onclick="rzParse()">Разобрать ответ</button></div>
+<div id="rzOut" style="margin-top:10px"></div>
+</div>
 <div class="step no-print" id="fpBox" style="margin-top:12px!important">
 <h3>Записать путь в библиотеку</h3>
 <div id="fpDead"></div>
@@ -289,5 +299,39 @@ window.fpSave=async()=>{if(!R){msg(FT.noR);return}if(!U){try{await signInWithPop
  const r=fpRecord();const pub=document.getElementById("fpPub").checked;r.owner_uid=U.uid;r.author=U.displayName||"";r.created_at=new Date().toISOString();
  const id="fp-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  try{await set(ref(db,(pub?PUB:PRIV(U.uid))+"/"+id),r);msg(FT.saved+(pub?FT.saved_pub:FT.saved_priv));load()}catch(e){msg(FT.err+(e.code||e.message))}};
+</script>
+<script>
+(function(){var T={"h": "4. Реализация: что у вас есть и что докупить", "p": "Для основного варианта ИИ разберёт, что из вашего уже подойдёт, что нужно докупить, и — если в результате выпускается изделие на продажу — сколько это даст.", "have": "Что у вас уже есть — оборудование, помещение, люди, деньги. Можно оставить пустым.", "req": "Запрос для ИИ", "auto": "Выполнить через подключённый ИИ", "ansph": "Вставьте сюда ответ ИИ", "parse": "Разобрать ответ", "copied": "✓ Запрос скопирован. Вставьте его в ИИ (Ctrl+V), ответ — в поле ниже.", "bad": "В ответе не найден читаемый блок JSON.", "noR": "Сначала получите варианты решения (раздел 3).", "wait": "ИИ работает…", "t_have": "Уже есть", "t_buy": "Докупить", "c_item": "Что", "c_use": "Для чего", "c_qty": "Кол-во", "c_price": "Цена, $", "c_sum": "Сумма, $", "c_where": "Где искать", "total": "Итого докупить:", "proj": "Разовое внедрение: продавать нечего, поэтому расчёт дохода не нужен.", "line": "Выпуск {perf} в день · работников {staff} · зарплата каждого по АСУИР ≈ ${wage} в месяц · изделие обходится ${unit}, такое же из-за рубежа ${price} · ваш доход ≈ ${inc} в месяц", "low": "Чтобы зарплата по АСУИР была $10 000, нужно выпускать не меньше {req} в день — проверьте, продастся ли столько.", "loss": "При таком выпуске линия не окупается — в генераторе подберите выпуск или цену.", "gen": "Открыть полный расчёт в генераторе производств", "genurl": "ASUIRGemeniCalculatOptimizer_ru.html", "prompt": "Реализуй решение по методике АСУИР (asuir.org, файл asuir.org/asuir-ai.txt). Всю работу делаешь ты; пользователь не инженер, пиши просто.\n\nЗАДАЧА: {TASK}\nОСНОВНОЙ ВАРИАНТ РЕШЕНИЯ: {MAIN}\nЧАСТИ РЕШЕНИЯ И ПАРТНЁРЫ: {PARTS}\nЧТО У ПОЛЬЗОВАТЕЛЯ УЖЕ ЕСТЬ: {HAVE}\n\n1. Тип: \"production\" — в результате выпускается изделие (или оказывается услуга) на продажу; \"project\" — разовое внедрение (купить, установить, наладить), продавать нечего.\n2. Уже есть: что из имеющегося у пользователя пригодится и для чего. Не придумывай того, чего пользователь не назвал.\n3. Докупить: оборудование, оснастка, комплектующие и работы, которых нет: количество, ориентировочная цена за штуку в долларах, где искать (Alibaba, 1688, Made-in-China или тип поставщика), строка поиска на английском.\n4. Только для production — расчёт по методике АСУИР: зарплата каждого работника $10 000 в месяц; выпуск в день подбирается так, чтобы постоянные расходы (оборудование за 5 лет, зарплаты, цеховые расходы) составляли около 10% себестоимости (основной режим АСУИР), а комплектующие — около 90%; если столько не продать — допускается до 30%; выпуск должен быть реалистичен по сбыту; цена — цена такого же изделия с завода за границей; equipment_cost — стоимость всего оборудования линии, включая уже имеющееся; components — комплектующие на одно изделие.\nЦифры, в которых не уверен, помечай знаком ≈ в названии позиции.\n\nОтвет дай ОДНИМ блоком JSON без пояснений вне блока:\n{\"type\":\"production / project\",\"summary\":\"одна фраза: что получится\",\"have\":[{\"item\":\"\",\"use\":\"\"}],\"buy\":[{\"item\":\"\",\"qty\":1,\"price\":0,\"where\":\"\",\"search\":\"\"}],\"production\":{\"product\":\"\",\"equipment\":\"\",\"equipment_cost\":0,\"perf\":0,\"staff\":0,\"shop_cost_per_day\":0,\"price\":0,\"components\":[{\"name\":\"\",\"qty\":1,\"price\":0}]}}\nДля project блок production не нужен.", "none": "не указано"};var RZ=null;var K=L.key+"_rz";
+var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})};
+var n=function(v){var x=parseFloat(String(v==null?"":v).replace(/[^0-9.\-]/g,""));return isFinite(x)?x:0};
+var f0=function(x){return Math.round(x).toLocaleString("en-US")},f2=function(x){return (Math.round(x*100)/100).toLocaleString("en-US")};
+var rm=function(s){document.getElementById("rzMsg").textContent=s};
+window.rzSave=function(){try{localStorage.setItem(K,JSON.stringify({have:$("#rzHave").value,ans:$("#rzAns").value}))}catch(x){}};
+function prompt(){var v=(R.variants||[])[0]||{};var P=(R.partners||[]).map(function(x){return x.part+(x.who?" — "+x.who:"")}).join("; ");
+ return T.prompt.replace("{TASK}",$("#task").value.trim()).replace("{MAIN}",(v.title||"")+(v.how?" — "+v.how:"")).replace("{PARTS}",P||T.none).replace("{HAVE}",$("#rzHave").value.trim()||T.none)}
+window.rzCopy=async function(){if(!R){rm(T.noR);return}var p=prompt();try{await navigator.clipboard.writeText(p)}catch(x){var a=document.createElement("textarea");a.value=p;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}rm(T.copied)};
+window.rzAuto=async function(){if(!R){rm(T.noR);return}rm(T.wait);try{var r=await aiCall("main",prompt());$("#rzAns").value=r.text||"";rzSave();rm("");rzParse()}catch(x){rm(String(x&&x.message||x))}};
+function srch(it){var q=encodeURIComponent(it.search||it.item||"");var w=String(it.where||"").toLowerCase();
+ if(w.indexOf("1688")>-1)return "https://s.1688.com/selloffer/offer_search.htm?keywords="+q;
+ if(w.indexOf("made-in-china")>-1||w.indexOf("made in china")>-1)return "https://www.made-in-china.com/productSearch?word="+q;
+ return "https://www.alibaba.com/trade/search?SearchText="+q}
+window.rzParse=function(){var t=$("#rzAns").value,a=t.indexOf("{"),z=t.lastIndexOf("}");try{RZ=JSON.parse(t.slice(a,z+1))}catch(x){$("#rzOut").innerHTML='<p style="color:#b00">'+T.bad+'</p>';return}rzSave();draw()};
+function draw(){if(!RZ)return;var h="";if(RZ.summary)h+='<p style="margin:0 0 8px"><b>'+e(RZ.summary)+'</b></p>';
+ var H=RZ.have||[];if(H.length)h+='<h3 style="margin:8px 0 4px">'+T.t_have+'</h3><div class="wrap"><table><tr><th>'+T.c_item+'</th><th>'+T.c_use+'</th></tr>'+H.map(function(x){return "<tr><td>"+e(x.item)+"</td><td>"+e(x.use)+"</td></tr>"}).join("")+"</table></div>";
+ var B=RZ.buy||[],tot=0;if(B.length){h+='<h3 style="margin:10px 0 4px">'+T.t_buy+'</h3><div class="wrap"><table><tr><th>'+T.c_item+'</th><th>'+T.c_qty+'</th><th>'+T.c_price+'</th><th>'+T.c_sum+'</th><th>'+T.c_where+'</th></tr>'+
+  B.map(function(x){var s=n(x.qty||1)*n(x.price);tot+=s;return "<tr><td>"+e(x.item)+"</td><td>"+e(x.qty)+"</td><td>"+f2(n(x.price))+"</td><td>"+f0(s)+'</td><td><a href="'+srch(x)+'" target="_blank" rel="noopener">'+e(x.where||"Alibaba")+" ↗</a></td></tr>"}).join("")+"</table></div>";
+  h+='<p style="margin:6px 0"><b>'+T.total+' $'+f0(tot)+'</b></p>'}
+ var P=RZ.production;var isProd=String(RZ.type||"").indexOf("production")>-1&&P;
+ if(!isProd){h+='<p class="hint">'+T.proj+'</p>'}else{var perf=n(P.perf),staff=n(P.staff),price=n(P.price);
+  var fixed=n(P.equipment_cost)/5/365+10000*staff/30+n(P.shop_cost_per_day),parts=(P.components||[]).reduce(function(s,c){return s+n(c.qty||1)*n(c.price)},0);
+  var unit=perf>0?parts+fixed/perf:0,inc=(price-unit)*perf*30,fx=n(P.equipment_cost)/5/365+n(P.shop_cost_per_day),wage=staff>0?(perf*0.1*parts-fx)*30/staff:0,req=parts>0?Math.ceil(fixed/(parts*0.1)):0;
+  h+='<p style="margin:8px 0;padding:8px 12px;border-left:4px solid #1f4e78;background:#f2f5f8">'+T.line.replace("{perf}",f0(perf)).replace("{staff}",f0(staff)).replace("{unit}",f2(unit)).replace("{price}",f2(price)).replace("{inc}",f0(inc)).replace("{wage}",f0(Math.max(0,wage)))+'</p>';if(wage<10000&&req>perf)h+='<p class="hint">'+T.low.replace("{req}",f0(req))+'</p>';
+  if(inc<=0)h+='<p style="color:#b00">'+T.loss+'</p>';
+  var Hd={from:"flowsolve",product:P.product||"",equipment:P.equipment||"",equipment_cost:n(P.equipment_cost),perf:perf,staff:staff,shop_cost_per_day:n(P.shop_cost_per_day),price:price,components:(P.components||[]).map(function(c){return{name:c.name,qty:n(c.qty||1),price:n(c.price)}})};
+  h+='<a class="btn" target="_blank" href="'+T.genurl+'#handoff='+encodeURIComponent(JSON.stringify(Hd))+'">'+T.gen+' →</a>'}
+ $("#rzOut").innerHTML=h}
+try{var s=JSON.parse(localStorage.getItem(K)||"null");if(s){$("#rzHave").value=s.have||"";$("#rzAns").value=s.ans||"";if(s.ans){var a=s.ans.indexOf("{"),z=s.ans.lastIndexOf("}");try{RZ=JSON.parse(s.ans.slice(a,z+1));draw()}catch(x){}}}}catch(x){}
+try{aiBtns()}catch(x){}
+})();
 </script>
 </body></html>
