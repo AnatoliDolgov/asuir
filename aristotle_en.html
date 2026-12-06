@@ -81,6 +81,7 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 #stCard .grid{gap:10px}
 @media(max-width:900px){#inCard,#bestOut{grid-template-columns:1fr}}
 </style>
+<style id="agTabsCss">.ag-tabs{display:flex;flex-wrap:wrap;justify-content:center;background:#fff;border-bottom:1px solid #ddd;margin:0 0 18px;padding:0}.ag-tabs a{position:relative;display:block;padding:11px 20px;color:#888;text-decoration:none!important;font-size:14px;line-height:1.4;white-space:nowrap;border:0}.ag-tabs a:hover{color:#333}.ag-tabs a.on{color:#333}.ag-tabs a.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#F06292}@media print{.ag-tabs{display:none}}</style>
 </head>
 <body><div class="main-wrapper">
 <div class="top-utility-bar"><a href="aristotle.html" style="font-weight:600;color:#333;text-decoration:none">Languages ⌵</a></div>
@@ -90,18 +91,20 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 <a href="index.html" class="nav-global-link"><span class="main-label">HOME</span><span class="sub-label">agentic AI system</span></a>
     <a href="about.html" class="nav-global-link"><span class="main-label">ABOUT</span><span class="sub-label">history, expertise, author</span></a>
 <a style="display:none" href="flowsolve_en.html" class="nav-global-link"><span class="main-label">FLOWSOLVE</span><span class="sub-label">solution generator</span></a>
-<a href="aristotle_en.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">ARISTOTLE</span><span class="sub-label">technology generator</span></a>
+<a style="display:none" href="aristotle_en.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">ARISTOTLE</span><span class="sub-label">technology generator</span></a>
 <a style="display:none" href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">driver production</span></a>
 <a style="display:none" href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label">ASUIR — SERVICES</span><span class="sub-label">driver services</span></a>
 <a style="display:none" href="Catalog_en.html" class="nav-global-link"><span class="main-label">CATALOG</span><span class="sub-label">equipment, modules, products</span></a>
 <a href="Help_en.html" class="nav-global-link"><span class="main-label">HELP</span><span class="sub-label">how to use</span></a>
 </nav>
+<!-- ВКЛАДКИ АГЕНТОВ -->
+<div class="ag-tabs" id="agTabs"><a href="flowsolve_en.html" data-k="fs" title="FlowSolve">Solution generator</a><a href="aristotle_en.html" data-k="ar" title="Aristotle" class="on">Technology generator</a><a href="ASUIRGeminiCalculationModule_en.html" data-k="pr" title="ASUIR — production">Production generator</a><a href="ASUIRServices_en.html" data-k="sv" title="ASUIR — services">Services generator</a><a href="Catalog_en.html" data-k="ct" title="equipment, modules, products">Catalog</a><a href="Help_en.html?lang=en" data-k="hp" title="how to use">Help</a></div>
 <div class="divider"><div class="thin"></div><div class="thick"></div></div>
 
 
 <div class="card">
 <h1>Aristotle — technology generator</h1>
-<p class="sub">Technology intelligence based on the “Socrates” methodology (M. Secora): Aristotle establishes which technologies competitors use and what their achievements are, compares them with our own technology (if we make the product ourselves) and, by means of technology maneuvers, finds how to neutralize the competitors’ achievements — so that customers buy from us.</p>
+<p class="sub">Technology intelligence is based on the "Socrates" methodology (M. Secora). Aristotle determines which technologies our competitors use and what they have achieved. It then compares these technologies with our own (if we manufacture the product ourselves) and uses technology maneuvers to neutralize the competitors' achievements, encouraging customers to buy from us.</p>
 </div>
 
 <div class="card" id="inCard">
@@ -132,7 +135,7 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 <p class="sub">Solutions obtained by technology maneuvers from the comparison. Mark ✓ those you will implement.</p>
 <div id="bestOut"></div>
 <div class="hid"><h3 class="ln">Maneuvers from verified conclusions</h3>
-<p class="hint">When the comparison and conclusions have been checked and corrected (section 3), the solutions should be derived again from the verified conclusions. Press the button, paste the request into an AI, paste the answer below. The comparison and conclusions do not change; only branches and solutions do.</p>
+                 <p class="hint">After checking and correcting the comparison and conclusions in section 3, derive the solutions again from the verified conclusions. Then, press the button, paste the request into an AI, and paste the answer below. The comparison and conclusions do not change, only the branches and solutions do.</p>
 <div class="no-print"><button class="btn alt" onclick="copyMan()">Maneuvers from verified conclusions</button> <span id="manMsg" class="okk" style="font-size:13.5px"></span></div>
 <textarea id="manAns" placeholder="Here — the AI’s answer with new solutions" style="width:100%;min-height:60px;margin-top:6px;padding:8px;border:1px solid #d0d7dd;border-radius:4px;font:inherit;font-size:13.5px"></textarea>
 <div class="no-print"><button class="btn" onclick="parseMan()">Parse solutions</button></div></div>
@@ -140,7 +143,7 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 
 <div class="card lm" id="spCard" style="display:none">
 <h1>5. Partners: development and prototype</h1>
-<p class="sub">For each part of the product the AI finds who already makes it or can make it: what the partner contributes, what it gets, and in what form you work together.</p>
+<p class="sub">For each part of the product, the AI identifies who can make it and what they contribute. It also determines what they receive and how you will work together..</p>
 <div class="no-print"><button class="btn" onclick="copyPlan()">Request for AI: partners by product part</button> <span id="planMsg" class="okk" style="font-size:13.5px"></span></div>
 <textarea id="plan" placeholder="Paste the AI’s answer here" style="min-height:80px;margin-top:6px"></textarea>
 <div class="no-print" style="margin-top:6px"><button class="btn" onclick="parsePlan()">Parse partners</button></div>
@@ -150,7 +153,7 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 </div>
 
 <details class="card no-print" id="aiCard"><summary style="cursor:pointer;font-weight:600;color:#1f4e78">AI connection (optional) — analysis and check with one button, without copying between sites</summary>
-<p class="hint">One key is enough. The Gemini key is free (aistudio.google.com → Get API key); ChatGPT and Claude keys are pay-as-you-go. Keys are stored only in this browser and sent only directly to Google, OpenAI or Anthropic. On the free tier Google may use requests to improve its products — keep this in mind for confidential developments.</p>
+<p class="hint">One key is enough. The Gemini key is free (aistudio.google.com/get-api-key), while the ChatGPT and Claude keys are pay-as-you-go. Keys are stored only in this browser and sent directly only to Google, OpenAI, or Anthropic. Keep in mind that on the free tier, Google may use requests to improve its products — this is important for confidential developments.</p>
 <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:10px">
 <div><label>Google key (Gemini) — free</label><input id="aiGk" type="password" placeholder="AIza…" style="width:100%"><label>Gemini model for analysis</label><input id="aiGm" style="width:100%"><label>Gemini model for check</label><input id="aiGm2" style="width:100%"></div>
 <div><label>OpenAI key (ChatGPT)</label><input id="aiOk" type="password" placeholder="sk-…" style="width:100%"><label>ChatGPT model</label><input id="aiOm" style="width:100%"></div>
@@ -162,7 +165,7 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 </details>
 <div class="card" id="stCard">
 <h1>6. Repository of tasks and solutions</h1>
-<p class="sub">Tasks and solutions accumulate in the repository. A record is private by default — only the author sees it; once published, everyone sees it. A complex task is decomposed into components; a solution found can be turned into a new task. This is how the task tree grows in the repository.</p>
+<p class="sub">Tasks and solutions accumulate in the repository. By default, a record is private — only the author can see it. Once published, however, everyone can see it. Complex tasks are decomposed into components, and solutions can be turned into new tasks. This is how the task tree grows in the repository.</p>
 <div id="auth" class="bar2"></div>
 <div class="grid" style="margin:8px 0"><div><label>Status</label><select id="st_status"><option value="announced">announced</option><option value="solving">in progress</option><option value="solved">solved</option></select></div>
 <div class="hid"><label>Exit</label><select id="st_exit"><option value="">— not defined —</option><option value="suppliers">suppliers → ASUIR Production</option><option value="institute">institute (development, prototype, tests)</option><option value="partial">partly: suppliers + institute</option></select></div></div>
@@ -172,7 +175,7 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 </div>
 <div id="stMsg" class="m" style="margin:6px 0"></div><div id="stInfo" class="m"></div>
 <h3 class="ln">Decomposition into components</h3>
-<p class="hint">Components are simpler tasks that are all needed together. The AI proposes a decomposition, the author edits it: one component per line.</p>
+<p class="hint">Components are simpler tasks that must all be completed together. The AI proposes a decomposition, and the author edits it, creating one component per line..</p>
 <div class="no-print"><button class="btn alt" onclick="decPrompt()">Request for AI: decompose the task</button></div>
 <textarea id="parts" placeholder="One component per line" style="width:100%;min-height:70px;padding:8px;border:1px solid #d0d7dd;border-radius:4px;font:inherit;font-size:13.5px"></textarea>
 <div class="no-print"><button class="btn" onclick="stParts()">Create components</button><button class="btn alt" onclick="stChild()">Selected solution → new task (refinement)</button></div>
@@ -180,7 +183,7 @@ table.cmpT{width:100%;table-layout:fixed}table.cmpT td,table.cmpT th{white-space
 </div>
 
 <details class="card" id="expert"><summary style="cursor:pointer;color:#1f4e78;font-weight:700">How the solutions were obtained (for the specialist): 84 branches of technology maneuvers</summary>
-<p class="sub" style="margin-top:10px">After the comparison conclusions, the AI goes through 84 branches: 21 technology maneuvers of “Socrates” (offensive, defensive, technology acquisition, implementation) in each of 4 dimensions — structure, capability, technology flow, time. Each cell answers its own question. Cells can be checked and filled in manually (✎). The list of maneuvers with examples is in the <a href="aristotle_lib.html" style="color:#1f4e78">maneuver library</a>.</p>
+ <p class="sub" style="margin-top:10px">After drawing conclusions from the comparison, the AI goes through 84 branches. It performs 21 technology maneuvers of "Socrates" (offensive, defensive, technology acquisition, and implementation) in each of four dimensions: structure, capability, technology flow, and time. Each cell answers its own question. Cells can be checked and filled in manually. The list of maneuvers with examples is in the <a href="aristotle_lib.html" style="color:#1f4e78">maneuver library</a>.</p>
 <div id="resCard"><p class="sub" id="resSum"></p>
 <div class="bar2 no-print"><label style="font-size:13px"><input type="checkbox" id="onlyFound"> hide maneuvers without solutions</label><select id="ord"><option value="lines">view: maneuver lines × dimensions</option><option value="eff">view: by advantage</option></select></div>
 <div id="tblLines"></div><div class="wrap" id="tblEff"><table class="res"><thead><tr><th>✓</th><th>Dimension · maneuver</th><th>Solution</th><th class="n">Advantage</th><th>Competitor’s response</th><th>Costs</th><th>Source</th></tr></thead><tbody id="rt"></tbody></table></div></div>

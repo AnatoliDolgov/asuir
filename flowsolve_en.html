@@ -102,7 +102,8 @@ table.res th,table.res td{padding:5px 8px!important}
 .steps .step:last-child{grid-column:1 / -1}
 @media(max-width:900px){.intro2,.steps,#levels{grid-template-columns:1fr}.steps .step{grid-column:auto!important}}
 </style>
-<style id="fs3">.fsin{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fsin .step{margin:0!important}.fsin textarea{min-height:90px!important}@media(max-width:900px){.fsin{grid-template-columns:1fr}}</style></head>
+<style id="fs3">.fsin{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fsin .step{margin:0!important}.fsin textarea{min-height:90px!important}@media(max-width:900px){.fsin{grid-template-columns:1fr}}</style><style id="agTabsCss">.ag-tabs{display:flex;flex-wrap:wrap;justify-content:center;background:#fff;border-bottom:1px solid #ddd;margin:0 0 18px;padding:0}.ag-tabs a{position:relative;display:block;padding:11px 20px;color:#888;text-decoration:none!important;font-size:14px;line-height:1.4;white-space:nowrap;border:0}.ag-tabs a:hover{color:#333}.ag-tabs a.on{color:#333}.ag-tabs a.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#F06292}@media print{.ag-tabs{display:none}}</style>
+</head>
 <body><div class="main-wrapper">
 <div class="top-utility-bar"><a href="flowsolve.html" style="cursor:pointer;font-weight:600;color:#333;text-decoration:none">Languages ⌵</a></div>
 <div class="brand-title-block"><h1 class="brand-title-text" style="color:#555;font-size:40px;margin:0">ASUIR — AGENTIC AI SYSTEM</h1></div>
@@ -110,13 +111,15 @@ table.res th,table.res td{padding:5px 8px!important}
 <nav class="nav-global-menu">
 <a href="index.html" class="nav-global-link"><span class="main-label">HOME</span><span class="sub-label">agentic AI system</span></a>
     <a href="about.html" class="nav-global-link"><span class="main-label">ABOUT</span><span class="sub-label">history, expertise, author</span></a>
-<a href="flowsolve_en.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">FLOWSOLVE</span><span class="sub-label">solution generator</span></a>
+<a style="display:none" href="flowsolve_en.html" class="nav-global-link active"><span class="main-label" style="color:#1f4e78;">FLOWSOLVE</span><span class="sub-label">solution generator</span></a>
 <a style="display:none" href="aristotle_en.html" class="nav-global-link"><span class="main-label">ARISTOTLE</span><span class="sub-label">technology generator</span></a>
 <a style="display:none" href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">driver production</span></a>
 <a style="display:none" href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label">ASUIR — SERVICES</span><span class="sub-label">driver services</span></a>
 <a style="display:none" href="Catalog_en.html" class="nav-global-link"><span class="main-label">CATALOG</span><span class="sub-label">equipment, modules, products</span></a>
 <a href="Help_en.html" class="nav-global-link"><span class="main-label">HELP</span><span class="sub-label">how to use</span></a>
 </nav>
+<!-- ВКЛАДКИ АГЕНТОВ -->
+<div class="ag-tabs" id="agTabs"><a href="flowsolve_en.html" data-k="fs" title="FlowSolve" class="on">Solution generator</a><a href="aristotle_en.html" data-k="ar" title="Aristotle">Technology generator</a><a href="ASUIRGeminiCalculationModule_en.html" data-k="pr" title="ASUIR — production">Production generator</a><a href="ASUIRServices_en.html" data-k="sv" title="ASUIR — services">Services generator</a><a href="Catalog_en.html" data-k="ct" title="equipment, modules, products">Catalog</a><a href="Help_en.html?lang=en" data-k="hp" title="how to use">Help</a></div>
 <div class="divider"><div class="thin"></div><div class="thick"></div></div>
 
 <div class="card">
