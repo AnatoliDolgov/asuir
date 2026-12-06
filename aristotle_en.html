@@ -489,8 +489,8 @@ window.stSave=async()=>{if(!U){sm("Sign in with Google to save.");return}const r
 window.stPublish=async(pub)=>{if(!U){sm("Sign in with Google.");return}if(!CUR){await window.stSave();if(!CUR)return}if(CUR_PUB===pub){sm(pub?"Already published.":"Already private.");return}
  const r=record();try{const old=await get(child(ref(db),pathOf(CUR,CUR_PUB)));r.created_at=old.exists()?old.val().created_at:r.updated_at;await set(ref(db,pathOf(CUR,pub)),r);await remove(ref(db,pathOf(CUR,!pub)));CUR_PUB=pub;sm(pub?"Published: everyone sees the record.":"Unpublished: only the author sees the record.");info()}catch(e){sm("Failed: "+(e.code||e.message))}};
 window.stNew=()=>{location.href=location.pathname};
-async function all(){const out=[];try{const s=await get(child(ref(db),PUB));if(s.exists())Object.entries(s.val()).forEach(([id,r])=>out.push([id,r,true]))}catch(e){sm("Published records are unavailable: "+(e.code||e.message))}
- if(U){try{const s=await get(child(ref(db),PRIV(U.uid)));if(s.exists())Object.entries(s.val()).forEach(([id,r])=>out.push([id,r,false]))}catch(e){}}return out}
+async function all(){const out=[];try{const s=await get(child(ref(db),PUB));if(s.exists())Object.entries(s.val()).forEach(([id,r])=>{if(!r||!r.kind)out.push([id,r,true])})}catch(e){sm("Published records are unavailable: "+(e.code||e.message))}
+ if(U){try{const s=await get(child(ref(db),PRIV(U.uid)));if(s.exists())Object.entries(s.val()).forEach(([id,r])=>{if(!r||!r.kind)out.push([id,r,false])})}catch(e){}}return out}
 let CACHE={};
 const toks=t=>new Set(String(t||"").toLowerCase().match(/[a-zа-яё0-9]{4,}/g)?.map(w=>w.slice(0,6))||[]);
 function sim(a,b){if(!a.size||!b.size)return 0;let n=0;a.forEach(x=>{if(b.has(x))n++});return n/(a.size+b.size-n)}
