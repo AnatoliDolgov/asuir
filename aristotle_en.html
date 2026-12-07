@@ -128,6 +128,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 <div class="card">
 <h1>Aristotle — technology generator</h1>
 <p class="sub">Technology intelligence is based on the "Socrates" methodology (M. Secora). Aristotle determines which technologies our competitors use and what they have achieved. It then compares these technologies with our own (if we manufacture the product ourselves) and uses technology maneuvers to neutralize the competitors' achievements, encouraging customers to buy from us.</p>
+<p class="no-print" style="margin:8px 0 0">See how it works on a ready example — from the task to serial production and a new generation: <button class="btn alt" onclick="loadExample()">Example: information storage device</button></p>
 </div>
 
 <div class="card" id="inCard">
@@ -138,7 +139,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 <div class="step"><h3>2. AI analysis</h3><p class="hint">Press “Request for AI”, paste the text into Claude, ChatGPT or Gemini, then paste the AI’s answer into the field below and press “Parse answer”.</p>
 <div class="no-print"><button class="btn" onclick="copyPrompt()">Request for AI</button><button class="btn alt aiOnly" style="display:none" onclick="aiStep('analysis')">Run via connected AI</button><span id="msg"></span></div>
 <textarea id="answer" placeholder="Paste the AI’s answer here" style="min-height:90px;margin-top:6px"></textarea>
-<div class="no-print" style="margin-top:6px"><button class="btn" onclick="parseAnswer()">Parse answer</button><button class="btn alt" onclick="loadExample()">Example: information storage device</button><button class="btn alt" onclick="save()">Save in browser</button><button class="btn alt" onclick="window.print()">Print / PDF</button></div></div>
+<div class="no-print" style="margin-top:6px"><button class="btn" onclick="parseAnswer()">Parse answer</button><button class="btn alt" onclick="save()">Save in browser</button><button class="btn alt" onclick="window.print()">Print / PDF</button></div></div>
 </div>
 
 <div class="card" id="cmpCard" style="display:none">
