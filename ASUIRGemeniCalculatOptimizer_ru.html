@@ -4259,7 +4259,7 @@ window.openReferenceLine = function (cc) {
   const go=(n)=>{if(typeof window.addComponentRow!=="function"||typeof window.addExpenseRow!=="function"||typeof window.calculateAll!=="function"){if(n<40)setTimeout(()=>go(n+1),300);return}
     const set=(id,v)=>{const e=document.getElementById(id);if(e&&v!=null&&v!=="")e.value=v};
     if(typeof window.switchMainTab==="function")window.switchMainTab("main-tab-2");var uc=document.getElementById("upload-admin-content");if(uc&&uc.style.display==="none"&&typeof window.toggleAdminMode==="function")window.toggleAdminMode();
-    set("equip-search-query",(H.equipment||"")+(H.product&&H.from!=="flowsolve"?" + module: "+H.product:""));set("val-equip",H.equipment_cost);set("val-actual-perf",H.perf);set("val-staff",H.staff);
+    set("equip-search-query",(H.equipment||"")+(H.product&&!H.from?" + module: "+H.product:""));set("val-equip",H.equipment_cost);set("val-actual-perf",H.perf);set("val-staff",H.staff);
     set("sale-price-input",H.price);set("market-price-input",H.price);
     const cb=document.getElementById("component-dynamic-rows");if(cb&&Array.isArray(H.components)){cb.innerHTML="";H.components.forEach(c=>window.addComponentRow(c.name,c.qty,c.price,c.url||""))}
     const eb=document.getElementById("expense-dynamic-rows");if(eb&&H.shop_cost_per_day!=null){eb.innerHTML="";window.addExpenseRow(H.from==="flowsolve"?(EN?"Shop expenses (from FlowSolve)":"Цеховые расходы (из FlowSolve)"):(EN?"Shop expenses (from Aristotle)":"Цеховые расходы (из Аристотеля)"),1,H.shop_cost_per_day,"")}
