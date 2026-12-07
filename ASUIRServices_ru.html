@@ -831,6 +831,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
             <h3>Каталог отраслей</h3>
             <div class="catalog">
                 <div class="cat-item active">🏥 Медицина — процедурное отделение<small>пример ниже</small></div>
+                <div class="cat-item" style="cursor:pointer" onclick="gsOpen()">🚗 Автомойка<small>пример: три варианта</small></div>
                 <div class="cat-item">🏥 Медицина — КТ, МРТ<small>скоро</small></div>
                 <div class="cat-item">🧪 Лаборатории<small>скоро</small></div>
                 <div class="cat-item">🦷 Стоматология<small>скоро</small></div>
@@ -848,7 +849,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
         <!-- ВКЛАДКА 1: ЛИСТИНГ УСЛУГ -->
         <div class="main-tab-content-panel active" id="main-tab-1">
             <div class="matrix-card-box" style="padding:24px;">
-                <div class="table-responsive"><table><tr><th style="width:40px; text-align:center;">#</th><th>Услуга и вариант</th><th class="num" style="color:#1f4e78;">Прибыль больницы в месяц</th><th class="num">Процедур в день</th><th class="num">Прямые расходы в месяц</th><th class="num">Себестоимость процедуры</th><th class="num">Доля прямых расходов в стоимости процедуры</th><th class="num">Стоимость процедуры</th></tr><tbody id="svc-listing-rows"></tbody></table></div>
+                <div class="table-responsive"><table><tr><th style="width:40px; text-align:center;">#</th><th>Услуга и вариант</th><th class="num" style="color:#1f4e78;">Прибыль в месяц</th><th class="num">Услуг в день</th><th class="num">Прямые расходы в месяц</th><th class="num">Себестоимость услуги</th><th class="num">Доля прямых расходов в цене услуги</th><th class="num">Цена услуги</th></tr><tbody id="svc-listing-rows"></tbody></table></div>
                 <div style="text-align:center; margin-top:12px;"><button class="btn" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button></div>
             </div>
         </div>
@@ -856,8 +857,9 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
             <div class="matrix-card-box">
                 <div style="padding:18px 24px 0;">
                     <label style="font-size:13px; font-weight:700; color:#1f4e78;">⚙️ Отрасль услуг / Категория</label><br>
-                    <select id="svc-topic" class="svc-select" style="margin-top:6px;" onchange="this.value='infusion'">
+                    <select id="svc-topic" class="svc-select" style="margin-top:6px;" onchange="svcTopic(this.value)">
                         <option value="infusion" selected>🏥 Медицина — процедурное отделение</option>
+                        <option value="carwash">🚗 Автомойка — ручная, автомат, туннель</option>
                         <option disabled>🏥 Медицина — КТ, МРТ (скоро)</option>
                         <option disabled>🏥 Медицина — реабилитационный центр (скоро)</option>
                         <option disabled>🧪 Лаборатории (скоро)</option>
@@ -875,7 +877,16 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
                 </div>
 
             </div>
-            <div class="matrix-tab-bar" id="svcTabs"><a class="matrix-tab-item active" data-tab="sv1">📥 1. Исходные данные</a><a class="matrix-tab-item" data-tab="sv2">👷 2. Три варианта</a><a class="matrix-tab-item" data-tab="sv3">📊 3. Расчёт прямых расходов</a><a class="matrix-tab-item" data-tab="sv4">🎯 4. Результаты</a></div>
+            <div id="gsPanel" style="display:none;padding:0 24px 24px">
+<h2 id="gsTitle" style="margin-top:4px">Автомойка в Лос-Анджелесе: ручная мойка, портальный автомат, туннельный робокомплекс</h2>
+<p style="font-size:15px;line-height:1.55;margin:6px 0 12px;padding:10px 14px;border-left:4px solid #1f4e78;background:#f2f5f8"><b>Как считаются услуги.</b> Выпуск услуг ограничен не скоростью машины, а пропускной способностью и загрузкой: услуг в день = услуг в час × часы работы × загрузка. Поэтому доля прямых расходов (оборудование, аренда, зарплаты $10 000) считается <b>от цены услуги</b>, а не от себестоимости: расходные материалы в услугах дешёвые. Цена — местная, по конкурентам в своём городе; низкая себестоимость позволяет брать дешевле них.</p>
+<div class="table-responsive"><table id="gsIn"></table></div>
+<h3 style="margin:16px 0 6px;color:#1f4e78">Результаты</h3>
+<div class="table-responsive"><table id="gsOut"></table></div>
+<p class="small" style="margin-top:10px;color:#666">Источники цифр: пропускная способность и стоимость оборудования, расходы на одну машину, цены мойки в районе Лос-Анджелеса — отраслевые обзоры carwash.com, irecruit.co, NCS/MacNeil, местные обзоры цен 2026. Аренда и часы работы — оценки. Все цифры можно менять — расчёт пересчитывается сразу.</p>
+<button class="btn-light" style="margin-top:8px" onclick="gsClose()">↩ К процедурному отделению</button>
+</div>
+<div class="matrix-tab-bar" id="svcTabs"><a class="matrix-tab-item active" data-tab="sv1">📥 1. Исходные данные</a><a class="matrix-tab-item" data-tab="sv2">👷 2. Три варианта</a><a class="matrix-tab-item" data-tab="sv3">📊 3. Расчёт прямых расходов</a><a class="matrix-tab-item" data-tab="sv4">🎯 4. Результаты</a></div>
             <div class="matrix-content-body">
                 <div class="section active" id="sv1">
                     <div class=table-responsive>
@@ -1252,5 +1263,41 @@ initPreset();
                                     await remove(ref(db, 'service_variants/' + uid + '/' + id));
                                 };
     </script>
+<script>
+(function(){var T={"file": "ASUIRServices_ru.html", "card": "<div class=\"cat-item\" style=\"cursor:pointer\" onclick=\"gsOpen()\">🚗 Автомойка<small>пример: три варианта</small></div>", "opt": "<option value=\"carwash\">🚗 Автомойка — ручная, автомат, туннель</option>", "title": "Автомойка в Лос-Анджелесе: ручная мойка, портальный автомат, туннельный робокомплекс", "title_custom": "Ваша услуга", "rule": "<b>Как считаются услуги.</b> Выпуск услуг ограничен не скоростью машины, а пропускной способностью и загрузкой: услуг в день = услуг в час × часы работы × загрузка. Поэтому доля прямых расходов (оборудование, аренда, зарплаты $10 000) считается <b>от цены услуги</b>, а не от себестоимости: расходные материалы в услугах дешёвые. Цена — местная, по конкурентам в своём городе; низкая себестоимость позволяет брать дешевле них.", "common": "Общие для всех вариантов", "wage": "Зарплата каждого работника, $ в месяц", "life": "Срок службы оборудования, лет", "dm": "Рабочих дней в месяце", "target": "Целевая доля прямых расходов в цене услуги, %", "rows": [["price", "Цена услуги, $", "местная цена у конкурентов"], ["cons", "Расходные материалы на одну услугу, $", "вода, химия, электричество"], ["perh", "Пропускная способность, услуг в час", ""], ["hours", "Часов работы в день", ""], ["load", "Загрузка, %", "доля времени, когда пост занят клиентами"], ["staff", "Персонал, чел.", ""], ["eq", "Оборудование, $", ""], ["rent", "Аренда и прочие расходы, $ в месяц", ""]], "res": "Результаты", "r": [["n", "Услуг в день"], ["perDay", "Прямые расходы в день"], ["perSvc", "Прямые расходы на одну услугу"], ["unit", "Себестоимость услуги"], ["share", "Доля прямых расходов в цене"], ["prof", "Прибыль владельца в месяц"], ["need", "Минимум услуг в день для целевой доли"], ["cap", "Пропускная способность при полной загрузке, услуг в день"]], "ok": "хватает", "no": "не хватает", "src": "Источники цифр: пропускная способность и стоимость оборудования, расходы на одну машину, цены мойки в районе Лос-Анджелеса — отраслевые обзоры carwash.com, irecruit.co, NCS/MacNeil, местные обзоры цен 2026. Аренда и часы работы — оценки. Все цифры можно менять — расчёт пересчитывается сразу.", "lst_topic": "🚗 Автомойка, Лос-Анджелес — пример: ручная мойка, портальный автомат, туннельный робокомплекс", "open": "Открыть", "th_old": ["<th class=\"num\" style=\"color:#1f4e78;\">Прибыль больницы в месяц</th><th class=\"num\">Процедур в день</th><th class=\"num\">Прямые расходы в месяц</th><th class=\"num\">Себестоимость процедуры</th><th class=\"num\">Доля прямых расходов в стоимости процедуры</th><th class=\"num\">Стоимость процедуры</th>"], "th_new": "<th class=\"num\" style=\"color:#1f4e78;\">Прибыль в месяц</th><th class=\"num\">Услуг в день</th><th class=\"num\">Прямые расходы в месяц</th><th class=\"num\">Себестоимость услуги</th><th class=\"num\">Доля прямых расходов в цене услуги</th><th class=\"num\">Цена услуги</th>", "back": "↩ К процедурному отделению"};var BASE=[{"name": "1. Ручная мойка", "price": 35, "cons": 1.5, "perh": 8, "hours": 12, "load": 100, "staff": 4, "eq": 15000, "rent": 10000}, {"name": "2. Портальный автомат", "price": 15, "cons": 2.5, "perh": 20, "hours": 14, "load": 100, "staff": 1, "eq": 250000, "rent": 10000}, {"name": "3. Туннельный робокомплекс", "price": 15, "cons": 2.5, "perh": 80, "hours": 14, "load": 100, "staff": 3, "eq": 1500000, "rent": 25000}];var V=JSON.parse(JSON.stringify(BASE));var C={wage:10000,life:5,dm:30,target:10};var CUSTOM=false;
+var n=function(x){x=parseFloat(x);return isFinite(x)?x:0};
+var usd=function(x){return "$"+Math.round(x).toLocaleString("en-US")},usd2=function(x){return "$"+(Math.round(x*100)/100).toLocaleString("en-US")};
+function m(v){var nDay=n(v.perh)*n(v.hours)*n(v.load)/100,cap=n(v.perh)*n(v.hours);var fx=n(v.eq)/n(C.life||5)/365+n(v.rent)/n(C.dm||30),wages=n(v.staff)*n(C.wage)/n(C.dm||30),perDay=fx+wages;
+ var perSvc=nDay>0?perDay/nDay:null,unit=perSvc==null?null:n(v.cons)+perSvc,share=perSvc==null||!n(v.price)?null:perSvc/n(v.price)*100,prof=(n(v.price)-n(v.cons))*nDay*n(C.dm)-perDay*n(C.dm),need=n(v.price)>0?Math.ceil(perDay/(n(C.target)/100*n(v.price))):null;
+ return{n:nDay,cap:cap,perDay:perDay,perSvc:perSvc,unit:unit,share:share,prof:prof,need:need,directM:perDay*n(C.dm),price:n(v.price)}}
+window.gsModel=m;
+function draw(){var I=document.getElementById("gsIn"),O=document.getElementById("gsOut");if(!I)return;
+ var h='<tr class="group"><td colspan="'+(V.length+1)+'">'+T.common+'</td></tr>';
+ [["wage",T.wage],["life",T.life],["dm",T.dm],["target",T.target]].forEach(function(r){h+='<tr><td>'+r[1]+'</td><td class="num" colspan="'+V.length+'"><input type="number" data-c="'+r[0]+'" value="'+C[r[0]]+'"></td></tr>'});
+ h+='<tr class="group"><td></td>'+V.map(function(v){return '<td class="num"><b>'+v.name+'</b></td>'}).join("")+'</tr>';
+ T.rows.forEach(function(r){h+='<tr><td>'+r[1]+(r[2]?'<span class="small">'+r[2]+'</span>':'')+'</td>'+V.map(function(v,i){return '<td class="num"><input type="number" data-v="'+i+'" data-k="'+r[0]+'" value="'+v[r[0]]+'"></td>'}).join("")+'</tr>'});
+ I.innerHTML=h;
+ I.querySelectorAll("input").forEach(function(x){x.oninput=function(){if(x.dataset.c)C[x.dataset.c]=n(x.value);else V[+x.dataset.v][x.dataset.k]=n(x.value);out()}});out()}
+function out(){var O=document.getElementById("gsOut");var R=V.map(m);
+ var h='<tr><th></th>'+V.map(function(v){return '<th class="num">'+v.name+'</th>'}).join("")+'</tr>';
+ T.r.forEach(function(r){h+='<tr><td>'+r[1]+'</td>'+R.map(function(x){var val=x[r[0]],s;
+  if(r[0]==="n"||r[0]==="cap")s=Math.round(val).toLocaleString("en-US");else if(r[0]==="share")s=val==null?"—":Math.round(val)+"%";else if(r[0]==="need")s=val==null?"—":val.toLocaleString("en-US")+(val<=x.cap?' <span style="color:#1f7a3a">('+T.ok+')</span>':' <span style="color:#b00">('+T.no+')</span>');else if(r[0]==="perSvc"||r[0]==="unit")s=val==null?"—":usd2(val);else s=usd(val);
+  if(r[0]==="prof")s='<b style="color:#1f4e78">'+s+'</b>';return '<td class="num">'+s+'</td>'}).join("")+'</tr>'});O.innerHTML=h}
+function show(on){var tb=document.getElementById("svcTabs");var body=tb?tb.nextElementSibling:null;var box=document.querySelector(".svc-save-box");var h2=box?box.previousElementSibling:null;
+ [tb,body,box,h2].forEach(function(e){if(e)e.style.display=on?"none":""});document.getElementById("gsPanel").style.display=on?"block":"none";var s=document.getElementById("svc-topic");if(s)s.value=on?"carwash":"infusion";if(on)draw()}
+window.gsOpen=function(){if(typeof switchMainTab==="function")switchMainTab("main-tab-2");if(CUSTOM){V=JSON.parse(JSON.stringify(BASE));CUSTOM=false;document.getElementById("gsTitle").textContent=T.title}show(true);document.getElementById("gsPanel").scrollIntoView({behavior:"smooth"})};
+window.gsClose=function(){show(false)};
+window.svcTopic=function(v){if(v==="carwash")gsOpen();else show(false)};
+// listing rows
+var _r=window.renderServiceListing;window.renderServiceListing=function(){if(_r)_r();var tb=document.getElementById("svc-listing-rows");if(!tb)return;
+ var h='<tr class="lst-topic"><td colspan="8">'+T.lst_topic+' &nbsp;<button class="btn-open" onclick="gsOpen()">'+T.open+'</button></td></tr>';
+ BASE.forEach(function(v,i){var x=m(v);h+='<tr><td style="text-align:center">'+(i+1)+'</td><td>'+v.name+'</td><td class="num"><b style="color:#1f4e78;font-size:15px">'+usd(x.prof)+'</b></td><td class="num">'+Math.round(x.n).toLocaleString("en-US")+'</td><td class="num">'+usd(x.directM)+'</td><td class="num">'+usd2(x.unit)+'</td><td class="num">'+Math.round(x.share)+'%</td><td class="num"><b>'+usd(v.price)+'</b></td></tr>'});
+ tb.insertAdjacentHTML("beforeend",h)};
+try{window.renderServiceListing()}catch(e){}
+// handoff from FlowSolve / Aristotle: #gs=<JSON>
+var mh=location.hash.match(/^#gs=(.+)$/);if(mh){try{var H=JSON.parse(decodeURIComponent(mh[1]));V=[{name:H.name||T.title_custom,price:n(H.price),cons:n(H.cons),perh:n(H.perh),hours:n(H.hours)||12,load:n(H.load)||100,staff:n(H.staff),eq:n(H.eq),rent:n(H.rent)}];CUSTOM=true;
+ history.replaceState(null,"",location.pathname+location.search);window.addEventListener("load",function(){setTimeout(function(){if(typeof switchMainTab==="function")switchMainTab("main-tab-2");show(true);document.getElementById("gsTitle").textContent=V[0].name;document.getElementById("gsPanel").scrollIntoView()},600)})}catch(e){}}
+})();
+</script>
 </body>
 </html>

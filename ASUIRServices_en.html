@@ -828,6 +828,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
             <h3>Industry catalog</h3>
             <div class="catalog">
                 <div class="cat-item active">🏥 Medicine — infusion unit<small>example below</small></div>
+                <div class="cat-item" style="cursor:pointer" onclick="gsOpen()">🚗 Car wash<small>example: three options</small></div>
                 <div class="cat-item">🏥 Medicine — CT, MRI<small>coming soon</small></div>
                 <div class="cat-item">🧪 Laboratories<small>coming soon</small></div>
                 <div class="cat-item">🦷 Dentistry<small>coming soon</small></div>
@@ -845,7 +846,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
         <!-- TAB 1: SERVICE LISTING -->
         <div class="main-tab-content-panel active" id="main-tab-1">
             <div class="matrix-card-box" style="padding:24px;">
-                <div class="table-responsive"><table><tr><th style="width:40px; text-align:center;">#</th><th>Service and option</th><th class="num" style="color:#1f4e78;">Hospital profit per month</th><th class="num">Procedures per day</th><th class="num">Direct costs per month</th><th class="num">Cost per procedure</th><th class="num">Direct costs share of the procedure cost</th><th class="num">Procedure cost</th></tr><tbody id="svc-listing-rows"></tbody></table></div>
+                <div class="table-responsive"><table><tr><th style="width:40px; text-align:center;">#</th><th>Service and option</th><th class="num" style="color:#1f4e78;">Profit per month</th><th class="num">Services per day</th><th class="num">Direct costs per month</th><th class="num">Cost per service</th><th class="num">Direct costs share of the service price</th><th class="num">Service price</th></tr><tbody id="svc-listing-rows"></tbody></table></div>
                 <div style="text-align:center; margin-top:12px;"><button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button></div>
             </div>
         </div>
@@ -853,8 +854,9 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
             <div class="matrix-card-box">
                 <div style="padding:18px 24px 0;">
                     <label style="font-size:13px; font-weight:700; color:#1f4e78;">⚙️ Service sector / Category</label><br>
-                    <select id="svc-topic" class="svc-select" style="margin-top:6px;" onchange="this.value='infusion'">
+                    <select id="svc-topic" class="svc-select" style="margin-top:6px;" onchange="svcTopic(this.value)">
                         <option value="infusion" selected>🏥 Medicine — infusion unit</option>
+                        <option value="carwash">🚗 Car wash — hand, automatic, tunnel</option>
                         <option disabled>🏥 Medicine — CT, MRI (coming soon)</option>
                         <option disabled>🏥 Medicine — rehabilitation center (coming soon)</option>
                         <option disabled>🧪 Laboratories (coming soon)</option>
@@ -872,7 +874,16 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
                 </div>
 
             </div>
-            <div class="matrix-tab-bar" id="svcTabs"><a class="matrix-tab-item active" data-tab="sv1">📥 1. Input data</a><a class="matrix-tab-item" data-tab="sv2">👷 2. Three options</a><a class="matrix-tab-item" data-tab="sv3">📊 3. Direct costs</a><a class="matrix-tab-item" data-tab="sv4">🎯 4. Results</a></div>
+            <div id="gsPanel" style="display:none;padding:0 24px 24px">
+<h2 id="gsTitle" style="margin-top:4px">Car wash in Los Angeles: hand wash, in-bay automatic, robotic tunnel</h2>
+<p style="font-size:15px;line-height:1.55;margin:6px 0 12px;padding:10px 14px;border-left:4px solid #1f4e78;background:#f2f5f8"><b>How services are calculated.</b> Service output is limited not by machine speed but by throughput and load: services per day = services per hour × hours × load. That is why the share of direct costs (equipment, rent, wages of $10,000) is counted <b>from the service price</b>, not from the unit cost: consumables in services are cheap. The price is local, set by competitors in your city; the low unit cost lets you charge less than they do.</p>
+<div class="table-responsive"><table id="gsIn"></table></div>
+<h3 style="margin:16px 0 6px;color:#1f4e78">Results</h3>
+<div class="table-responsive"><table id="gsOut"></table></div>
+<p class="small" style="margin-top:10px;color:#666">Sources: throughput and equipment cost, cost per car, wash prices around Los Angeles — industry reviews carwash.com, irecruit.co, NCS/MacNeil, local 2026 price guides. Rent and hours are estimates. All figures can be changed — the calculation updates at once.</p>
+<button class="btn-light" style="margin-top:8px" onclick="gsClose()">↩ Back to the infusion unit</button>
+</div>
+<div class="matrix-tab-bar" id="svcTabs"><a class="matrix-tab-item active" data-tab="sv1">📥 1. Input data</a><a class="matrix-tab-item" data-tab="sv2">👷 2. Three options</a><a class="matrix-tab-item" data-tab="sv3">📊 3. Direct costs</a><a class="matrix-tab-item" data-tab="sv4">🎯 4. Results</a></div>
             <div class="matrix-content-body">
                 <div class="section active" id="sv1">
                     <div class=table-responsive>
@@ -1249,5 +1260,41 @@ initPreset();
                                     await remove(ref(db, 'service_variants/' + uid + '/' + id));
                                 };
     </script>
+<script>
+(function(){var T={"file": "ASUIRServices_en.html", "card": "<div class=\"cat-item\" style=\"cursor:pointer\" onclick=\"gsOpen()\">🚗 Car wash<small>example: three options</small></div>", "opt": "<option value=\"carwash\">🚗 Car wash — hand, automatic, tunnel</option>", "title": "Car wash in Los Angeles: hand wash, in-bay automatic, robotic tunnel", "title_custom": "Your service", "rule": "<b>How services are calculated.</b> Service output is limited not by machine speed but by throughput and load: services per day = services per hour × hours × load. That is why the share of direct costs (equipment, rent, wages of $10,000) is counted <b>from the service price</b>, not from the unit cost: consumables in services are cheap. The price is local, set by competitors in your city; the low unit cost lets you charge less than they do.", "common": "Common to all options", "wage": "Wage of each worker, $ per month", "life": "Equipment service life, years", "dm": "Working days per month", "target": "Target share of direct costs in the service price, %", "rows": [["price", "Service price, $", "local price at competitors"], ["cons", "Consumables per service, $", "water, chemicals, electricity"], ["perh", "Throughput, services per hour", ""], ["hours", "Working hours per day", ""], ["load", "Load, %", "share of time the station is busy with customers"], ["staff", "Staff, people", ""], ["eq", "Equipment, $", ""], ["rent", "Rent and other costs, $ per month", ""]], "res": "Results", "r": [["n", "Services per day"], ["perDay", "Direct costs per day"], ["perSvc", "Direct costs per service"], ["unit", "Cost per service"], ["share", "Direct costs share of the price"], ["prof", "Owner profit per month"], ["need", "Minimum services per day for the target share"], ["cap", "Throughput at full load, services per day"]], "ok": "enough", "no": "not enough", "src": "Sources: throughput and equipment cost, cost per car, wash prices around Los Angeles — industry reviews carwash.com, irecruit.co, NCS/MacNeil, local 2026 price guides. Rent and hours are estimates. All figures can be changed — the calculation updates at once.", "lst_topic": "🚗 Car wash, Los Angeles — example: hand wash, in-bay automatic, robotic tunnel", "open": "Open", "th_old": ["<th class=\"num\" style=\"color:#1f4e78;\">Hospital profit per month</th><th class=\"num\">Procedures per day</th><th class=\"num\">Direct costs per month</th><th class=\"num\">Cost per procedure</th><th class=\"num\">Direct costs share of the procedure cost</th><th class=\"num\">Procedure cost</th>"], "th_new": "<th class=\"num\" style=\"color:#1f4e78;\">Profit per month</th><th class=\"num\">Services per day</th><th class=\"num\">Direct costs per month</th><th class=\"num\">Cost per service</th><th class=\"num\">Direct costs share of the service price</th><th class=\"num\">Service price</th>", "back": "↩ Back to the infusion unit"};var BASE=[{"name": "1. Hand wash", "price": 35, "cons": 1.5, "perh": 8, "hours": 12, "load": 100, "staff": 4, "eq": 15000, "rent": 10000}, {"name": "2. In-bay automatic", "price": 15, "cons": 2.5, "perh": 20, "hours": 14, "load": 100, "staff": 1, "eq": 250000, "rent": 10000}, {"name": "3. Robotic tunnel", "price": 15, "cons": 2.5, "perh": 80, "hours": 14, "load": 100, "staff": 3, "eq": 1500000, "rent": 25000}];var V=JSON.parse(JSON.stringify(BASE));var C={wage:10000,life:5,dm:30,target:10};var CUSTOM=false;
+var n=function(x){x=parseFloat(x);return isFinite(x)?x:0};
+var usd=function(x){return "$"+Math.round(x).toLocaleString("en-US")},usd2=function(x){return "$"+(Math.round(x*100)/100).toLocaleString("en-US")};
+function m(v){var nDay=n(v.perh)*n(v.hours)*n(v.load)/100,cap=n(v.perh)*n(v.hours);var fx=n(v.eq)/n(C.life||5)/365+n(v.rent)/n(C.dm||30),wages=n(v.staff)*n(C.wage)/n(C.dm||30),perDay=fx+wages;
+ var perSvc=nDay>0?perDay/nDay:null,unit=perSvc==null?null:n(v.cons)+perSvc,share=perSvc==null||!n(v.price)?null:perSvc/n(v.price)*100,prof=(n(v.price)-n(v.cons))*nDay*n(C.dm)-perDay*n(C.dm),need=n(v.price)>0?Math.ceil(perDay/(n(C.target)/100*n(v.price))):null;
+ return{n:nDay,cap:cap,perDay:perDay,perSvc:perSvc,unit:unit,share:share,prof:prof,need:need,directM:perDay*n(C.dm),price:n(v.price)}}
+window.gsModel=m;
+function draw(){var I=document.getElementById("gsIn"),O=document.getElementById("gsOut");if(!I)return;
+ var h='<tr class="group"><td colspan="'+(V.length+1)+'">'+T.common+'</td></tr>';
+ [["wage",T.wage],["life",T.life],["dm",T.dm],["target",T.target]].forEach(function(r){h+='<tr><td>'+r[1]+'</td><td class="num" colspan="'+V.length+'"><input type="number" data-c="'+r[0]+'" value="'+C[r[0]]+'"></td></tr>'});
+ h+='<tr class="group"><td></td>'+V.map(function(v){return '<td class="num"><b>'+v.name+'</b></td>'}).join("")+'</tr>';
+ T.rows.forEach(function(r){h+='<tr><td>'+r[1]+(r[2]?'<span class="small">'+r[2]+'</span>':'')+'</td>'+V.map(function(v,i){return '<td class="num"><input type="number" data-v="'+i+'" data-k="'+r[0]+'" value="'+v[r[0]]+'"></td>'}).join("")+'</tr>'});
+ I.innerHTML=h;
+ I.querySelectorAll("input").forEach(function(x){x.oninput=function(){if(x.dataset.c)C[x.dataset.c]=n(x.value);else V[+x.dataset.v][x.dataset.k]=n(x.value);out()}});out()}
+function out(){var O=document.getElementById("gsOut");var R=V.map(m);
+ var h='<tr><th></th>'+V.map(function(v){return '<th class="num">'+v.name+'</th>'}).join("")+'</tr>';
+ T.r.forEach(function(r){h+='<tr><td>'+r[1]+'</td>'+R.map(function(x){var val=x[r[0]],s;
+  if(r[0]==="n"||r[0]==="cap")s=Math.round(val).toLocaleString("en-US");else if(r[0]==="share")s=val==null?"—":Math.round(val)+"%";else if(r[0]==="need")s=val==null?"—":val.toLocaleString("en-US")+(val<=x.cap?' <span style="color:#1f7a3a">('+T.ok+')</span>':' <span style="color:#b00">('+T.no+')</span>');else if(r[0]==="perSvc"||r[0]==="unit")s=val==null?"—":usd2(val);else s=usd(val);
+  if(r[0]==="prof")s='<b style="color:#1f4e78">'+s+'</b>';return '<td class="num">'+s+'</td>'}).join("")+'</tr>'});O.innerHTML=h}
+function show(on){var tb=document.getElementById("svcTabs");var body=tb?tb.nextElementSibling:null;var box=document.querySelector(".svc-save-box");var h2=box?box.previousElementSibling:null;
+ [tb,body,box,h2].forEach(function(e){if(e)e.style.display=on?"none":""});document.getElementById("gsPanel").style.display=on?"block":"none";var s=document.getElementById("svc-topic");if(s)s.value=on?"carwash":"infusion";if(on)draw()}
+window.gsOpen=function(){if(typeof switchMainTab==="function")switchMainTab("main-tab-2");if(CUSTOM){V=JSON.parse(JSON.stringify(BASE));CUSTOM=false;document.getElementById("gsTitle").textContent=T.title}show(true);document.getElementById("gsPanel").scrollIntoView({behavior:"smooth"})};
+window.gsClose=function(){show(false)};
+window.svcTopic=function(v){if(v==="carwash")gsOpen();else show(false)};
+// listing rows
+var _r=window.renderServiceListing;window.renderServiceListing=function(){if(_r)_r();var tb=document.getElementById("svc-listing-rows");if(!tb)return;
+ var h='<tr class="lst-topic"><td colspan="8">'+T.lst_topic+' &nbsp;<button class="btn-open" onclick="gsOpen()">'+T.open+'</button></td></tr>';
+ BASE.forEach(function(v,i){var x=m(v);h+='<tr><td style="text-align:center">'+(i+1)+'</td><td>'+v.name+'</td><td class="num"><b style="color:#1f4e78;font-size:15px">'+usd(x.prof)+'</b></td><td class="num">'+Math.round(x.n).toLocaleString("en-US")+'</td><td class="num">'+usd(x.directM)+'</td><td class="num">'+usd2(x.unit)+'</td><td class="num">'+Math.round(x.share)+'%</td><td class="num"><b>'+usd(v.price)+'</b></td></tr>'});
+ tb.insertAdjacentHTML("beforeend",h)};
+try{window.renderServiceListing()}catch(e){}
+// handoff from FlowSolve / Aristotle: #gs=<JSON>
+var mh=location.hash.match(/^#gs=(.+)$/);if(mh){try{var H=JSON.parse(decodeURIComponent(mh[1]));V=[{name:H.name||T.title_custom,price:n(H.price),cons:n(H.cons),perh:n(H.perh),hours:n(H.hours)||12,load:n(H.load)||100,staff:n(H.staff),eq:n(H.eq),rent:n(H.rent)}];CUSTOM=true;
+ history.replaceState(null,"",location.pathname+location.search);window.addEventListener("load",function(){setTimeout(function(){if(typeof switchMainTab==="function")switchMainTab("main-tab-2");show(true);document.getElementById("gsTitle").textContent=V[0].name;document.getElementById("gsPanel").scrollIntoView()},600)})}catch(e){}}
+})();
+</script>
 </body>
 </html>
