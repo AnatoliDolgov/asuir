@@ -183,7 +183,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 <button class="btn" onclick="fpSave()">Record the path in the library</button> <span id="fpAuth" style="font-size:13px;color:#666;margin-left:8px"></span>
 <div id="fpMsg" style="margin-top:6px;font-size:14px"></div>
 </div>
-<div class="no-print" style="margin-top:10px"><a class="btn" href="ASUIRGeminiCalculationModule_en.html">Solvable with existing means → efficiency generator</a> <a class="btn alt" href="#" onclick="goAr();return false">New technology needed → Aristotle</a></div>
+<div class="no-print" style="margin-top:10px"><a class="btn" href="#rzBox" onclick="fsGoRz();return false">Solvable with existing means → implementation and efficiency generator</a> <a class="btn alt" href="#" onclick="goAr();return false">New technology needed → Aristotle</a></div>
 <div class="no-print" style="margin-top:6px"><button class="btn alt" onclick="saveCase()">Save in browser</button><button class="btn alt" onclick="window.print()">Print / PDF</button></div>
 <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;color:#1f4e78">How the solution was obtained (for the specialist)</summary><div id="detail" style="margin-top:8px"></div></details>
 </div>
@@ -332,6 +332,23 @@ function draw(){if(!RZ)return;var h="";if(RZ.summary)h+='<p style="margin:0 0 8p
  $("#rzOut").innerHTML=h}
 try{var s=JSON.parse(localStorage.getItem(K)||"null");if(s){$("#rzHave").value=s.have||"";$("#rzAns").value=s.ans||"";if(s.ans){var a=s.ans.indexOf("{"),z=s.ans.lastIndexOf("}");try{RZ=JSON.parse(s.ans.slice(a,z+1));draw()}catch(x){}}}}catch(x){}
 try{aiBtns()}catch(x){}
+})();
+</script>
+<script>
+(function(){var T={"fs": "flowsolve_en.html", "ar": "aristotle_en.html", "btn_old": "<a class=\"btn\" href=\"ASUIRGeminiCalculationModule_en.html\">Solvable with existing means → efficiency generator</a>", "btn_new": "<a class=\"btn\" href=\"#rzBox\" onclick=\"fsGoRz();return false\">Solvable with existing means → implementation and efficiency generator</a>", "var_btn": "Create the technology → Aristotle", "prob": "Create a technology for the solution: {T}{H}.\nOriginal problem: {P}", "dead": "\nDo not propose (dead-end branches): ", "parts": "\nParts and possible partners: ", "own_lever": "Basis of the solution: ", "own_have": "We already have: ", "exit_rz": "implementation with existing means", "exit_ar": "via Aristotle (new technology)", "exit_lab": "Exit", "ar_from": "The task came from FlowSolve.", "ar_back": "← Back to the solution in FlowSolve", "ar_msg_old": "msg(q.get('from')==='start'?'Task transferred from the home page':'Task transferred from FlowSolve')"};var XK=L.key+"_exit";
+var isNew=function(v){return /нов|new/i.test(String(v&&v.means||""))};
+window.fsGoRz=function(){try{localStorage.setItem(XK,"rz")}catch(x){}var b=document.getElementById("rzBox");if(b)b.scrollIntoView({behavior:"smooth"})};
+window.goAr=function(i){var V=(R&&R.variants)||[];if(i==null){i=V.findIndex(isNew);if(i<0)i=0}var v=V[i]||{};
+ var pr=T.prob.replace("{T}",v.title||"").replace("{H}",v.how?" — "+v.how:"").replace("{P}",$("#task").value.trim());
+ var D=(R&&R.deadends)||[];if(D.length)pr+=T.dead+D.map(function(d){return d.branch}).join("; ");
+ var P=(R&&R.partners)||[];if(P.length)pr+=T.parts+P.map(function(p){return p.part+(p.who?" — "+p.who:"")}).join("; ");
+ var own=[];if(R&&R.lever)own.push(T.own_lever+R.lever);var hv=(document.getElementById("rzHave")||{}).value;if(hv&&hv.trim())own.push(T.own_have+hv.trim());
+ try{localStorage.setItem(XK,"ar")}catch(x){}
+ location.href=L.ar+"?from=flowsolve&prob="+encodeURIComponent(pr)+"&ideal="+encodeURIComponent((R&&R.ideal)||"")+"&own="+encodeURIComponent(own.join("\n"))};
+function varBtns(){var V=(R&&R.variants)||[];document.querySelectorAll("#vars .step").forEach(function(el,i){if(!isNew(V[i])||el.querySelector(".fsAr"))return;var a=document.createElement("a");a.href="#";a.className="btn alt fsAr no-print";a.style.cssText="margin-top:6px;display:inline-block";a.textContent=T.var_btn;a.onclick=function(){goAr(i);return false};el.appendChild(a)})}
+var _sh=show;window.show=show=function(){_sh();varBtns()};if(R)varBtns();
+var _rp=window.rzParse;if(_rp)window.rzParse=function(){_rp();try{localStorage.setItem(XK,"rz")}catch(x){}};
+var _fr=window.fpRecord;if(_fr)window.fpRecord=function(){var r=_fr();var x="";try{x=localStorage.getItem(XK)||""}catch(e){}r.exit=x==="ar"?T.exit_ar:x==="rz"?T.exit_rz:"";return r};
 })();
 </script>
 </body></html>

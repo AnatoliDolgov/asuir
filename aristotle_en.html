@@ -463,7 +463,9 @@ function restore(){let s;try{s=JSON.parse(localStorage.getItem(KEY)||"null")}cat
 $("#onlyFound").onchange=render;$("#ord").onchange=render;
 restore();if(!Object.keys(SOL).length)render();
 window.__AR={SOL:()=>SOL,PLAN:()=>PLAN,CMP:()=>CMP,BEST:()=>BEST,load:(S,P,C,B)=>{SOL=S;PLAN=P;try{$("#plan").value=P?JSON.stringify(P):""}catch(e){}CMP=C||null;BEST=B||[];render();renderCmp();renderBest();drawPlan();save(true)}};
-(()=>{const q=new URLSearchParams(location.search);if(q.get('prob')){$('#prob').value=q.get('prob');$('#ideal').value=q.get('ideal')||'';msg(q.get('from')==='start'?'Task transferred from the home page':'Task transferred from FlowSolve')}})();
+(()=>{const q=new URLSearchParams(location.search);if(q.get('prob')){if(q.get('from')==='flowsolve'&&$('#prob').value.trim()!==q.get('prob').trim()){try{window.__AR.load({},null,null,[]);localStorage.removeItem(KEY+'_pf')}catch(e){}document.querySelectorAll('textarea').forEach(t=>{if(!['prob','ideal','own'].includes(t.id))t.value=''});$('#comp').value=''}
+$('#prob').value=q.get('prob');$('#ideal').value=q.get('ideal')||'';if(q.get('own')!=null)$('#own').value=q.get('own');msg(q.get('from')==='start'?'Task transferred from the home page':'Task transferred from FlowSolve');
+if(q.get('from')==='flowsolve'){const d=document.createElement('div');d.className='no-print';d.style.cssText='margin:0 0 12px;padding:8px 12px;border-left:4px solid #1f4e78;background:#f2f5f8;font-size:15px';d.innerHTML="The task came from FlowSolve."+' <a href="flowsolve_en.html">'+"← Back to the solution in FlowSolve"+'</a>';const c=document.querySelector('.card');if(c)c.parentNode.insertBefore(d,c)}}})();
 </script>
 
 <script type="module">
