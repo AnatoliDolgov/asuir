@@ -1143,6 +1143,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
         <div class="main-tab-content-panel active" id="main-tab-1">
             <div class="matrix-card-box" style="padding: 24px;">
 
+                <div id="asuir-etalon-holder" style="margin:0 0 16px"></div>
                 <div style="background:#fff; border:1px solid #d0d7dd; border-radius:4px; padding:18px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -3491,8 +3492,8 @@ function renderASUIREtalons(container,colspan) {
           <article class="asuir-etalon-card manual">
             <div class="asuir-etalon-card-top">EXAMPLE 1 · TODAY</div>
             <h3>Own business: 3 employees</h3>
-            <p>Today, a person can earn $10,000 per month as an employee (illustrative wage) OR own this production line and earn its calculated profit from sales. This scenario employs three workers.</p>
-            <div class="asuir-etalon-comparison">Employee wage <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / month</b></div>
+            <p>Today, a person can earn $10,000 per month as an employee (illustrative wage) OR own this production line and earn its calculated profit from sales. This scenario employs three workers, each paid ${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} per month.</p>
+            <div class="asuir-etalon-comparison" style="display:none">Employee wage <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / month</b></div>
             <div class="asuir-etalon-number">${asuirEtalonDollars(a.profit)}<span>estimated owner profit / month</span></div>
             <div class="asuir-etalon-facts"><span>Equipment cost <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.equipment)}</b></span><span>Output & sales <b>${a.q} / day</b></span></div>
             <button type="button" class="asuir-etalon-open" onclick="openASUIREtalon('human')">📊 Open in production generator</button>
@@ -3501,7 +3502,7 @@ function renderASUIREtalons(container,colspan) {
             <div class="asuir-etalon-card-top">EXAMPLE 2 · ROBOTS & AI</div>
             <h3>Own business: 0 operators on the line</h3>
             <p>A former employee owns a cell where robots perform the production work and AI is modelled for process support.</p>
-            <div class="asuir-etalon-comparison">FORMER SALARY (FOR COMPARISON) <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / month</b> &nbsp;→&nbsp; OWNER</div>
+            <div class="asuir-etalon-comparison" style="display:none">FORMER SALARY (FOR COMPARISON) <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / month</b> &nbsp;→&nbsp; OWNER</div>
             <div class="asuir-etalon-number">${asuirEtalonDollars(b.profit)}<span>estimated owner profit / month</span></div>
             <div class="asuir-etalon-facts"><span>Cost of robots and the whole line <b>${asuirEtalonDollars(ASUIR_ETALON_ROBOT.capex)}</b></span><span>Capacity / sales <b>${ASUIR_ETALON_ROBOT.output} / ${b.q}</b></span></div>
             <div class="asuir-etalon-actions"><button type="button" class="asuir-etalon-open" onclick="openASUIREtalon('robot')">🤖 Open in production generator</button><a href="https://www.fanuc.eu/eu-en/case-studies/loading-unloading-flex-feeding-and-inspection-a-single-cell" target="_blank" rel="noopener noreferrer">FANUC case ↗</a></div>
@@ -3509,7 +3510,7 @@ function renderASUIREtalons(container,colspan) {
         </div>
         <p class="asuir-etalon-note">Figures are illustrative scenarios. Both examples assume the stated volume is sold every day.</p>
       </section>`;
-    tr.appendChild(td);container.appendChild(tr);
+    const hold=document.getElementById('asuir-etalon-holder');if(hold){hold.innerHTML=td.innerHTML;if(hold.firstElementChild)hold.firstElementChild.id='asuir-two-etalon-row';}else{tr.appendChild(td);container.appendChild(tr);}
 }
 window.openASUIREtalon=function(mode) {
     const isHuman=mode==='human';
