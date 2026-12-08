@@ -1492,8 +1492,8 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
                                     <td class="right"><input type="number" id="sales-input" class="input-field input-field-sm" min="0" step="1" placeholder="all" style="font-weight:700; color:#c65911;"> pcs</td>
                                 </tr>
                                 <tr>
-                                    <td>Safety margin</td>
-                                    <td class="right"><span id="sales-safety" style="font-weight:700; font-size:16px;">—</span><br><span id="sales-safety-badge" class="status-badge status-success">—</span></td>
+                                    <td>To avoid a loss, sell per day</td>
+                                    <td class="right"><span id="sales-safety" style="font-weight:700; font-size:16px;">—</span><br><span id="sales-safety-badge" class="status-badge status-success" style="display:none;">—</span></td>
                                 </tr>
                                 <tr class="res-group"><td colspan="2">🚢 The same item, imported from abroad</td></tr>
                                 <tr>
@@ -2685,20 +2685,19 @@ Thank you!
                                                                     else hEl.textContent = '—';
                                                                   } }
                                                                 const sb = document.getElementById('sales-safety-badge');
-                                                                if (reqPerf === Infinity) {
-                                                                    set('sales-safety', '—');
-                                                                    if (sb) { sb.className = 'status-badge status-warning'; sb.textContent = '⛔ Parts not entered'; }
-                                                                } else {
-                                                                    const safety = (sales - reqPerf) / sales * 100;
-                                                                    set('sales-safety', fmt(Math.max(safety, 0), 0) + '%');
-                                                                    if (sb) {
-                                                                        if (safety < 0) { sb.className = 'status-badge status-warning'; sb.textContent = '⛔ Sales below required output ({be} pcs/day)'.replace('{be}', reqPerf); }
-                                                                        else if (safety > 50) { sb.className = 'status-badge status-success'; sb.textContent = '✅ Business is stable'; }
-                                                                        else if (safety >= 20) { sb.className = 'status-badge status-warning'; sb.textContent = '⚠️ Add a second product or a second buyer'; }
-                                                                        else { sb.className = 'status-badge status-warning'; sb.textContent = '⚠️ Risky — add modules for adjacent products'; }
-                                                                    }
-                                                                }
-                                                                const big = (n) => n >= 1e9 ? fmt(n / 1e9, 1) + ' B' : n >= 1e6 ? fmt(n / 1e6, 1) + ' M' : n >= 1e3 ? fmt(n / 1e3, 1) + ' K' : fmt(n, 0);
+                                                                        { // СКОЛЬКО ПРОДАВАТЬ БЕЗ УБЫТКА — вместо «запаса прочности» (решение автора 08.12.2026)
+                                                                            const nf = (n) => n.toLocaleString('en-US');
+                                                                            const showB = (txt) => { if (sb) { sb.className = 'status-badge status-warning'; sb.textContent = txt; sb.style.display = txt ? '' : 'none'; } };
+                                                                            if (reqPerf === Infinity) { set('sales-safety', '—'); showB('⛔ Parts not entered'); }
+                                                                            else if (!saleOk) { set('sales-safety', '—'); showB('Enter the selling price'); }
+                                                                            else if (sale <= rawCost) { set('sales-safety', '—'); showB('⛔ Price is below the cost of parts — no profit'); }
+                                                                            else {
+                                                                                const beQ = Math.ceil(totalFixedPerDay / (sale - rawCost));
+                                                                                set('sales-safety', 'from {q} pcs'.replace('{q}', nf(beQ)));
+                                                                                showB(sales < beQ ? '⛔ Loss now — sales are too low' : '');
+                                                                            }
+                                                                        }
+                                                                        const big = (n) => n >= 1e9 ? fmt(n / 1e9, 1) + ' B' : n >= 1e6 ? fmt(n / 1e6, 1) + ' M' : n >= 1e3 ? fmt(n / 1e3, 1) + ' K' : fmt(n, 0);
                                                                 const mEl = document.getElementById('market-share-text');
                                                                 if (mEl) {
                                                                     const mSel = document.getElementById('market-country');
