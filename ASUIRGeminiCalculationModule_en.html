@@ -1142,6 +1142,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
                 ⚙️ Establishment of a New Production Line
             </button>
         </div>
+        <div id="asuir-line-bar" style="display:none;margin:-6px 0 14px;padding:10px 16px;border:1px solid #cbdbe6;border-left:4px solid #1f4e78;border-radius:4px;background:#f4f8fb;font-size:16px;color:#1f4e78"></div>
 
         <!-- ========================================================
              TOP TAB 1: LISTING OF PRODUCTION LINES
@@ -4271,5 +4272,21 @@ window.openReferenceLine = function (cc) {
   window.addEventListener("load",()=>setTimeout(()=>go(0),800));
 })();
 </script>
+<script>(function(){
+var LAB='Production line:';
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function upd(){var bar=document.getElementById('asuir-line-bar');if(!bar)return;
+ var q=document.getElementById('equip-search-query'),t=document.getElementById('topic-selector-dropdown'),p2=document.getElementById('main-tab-2'),w=document.getElementById('upload-admin-content');
+ var name=q?q.value.trim():'';var topic=(t&&t.selectedIndex>=0)?t.options[t.selectedIndex].text.trim():'';
+ var on=p2&&p2.classList.contains('active')&&w&&w.style.display!=='none';
+ if(!on||!(name||topic)){bar.style.display='none';return}
+ bar.innerHTML=LAB+' <b>'+esc(name||topic)+'</b>';bar.style.display='';}
+window.asuirUpdateLineBar=upd;
+function wrap(){['calculateAll','switchMainTab','toggleAdminMode','openASUIREtalon','openVerifiedLine','openReferenceLine','loadLineIntoWorkspace','loadCatalogTemplate'].forEach(function(n){var o=window[n];if(typeof o!=='function'||o.__lb)return;var w=function(){var r=o.apply(this,arguments);try{upd()}catch(e){}return r};w.__lb=1;window[n]=w})}
+wrap();window.addEventListener('load',function(){wrap();setTimeout(wrap,500);upd()});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='equip-search-query')upd()});
+document.addEventListener('change',function(e){if(e.target&&/selector-dropdown$/.test(e.target.id))setTimeout(upd,0)});
+setInterval(upd,1500);
+})();</script>
 </body>
 </html>
