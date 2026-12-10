@@ -62,6 +62,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 :is(.card,.container,.tab-content,.section-card,.panel,.step) label{font-size:14px!important}
 :is(button,.btn):not(.ag-tabs *):not(.top-utility-bar *){font-size:14px!important}
 </style>
+<style id="cat-simple-1209">#catTbl th:nth-child(5),#catTbl td:nth-child(5),#catTbl th:nth-child(6),#catTbl td:nth-child(6),#catTbl th:nth-child(8),#catTbl td:nth-child(8),#catTbl th:nth-child(11),#catTbl td:nth-child(11){display:none}</style>
 </head>
 <body><div class="main-wrapper">
 <div class="top-utility-bar"><div style="cursor:pointer;font-weight:600;" onclick="window.location.href='Catalog_ru.html'">Languages ⌵</div></div>
@@ -85,7 +86,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 <p class="sub">Ready-made lines from the ASUIR generator. Every line is calculated for a wage of $10,000 per worker per month. Click a name to see all its combinations; the ↗ arrow opens it in the generator.</p>
 <p style="margin:0 0 14px;padding:10px 14px;border-left:4px solid #b45309;background:#fff7ed;font-size:16px;line-height:1.5;color:#333">🧩 For the line to make a new product, besides the parts you may need a <b>module</b> — a fixture for the equipment. Each product may need its own module, but not always. It is shown in the “Changeover module” column.</p>
 <div id="catHint" style="display:none;margin:0 0 12px;padding:10px 14px;border-left:4px solid #1f4e78;background:#f2f5f8;font-size:16px;line-height:1.5;color:#333"></div>
-<div class="nav-tabs2" id="views"><button data-view="eq" class="on">Equipment → Products → Modules</button><button data-view="prod">Products → Modules → Equipment</button><button data-view="mod">Modules → Equipment → Products</button></div><div id="crumb" class="m" style="margin:0 0 10px"></div><div class="bar"><select id="mode" title="Direct-expense compression share, % of unit cost"><option value="10">Main mode (for the UN): direct expenses 10%</option><option value="5">Low-cost country: 5%</option><option value="20">High-cost country (USA): 20%</option></select><span style="position:relative"><input id="q" autocomplete="off" placeholder="Search: name or SKU"><div id="sug" style="display:none;position:absolute;z-index:5;left:0;top:100%;min-width:320px;max-height:320px;overflow:auto;background:#fff;border:1px solid #d0d7dd;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.12)"></div></span><select id="sort"><option value="profit">Sort: monthly profit</option><option value="fac">Sort: equipment sufficiency</option><option value="sal">Sort: maximum salary</option><option value="staff">Sort: workers</option></select><span class="m" id="cnt"></span></div><div class="wrap"><table><thead><tr id="h3"></tr></thead><tbody id="tb"><tr><td colspan="13" class="m">Loading from the database…</td></tr></tbody></table></div>
+<div class="nav-tabs2" id="views"><button data-view="eq" class="on">Equipment → Products → Modules</button><button data-view="prod">Products → Modules → Equipment</button><button data-view="mod">Modules → Equipment → Products</button></div><div id="crumb" class="m" style="margin:0 0 10px"></div><div class="bar"><select id="mode" title="Direct-expense compression share, % of unit cost"><option value="10">Main mode (for the UN): direct expenses 10%</option><option value="5">Low-cost country: 5%</option><option value="20">High-cost country (USA): 20%</option></select><span style="position:relative"><input id="q" autocomplete="off" placeholder="Search: name or SKU"><div id="sug" style="display:none;position:absolute;z-index:5;left:0;top:100%;min-width:320px;max-height:320px;overflow:auto;background:#fff;border:1px solid #d0d7dd;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.12)"></div></span><select id="sort"><option value="profit">Sort: monthly profit</option><option hidden value="fac">Sort: equipment sufficiency</option><option hidden value="sal">Sort: maximum salary</option><option value="staff">Sort: workers</option></select><span class="m" id="cnt"></span></div><div class="wrap"><table id="catTbl"><thead><tr id="h3"></tr></thead><tbody id="tb"><tr><td colspan="13" class="m">Loading from the database…</td></tr></tbody></table></div>
 <p class="note" style="display:none">How to read the table. <b>Output</b> is the line's capacity. <b>Needed for $10,000</b> is the daily output at which direct expenses (equipment depreciation over 5 years, facility and wages of $10,000 per worker) equal the chosen share of unit cost. ✅ means the equipment delivers it; ⚠ ×N means the line needs N times more output — robotic complexes, automation or a faster machine. <b>Unit cost</b> is given at the line's capacity with a $10,000 wage; below it is the actual share of direct expenses. <b>Max salary</b> is the highest wage that fits into the chosen share at the line's capacity. Profit assumes the whole output is sold, 30 days a month; market capacity is checked in the generator on the “Results” tab (UN Comtrade import volumes).</p>
 </div>
 <footer>© Anatoli Dolgov, Los Angeles, California, USA. Free Use for Humanity.<br>Developed with technical support from the AI assistant Claude (Anthropic).<br><a href="/privacy.html" style="color:#6c7a8a;">Privacy Policy</a></footer>
@@ -93,11 +94,11 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 <script>
 const T={gen:"ASUIRGeminiCalculationModule_en.html",db:"https://asuir-gemini-default-rtdb.firebaseio.com/equipment_listing_en.json",
  th:{eq:"Equipment",mod:"Changeover module",prod:"Products"},
- rest:["Output, pcs/day","Needed for $10,000, pcs/day","Is the equipment enough","Workers","Unit cost","Price","Profit, $/month","Max salary"],
- ok:"enough",more:"more output needed: robots / automation",open:"Open line",none:"Nothing found",fail:"Could not load data from the database.",
+ rest:["Output, pcs/day","Needed for $10,000, pcs/day","Is output enough for a $10,000 wage","Workers","Unit cost","Selling price","Profit, $/month","Max salary"],
+ ok:"enough",more:"output too low for a $10,000 wage: robots / automation needed",open:"Open line",none:"Nothing found",fail:"Could not load data from the database.",
  showAll:"Show all combinations",tEq:"Open the “Direct costs” tab in the generator",tProd:"Open the “Raw materials and components” tab in the generator",tMod:"Open the “Modules” tab in the generator",
  module:"Module: ",items:" items",mods:"Modules",sProd:"Product",sEq:"Equipment",sMod:"Module",
- cnt:n=>n+" "+(n===1?"combination":"combinations"),okCnt:n=>n+" with enough equipment",
+ cnt:n=>n+" "+(n===1?"combination":"combinations"),okCnt:n=>n+" with enough output for a $10,000 wage",
  crumb:(k,v)=>`Matrix for ${({eq:"equipment",mod:"module",prod:"product"})[k]} “<b>${v}</b>” · <a href="#" id="all">show all</a>`,
  allShown:"All lines shown. Click a name to see its combinations."};
 const GEN=T.gen,DB=T.db,W=10000; // W — target wage, $ per worker per month
@@ -154,7 +155,7 @@ function draw(){
  let L=LINES.filter(r=>(!F||(F.kind==="eq"&&r.eq===F.val)||(F.kind==="mod"&&r.modName===F.val)||(F.kind==="prod"&&r.prod===F.val))&&(!q||(r.eq+" "+r.prod+" "+r.modName+" "+r.topic+" "+sku("eq",r.eq)+" "+sku("prod",r.prod)+" "+sku("mod",r.modName)).toLowerCase().includes(q)));
  const dir=sk==="fac"?1:-1;
  L.sort((a,b)=>key(a,o[0]).localeCompare(key(b,o[0]),"ru")||dir*((a[sk]??-1e12)-(b[sk]??-1e12)));
- $("#cnt").textContent=T.cnt(L.length)+" · "+T.okCnt(L.filter(r=>r.ok).length);
+ $("#cnt").textContent=T.cnt(L.length);
  document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.dataset.view===V));
  const chips=(kind,lab)=>{const s=[...new Set(L.map(r=>kind==="eq"?r.eq:kind==="mod"?r.modName:r.prod))],pre=kind==="mod"?T.module:"";return s.length?`<div style="margin-top:4px">${lab}: ${s.map(v=>`<a class="chip" href="#" data-k="${kind}" data-v="${esc(v)}">${pre}${esc(v)}</a>`).join(" ")}</div>`:""};
  $("#crumb").innerHTML=F?T.crumb(F.kind,esc(F.val))+(F.kind!=="eq"?chips("eq",TH.eq):"")+(F.kind!=="prod"?chips("prod",TH.prod):"")+(F.kind!=="mod"?chips("mod",T.mods):""):T.allShown;
