@@ -3506,23 +3506,23 @@ function renderASUIREtalons(container,colspan) {
           <article class="asuir-etalon-card manual">
             <div class="asuir-etalon-card-top">EXAMPLE 1 · TODAY</div>
             <h3>Own business: 3 employees</h3>
-            <p>Today, a person can earn $10,000 per month as an employee (illustrative wage) OR own this production line and earn its calculated profit from sales. This scenario employs three workers, each paid ${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} per month.</p>
+            <p>Today, a person can earn $10,000 per month as an employee OR own this production line and earn its profit from sales. This scenario employs three workers, each paid ${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} per month.</p>
             <div class="asuir-etalon-comparison" style="display:none">Employee wage <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / month</b></div>
-            <div class="asuir-etalon-number">${asuirEtalonDollars(a.profit)}<span>estimated owner profit / month</span></div>
-            <div class="asuir-etalon-facts"><span>Equipment cost <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.equipment)}</b></span><span>Output & sales <b>${a.q} / day</b></span></div>
+            <div class="asuir-etalon-number">${asuirEtalonDollars(a.profit)}<span>owner profit per month</span></div>
+            <div class="asuir-etalon-facts"><span>Equipment cost <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.equipment)}</b></span><span>Makes and sells <b>${a.q} pcs a day</b></span></div>
             <button type="button" class="asuir-etalon-open" onclick="openASUIREtalon('human')">📊 Open in production generator</button>
           </article>
           <article class="asuir-etalon-card robot">
             <div class="asuir-etalon-card-top">EXAMPLE 2 · ROBOTS & AI</div>
             <h3>Own business: 0 operators on the line</h3>
-            <p>A former employee owns a cell where robots perform the production work and AI is modelled for process support.</p>
+            <p>A former employee owns a line run by robots and AI.</p>
             <div class="asuir-etalon-comparison" style="display:none">FORMER SALARY (FOR COMPARISON) <b>${asuirEtalonDollars(ASUIR_ETALON_HUMAN.salary)} / month</b> &nbsp;→&nbsp; OWNER</div>
-            <div class="asuir-etalon-number">${asuirEtalonDollars(b.profit)}<span>estimated owner profit / month</span></div>
-            <div class="asuir-etalon-facts"><span>Cost of robots and the whole line <b>${asuirEtalonDollars(ASUIR_ETALON_ROBOT.capex)}</b></span><span>Capacity / sales <b>${ASUIR_ETALON_ROBOT.output} / ${b.q}</b></span></div>
+            <div class="asuir-etalon-number">${asuirEtalonDollars(b.profit)}<span>owner profit per month</span></div>
+            <div class="asuir-etalon-facts"><span>Cost of robots and the whole line <b>${asuirEtalonDollars(ASUIR_ETALON_ROBOT.capex)}</b></span><span>Makes / sells per day <b>${ASUIR_ETALON_ROBOT.output} / ${b.q} pcs</b></span></div>
             <div class="asuir-etalon-actions"><button type="button" class="asuir-etalon-open" onclick="openASUIREtalon('robot')">🤖 Open in production generator</button><a href="https://www.fanuc.eu/eu-en/case-studies/loading-unloading-flex-feeding-and-inspection-a-single-cell" target="_blank" rel="noopener noreferrer">FANUC case ↗</a></div>
           </article>
         </div>
-        <p class="asuir-etalon-note">Figures are illustrative scenarios. Both examples assume the stated volume is sold every day.</p>
+        <p class="asuir-etalon-note">Figures are approximate. Both examples assume what is made is sold every day.</p>
       </section>`;
     const hold=document.getElementById('asuir-etalon-holder');if(hold){hold.innerHTML=td.innerHTML;if(hold.firstElementChild)hold.firstElementChild.id='asuir-two-etalon-row';}else{tr.appendChild(td);container.appendChild(tr);}
 }
@@ -3598,14 +3598,14 @@ function renderVerifiedBlock(container, colspan, showAdminCol) {
             <td>$${Number(v.cost).toLocaleString('en-US', {minimumFractionDigits: Number.isInteger(Number(v.cost)) ? 0 : 2, maximumFractionDigits: 2})}${v.costNote ? `<div style="font-size:11px; color:#666; margin-top:3px; line-height:1.35;">${v.costNote}</div>` : ''}</td>
             <td>${v.perf.toLocaleString('en-US')} pcs/day${v.perfNote ? `<div style="font-size:11px; color:#666; margin-top:3px; line-height:1.35; min-width:180px;">${v.perfNote}</div>` : ''}</td>
             <td>${v.staff} staff</td>
-            <td style="color:#6c7a8a; font-weight:600;">$${Number(e.fitted).toLocaleString('en-US')}<div style="font-size:11px; font-weight:400; color:#666; margin-top:3px; line-height:1.35;">maximum within d = ${e.pct}%; profit is calculated at $10,000 a month per worker</div></td>
+            <td style="color:#6c7a8a; font-weight:600;">$${Number(e.fitted).toLocaleString('en-US')}</td>
             <td><b style="color:#1f4e78;">$${e.profit > 0 ? e.profit.toLocaleString('en-US') : '0'} / mo</b><br><span style="font-size:11px; color:#4a5568;">selling price in the US $${v.sale.toFixed(2)}</span></td>
             <td style="font-weight:600; color:#007600;">${v.factory ? plainImportCell(e.unit, v.factory, e.rates) : 'Unit cost: <b>$' + e.unit.toFixed(2) + '</b><br><span style="font-weight:400; font-size:11px; color:#4a5568;">factory price of the same item abroad not given</span>'}</td>
             ${showAdminCol ? '<td></td>' : ''}`;
         container.appendChild(tr);
         const sr = document.createElement('tr');
         sr.id = 'src-' + v.id; sr.style.display = 'none'; sr.style.background = '#fbfefb';
-        const dInfo = `<span style="font-size:11px; color:${e.ok ? '#007600' : '#c40000'};">needed ${e.req.toLocaleString('en-US')} at d = ${e.pct}% — ${e.ok ? 'enough' : 'not enough'}</span>${e.ok ? '' : (e.dMin <= 40 ? `<br><span style="font-size:11px; color:#007600;">enough from d = ${e.dMin}% (needed ${e.reqMin.toLocaleString('en-US')})</span>` : `<br><span style="font-size:11px; color:#c40000;">not enough even at d = 40%: lower direct expenses or a higher-output line are needed</span>`)} · actual ${e.dAct.toLocaleString('en-US', { maximumFractionDigits: 1 })}%`;
+        const dInfo = '';
         const lnk = (t, u) => u ? `<a href="${u}" target="_blank" style="color:#4a90d9;">${t}</a>` : t;
         sr.innerHTML = `<td></td><td colspan="${colspan - 1}" style="font-size:12px; line-height:1.6; padding:8px 12px;">` +
             dInfo + '<br>' +
@@ -4114,7 +4114,7 @@ window.openReferenceLine = function (cc) {
                                                                                                 ▶ 📦 Specification ▾
                                                                                             </button>
                                                                                         </td>
-                                                                                        <td>${asuirSafeUrl(line.url) ? `<a href="${asuirEscapeHtml(asuirSafeUrl(line.url))}" target="_blank" rel="noopener noreferrer" style="color:#4a90d9; font-weight:600; text-decoration:none;">🔗 Alibaba ↗</a>` : '— (no supplier URL)'}</td>
+                                                                                        <td>${asuirSafeUrl(line.url || (window.asuirEqFallback ? window.asuirEqFallback(line.name) : '')) ? `<a href="${asuirEscapeHtml(asuirSafeUrl(line.url || (window.asuirEqFallback ? window.asuirEqFallback(line.name) : '')))}" target="_blank" rel="noopener noreferrer" style="color:#4a90d9; font-weight:600; text-decoration:none;">🔗 Alibaba ↗</a>` : '— (no supplier URL)'}</td>
                                                                                         <td>$${Number(line.cost).toLocaleString()}</td>
                                                                                         <td>${Number(line.perf) || 0} pcs/day</td>
                                                                                         <td>${Number(line.staff) || 1} staff</td>
