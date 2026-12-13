@@ -151,7 +151,7 @@ function cell(r,k){
 const key=(r,k)=>k==="eq"?r.eq:k==="mod"?r.modName:r.prod;
 function draw(){
  const q=$("#q").value.toLowerCase(),sk=$("#sort").value,o=ORD[V];
- $("#h3").innerHTML=o.map(k=>`<th>${TH[k]}</th>`).join("")+REST;
+ $("#h3").innerHTML=o.map((k,i)=>`<th>${TH[k]}${i<o.length-1?' <b style="color:#c0392b;font-size:15px">+</b>':""}</th>`).join("")+REST;
  let L=LINES.filter(r=>(!F||(F.kind==="eq"&&r.eq===F.val)||(F.kind==="mod"&&r.modName===F.val)||(F.kind==="prod"&&r.prod===F.val))&&(!q||(r.eq+" "+r.prod+" "+r.modName+" "+r.topic+" "+sku("eq",r.eq)+" "+sku("prod",r.prod)+" "+sku("mod",r.modName)).toLowerCase().includes(q)));
  const dir=sk==="fac"?1:-1;
  L.sort((a,b)=>key(a,o[0]).localeCompare(key(b,o[0]),"ru")||dir*((a[sk]??-1e12)-(b[sk]??-1e12)));
