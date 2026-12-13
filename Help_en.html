@@ -665,7 +665,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
             <h3>Технология расчётов FlowSolve</h3>
             <p>Разделы и кнопки — в том порядке, в каком они стоят на странице, сверху вниз.</p>
             <ol>
-                <li>Под заголовком — строка «Готовый пример — от проблемы до внедрения»: список задач (перекрёсток, экзамен без ИИ) и кнопка <b>«Очистить»</b>. Выбранный пример заполняет все разделы — от проблемы до реализации. Для своей задачи нажмите «Очистить» и пишите в поле «1. Проблема».</li>
+                <li>Под заголовком — строка «Готовый пример — от проблемы до внедрения»: список задач (перекрёсток, экзамен без ИИ, обледенение проводов ЛЭП) и кнопка <b>«Очистить»</b>. Выбранный пример заполняет все разделы — от проблемы до реализации. Для своей задачи нажмите «Очистить» и пишите в поле «1. Проблема».</li>
                 <li><b>«1. Проблема»</b> — поле, куда пишется, что нужно решить.</li>
                 <li><b>«2. Что влияет»</b> — события и факторы, по одному на строку. Можно оставить пустым: ИИ определит сам.</li>
                 <li><b>«Запрос для ИИ»</b> копирует готовый запрос — его вставляют в ChatGPT, Gemini или Claude. В запрос автоматически добавляются похожие решённые задачи из библиотеки, чтобы ИИ шёл по проверенному пути, а не перебирал варианты. Кнопка <b>«Выполнить через подключённый ИИ»</b> видна только при подключённом ключе.</li>
@@ -689,6 +689,8 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
                 <li>Свёрнутый раздел <b>«Примеры решённых задач»</b> — все примеры по порядку (Метка 1, Метка 2…); каждый открывается кнопкой «Открыть в шаблоне».</li>
                 <li><b>«Библиотека путей к идеальному решению (шаблоны)»</b> — решённые задачи с путём к идеальному решению. Сейчас там два эталона: перекрёсток и задача АСУИР (2011). У каждого видны постановка, идеал, опора, путь, тупиковые ветви и решение. Похожие задачи из библиотеки автоматически попадают в запрос для ИИ.</li>
             </ol>
+            <h3>Физические задачи</h3>
+            <p>Если задача физическая или техническая — тепло, сила, энергия, движение, поле, свойства материала, — ИИ дополнительно проверяет решение физикой. Он оценивает главные величины числом по формулам, сводит баланс энергии или сил, проверяет законы сохранения и сверяет решение с известными опытами и патентами. Результат стоит в рамке «Проверка физикой: оценка числом и законы природы» и заканчивается выводом: выполнимо, выполнимо при условиях или невыполнимо — и почему. Пример — задача об обледенении проводов ЛЭП (Метка 3).</p>
             <h3>Что делает ИИ</h3>
             <ul>
                 <li>уточняет задачу до сути;</li>
@@ -982,7 +984,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
             <h3>FlowSolve calculation technology</h3>
             <p>Sections and buttons are listed in the order they appear on the page, top to bottom.</p>
             <ol>
-                <li>Under the title — the line "A ready example — from the problem to implementation": a list of tasks (crossing, an exam without AI) and the <b>"Clear"</b> button. The chosen example fills in all sections, from the problem to implementation. For your own task click "Clear" and write in the field "1. Problem".</li>
+                <li>Under the title — the line "A ready example — from the problem to implementation": a list of tasks (crossing, an exam without AI, power line icing) and the <b>"Clear"</b> button. The chosen example fills in all sections, from the problem to implementation. For your own task click "Clear" and write in the field "1. Problem".</li>
                 <li><b>"1. Problem"</b> — the field where you write what needs to be solved.</li>
                 <li><b>"2. What affects it"</b> — events and factors, one per line. You may leave it empty: the AI will find them.</li>
                 <li><b>"Request for AI"</b> copies a ready request — paste it into ChatGPT, Gemini or Claude. Similar solved tasks from the library are added to the request automatically, so the AI follows a proven path instead of trying options at random. The <b>"Run via connected AI"</b> button is visible only when a key is connected.</li>
@@ -1006,6 +1008,8 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
                 <li>The collapsed section <b>"Examples of solved problems"</b> — all examples in order (Label 1, Label 2…); each opens with "Open in the template".</li>
                 <li><b>"Library of paths to the ideal solution (templates)"</b> — solved tasks with their path to the ideal solution. Two reference tasks are there now: the crossing and the ASUIR task (2011). Each shows the statement, ideal, basis, path, dead-end branches and solution. Similar tasks from the library are added to the AI request automatically.</li>
             </ol>
+            <h3>Physics problems</h3>
+            <p>If the problem is physical or technical — heat, force, energy, motion, field, material properties — the AI also checks the solution against physics. It estimates the main quantities as numbers from formulas, balances energy or forces, checks conservation laws and compares the solution with known experiments and patents. The result appears in the frame “Physics check: numerical estimate and the laws of nature” and ends with a conclusion: feasible, feasible under conditions or not feasible — and why. Example: the power line icing problem (Label 3).</p>
             <h3>What the AI does</h3>
             <ul>
                 <li>narrows the problem down to its essence;</li>
