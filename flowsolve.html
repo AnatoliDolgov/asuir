@@ -160,7 +160,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 <p class="hint no-print" style="margin-top:4px;font-size:13px;color:#666">Нажмите «Запрос для ИИ», вставьте текст в ChatGPT, Gemini или Claude, а ответ — в поле ниже.</p>
 <div id="fpUsed" class="no-print" style="font-size:13px;color:#1f4e78;margin:0 0 6px"></div>
 <textarea id="answer" class="no-print" placeholder="Вставьте сюда ответ ИИ" style="width:100%;min-height:60px;border:1px solid #d0d7dd;border-radius:4px;padding:8px;font:inherit;font-size:13px"></textarea>
-<div class="no-print"><button class="btn" onclick="parseAnswer()">Разобрать ответ</button><span class="ptip" style="font-size:13px;color:#5a6b7b;margin-left:8px">→ результат появится ниже, в разделе 3</span></div>
+<div class="no-print"><button class="btn" onclick="parseAnswer()">Разобрать ответ</button><span class="ptip" style="display:block;font-size:13px;color:#5a6b7b;margin:6px 0 0">→ результат появится ниже, в разделе 3</span></div>
 </div>
 
 <div class="card" id="outCard" style="display:none">
@@ -176,7 +176,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 <textarea id="rzHave" style="min-height:54px" oninput="rzSave()"></textarea>
 <div style="margin:8px 0"><button class="btn" onclick="rzCopy()">Запрос для ИИ</button> <button class="btn aiOnly" style="display:none" onclick="rzAuto()">Выполнить через подключённый ИИ</button> <span id="rzMsg" class="ok"></span></div>
 <textarea id="rzAns" placeholder="Вставьте сюда ответ ИИ" style="min-height:54px" oninput="rzSave()"></textarea>
-<div style="margin-top:6px"><button class="btn" onclick="rzParse()">Разобрать ответ</button><span class="ptip" style="font-size:13px;color:#5a6b7b;margin-left:8px">→ результат появится в начале этого раздела 4</span></div>
+<div style="margin-top:6px"><button class="btn" onclick="rzParse()">Разобрать ответ</button><span class="ptip" style="display:block;font-size:13px;color:#5a6b7b;margin:6px 0 0">→ результат появится в начале этого раздела 4</span></div>
 </details>
 </div>
 <div class="step no-print" id="fpBox" style="margin-top:12px!important">
