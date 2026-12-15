@@ -1,0 +1,62 @@
+НАСТРОЙКА FIREBASE ДЛЯ БЛОГА АСУИР (делается один раз)
+=====================================================
+
+Консоль: https://console.firebase.google.com → проект asuir-gemini
+
+Вход через Google и домен asuir.org уже настроены для хранилища задач —
+повторять эти шаги не нужно.
+
+Правило доступа к блогу
+   Realtime Database → Rules.
+   В открывшемся тексте НИЧЕГО не удаляйте. Внутри блока "rules": { ... } добавьте
+   раздел "blog" — вставьте его перед последней закрывающей скобкой блока "rules",
+   поставив запятую после предыдущего раздела. Затем нажмите Publish.
+
+    "blog": {
+      "posts": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && (data.exists() ? data.child('uid').val() == auth.uid : newData.child('uid').val() == auth.uid)",
+          ".validate": "!newData.exists() || (newData.child('uid').val() == auth.uid && newData.child('title').isString() && newData.child('title').val().length <= 200 && newData.child('text').isString() && newData.child('text').val().length <= 50000)"
+        }
+      },
+      "images": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && root.child('blog/posts/' + $id + '/uid').val() == auth.uid",
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length < 1500000)"
+        }
+      },
+      "likes": {
+        ".read": true,
+        "$pid": {
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "newData.val() == true"
+          }
+        }
+      },
+      "comments": {
+        ".read": true,
+        "$pid": {
+          "$cid": {
+            ".write": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && (data.exists() ? data.child('uid').val() == auth.uid : newData.child('uid').val() == auth.uid)",
+            ".validate": "!newData.exists() || (newData.child('text').isString() && newData.child('text').val().length <= 3000)"
+          }
+        }
+      }
+    }
+
+Что означает правило:
+ - blog/posts — публикации: читают все; создаёт, изменяет и скрывает запись
+   только её автор, вошедший через Google.
+ - blog/images — изображения публикаций: записывает только автор публикации.
+ - blog/likes — отметки: каждый пользователь ставит и снимает только свою отметку.
+ - blog/comments — комментарии: пишет любой вошедший через Google; удаляет только автор.
+ - Разделы хранилища задач и Каталога это правило не затрагивает.
+
+Удаление чужой записи (например, спама) выполняется вручную в консоли:
+Realtime Database → Data → blog → posts → запись → значок удаления.
+
+Если при нажатии Publish консоль покажет ошибку — пришлите снимок экрана правил,
+я поправлю текст под ваш файл.
