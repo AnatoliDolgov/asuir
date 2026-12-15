@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASUIR — agentic AI system · Sales agent</title>
+    <meta name="description" content="Demand assessment for a product: market volume, attainable share, demand in units per day, sales channels.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff;
+            color: #222;
+            padding: 20px 40px 60px;
+        }
+
+        .main-wrapper {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .top-utility-bar {
+            display: flex;
+            justify-content: flex-end;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .brand-title-block {
+            text-align: center;
+            margin: 20px 0 15px;
+        }
+
+        .brand-title-text {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 52px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #555;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .nav-global-menu {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            padding: 8px 0 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-global-link {
+            text-decoration: none;
+            text-align: center;
+        }
+
+            .nav-global-link .main-label {
+                display: block;
+                font-size: 13px;
+                font-weight: 700;
+                color: #222;
+                text-transform: uppercase;
+                letter-spacing: .5px;
+            }
+
+            .nav-global-link .sub-label {
+                display: block;
+                font-size: 12px;
+                color: #666;
+                margin-top: 2px;
+            }
+
+            .nav-global-link:hover .main-label {
+                color: #1f4e78;
+            }
+
+        .divider {
+            margin: 10px 0 25px;
+        }
+
+            .divider .thin {
+                height: 1px;
+                background: #d0d7dd;
+                margin-bottom: 4px;
+            }
+
+            .divider .thick {
+                height: 4px;
+                background: #a0a8b0;
+            }
+
+        .card {
+            background: #fff;
+            border: 1px solid #d0d7dd;
+            border-radius: 4px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #1f4e78;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 16px;
+            color: #1f4e78;
+            margin: 18px 0 8px;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .result-hero {
+            background: #eef6ff;
+            border-left: 5px solid #1f4e78;
+            border-radius: 6px;
+            padding: 16px 18px;
+            margin-bottom: 16px;
+            line-height: 1.55;
+        }
+
+        .rh-head {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f4e78;
+        }
+
+        .rh-sub {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .rh-note {
+            font-size: 13px;
+            color: #4a5568;
+            margin-top: 6px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 10px 0 6px;
+        }
+
+        .step {
+            border: 1px solid #d5dde6;
+            border-radius: 6px;
+            padding: 14px;
+            background: #f9fbfe;
+        }
+
+            .step b {
+                display: block;
+                color: #1f4e78;
+                font-size: 15px;
+                margin-bottom: 6px;
+            }
+
+            .step span {
+                font-size: 14px;
+                line-height: 1.5;
+                color: #333;
+            }
+
+            .step.hyp {
+                border-style: dashed;
+            }
+
+        .catalog {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .cat-item {
+            border: 1px solid #d0d7dd;
+            border-radius: 4px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            background: #f7f9fa;
+            color: #4a5568;
+        }
+
+            .cat-item.active {
+                background: #1f4e78;
+                color: #fff;
+                border-color: #1f4e78;
+            }
+
+            .cat-item small {
+                display: block;
+                font-weight: 400;
+                font-size: 11px;
+                opacity: .8;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 9px 12px;
+            border: 1px solid #e0e4e8;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+            th.hyp, td.hyp {
+                border-left: 2px dashed #1f4e78;
+            }
+
+            td.num, th.num {
+                text-align: right;
+                white-space: nowrap;
+            }
+
+                td.num .small {
+                    white-space: normal;
+                    text-align: right;
+                }
+
+        tr.subgroup td {
+            background: #e9eff6;
+            color: #1f4e78;
+            font-weight: 700;
+        }
+
+        td.na {
+            text-align: right;
+            color: #9aa5b1;
+        }
+
+        tr.total td {
+            background: #f0f5fa;
+            font-weight: 700;
+            color: #1f4e78;
+            font-size: 16px;
+        }
+
+        tr.group td {
+            background: #1f4e78;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 12px;
+        }
+
+        input[type=number] {
+            width: 110px;
+            height: 34px;
+            padding: 4px 8px;
+            border: 1px solid #d0d7dd;
+            border-radius: 4px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 14px;
+            background: #fcfcfc;
+        }
+
+            input[type=number]:focus {
+                outline: none;
+                border-color: #1f4e78;
+            }
+
+        input.qty {
+            width: 70px;
+        }
+
+        .small {
+            display: block;
+            font-size: 12px;
+            color: #6c7a8a;
+            margin-top: 2px;
+            font-weight: 400;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 10px;
+            border: 1px solid #c9d3de;
+            color: #4a5568;
+            background: #f7f9fa;
+            white-space: nowrap;
+        }
+
+            .tag.ok {
+                border-color: #1f4e78;
+                color: #1f4e78;
+            }
+
+            .tag.hyp {
+                border-style: dashed;
+            }
+
+        .info-hint {
+            background: #f0f5fa;
+            padding: 12px 16px;
+            border-left: 4px solid #1f4e78;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #3a4a5a;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        a {
+            color: #4a90d9;
+        }
+
+        .sources {
+            font-size: 12px;
+            color: #6c7a8a;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e8ecf0;
+            font-size: 12px;
+            color: #6c7a8a;
+            text-align: center;
+        }
+
+            .footer a {
+                color: #6c7a8a;
+            }
+
+        .btn {
+            display: inline-block;
+            background: #4a90d9;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 18px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px 16px;
+            }
+
+            .brand-title-text {
+                font-size: 34px;
+            }
+
+            .nav-global-menu {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            .btn, .top-utility-bar {
+                display: none;
+            }
+
+            input[type=number] {
+                border: none;
+            }
+        }
+        /* ИНТЕРФЕЙС КАК В ГЕНЕРАТОРЕ ПРОИЗВОДСТВ */
+        .main-two-tabs-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .main-two-tab-btn {
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #4a5568;
+            background: #edf2f7;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+        }
+
+            .main-two-tab-btn:hover {
+                background: #e2e8f0;
+                color: #111;
+            }
+
+            .main-two-tab-btn.active {
+                background: #1f4e78;
+                color: #fff;
+                border-color: #1f4e78;
+            }
+
+        .main-tab-content-panel {
+            display: none;
+        }
+
+            .main-tab-content-panel.active {
+                display: block;
+            }
+
+        .matrix-card-box {
+            background: #fff;
+            border: 1px solid #d0d7dd;
+            border-radius: 3px;
+            margin-bottom: 20px;
+        }
+
+        .matrix-tab-bar {
+            display: flex;
+            background: #fbfbfb;
+            border-bottom: 1px solid #d0d7dd;
+            padding: 0 6px;
+            overflow-x: auto;
+        }
+
+        .matrix-tab-item {
+            padding: 13px 18px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -1px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+            .matrix-tab-item:hover {
+                color: #111;
+                background: #f0f2f5;
+            }
+
+            .matrix-tab-item.active {
+                color: #111;
+                font-weight: 700;
+                border-bottom: 3px solid #d53f8c;
+                background: #fff;
+            }
+
+        .matrix-content-body {
+            padding: 24px 24px 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+            .section.active {
+                display: block;
+            }
+
+        .svc-select {
+            max-width: 100%;
+            height: 38px;
+            padding: 6px 10px;
+            border: 1px solid #d0d7dd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f4e78;
+            background: #fcfcfc;
+            min-width: 340px;
+        }
+
+        tr.lst-topic td {
+            background: #eef6ff;
+            color: #1f4e78;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .btn-open {
+            background: #f0f5fa;
+            border: 1px solid #c9daf8;
+            color: #1f4e78;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .svc-save-box {
+            margin: 14px 0 4px;
+            padding: 12px 14px;
+            background: #f0f5fa;
+            border: 1px solid #c9daf8;
+            border-radius: 4px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+            .svc-save-box input[type=text] {
+                height: 34px;
+                padding: 4px 8px;
+                border: 1px solid #d0d7dd;
+                border-radius: 4px;
+                font-size: 14px;
+                min-width: 300px;
+                flex: 1;
+            }
+
+        .btn-save {
+            background: #1f4e78;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-light {
+            background: #fff;
+            color: #1f4e78;
+            border: 1px solid #c9daf8;
+            border-radius: 4px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-del {
+            background: #fff5f5;
+            border: 1px solid #f5c2c2;
+            color: #b42318;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        tr.lst-mine td {
+            background: #f3f9f1;
+            color: #2f5d1f;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        @media print {
+            .svc-save-box, .btn-open, .btn-del {
+                display: none;
+            }
+
+            .main-two-tabs-nav, .matrix-tab-bar {
+                display: none;
+            }
+
+            .main-tab-content-panel, .section {
+                display: block !important;
+            }
+        }
+
+        #main-tab-2 th.num {
+            white-space: normal;
+            min-width: 120px;
+        }
+
+        #main-tab-2 .section table td:first-child {
+            min-width: 220px;
+        }
+    
+        /* 2026-11-26: responsive tables; keep headings and numerical results visible. */
+        .main-wrapper, .card, .matrix-card-box,
+        .main-tab-content-panel, .matrix-content-body, .section,
+        .table-responsive { min-width: 0; max-width: 100%; }
+
+        .table-responsive {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+        .table-responsive table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed;
+        }
+        .table-responsive th, .table-responsive td {
+            overflow-wrap: anywhere;
+            word-break: normal;
+            vertical-align: top;
+            line-height: 1.4;
+        }
+        .table-responsive th.num, .table-responsive td.num {
+            white-space: normal;
+        }
+        .table-responsive td.num b,
+        .table-responsive td.num strong,
+        .table-responsive td.num input {
+            white-space: nowrap;
+        }
+        .table-responsive td .small {
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.35;
+        }
+        #main-tab-1 .table-responsive table { min-width: 0; font-size: 12px; }
+        #main-tab-1 .table-responsive th,
+        #main-tab-1 .table-responsive td { padding: 8px 6px; }
+        #main-tab-1 .table-responsive th:nth-child(1),
+        #main-tab-1 .table-responsive td:nth-child(1) { width: 4%; }
+        #main-tab-1 .table-responsive th:nth-child(2),
+        #main-tab-1 .table-responsive td:nth-child(2) { width: 21%; }
+        #main-tab-1 .table-responsive th:nth-child(3),
+        #main-tab-1 .table-responsive td:nth-child(3) { width: 12%; }
+        #main-tab-1 .table-responsive th:nth-child(4),
+        #main-tab-1 .table-responsive td:nth-child(4) { width: 8%; }
+        #main-tab-1 .table-responsive th:nth-child(5),
+        #main-tab-1 .table-responsive td:nth-child(5) { width: 12%; }
+        #main-tab-1 .table-responsive th:nth-child(6),
+        #main-tab-1 .table-responsive td:nth-child(6) { width: 12%; }
+        #main-tab-1 .table-responsive th:nth-child(7),
+        #main-tab-1 .table-responsive td:nth-child(7) { width: 16%; }
+        #main-tab-1 .table-responsive th:nth-child(8),
+        #main-tab-1 .table-responsive td:nth-child(8) { width: 15%; }
+        #main-tab-1 .table-responsive td[colspan="8"] { width: auto; }
+        #main-tab-2 .section table { width: 100%; table-layout: fixed; }
+        #main-tab-2 .section table tr > :first-child { width: 37%; min-width: 0; }
+        #main-tab-2 .section table tr > :not(:first-child) { width: 21%; min-width: 0; }
+        #main-tab-2 .section table th.num { min-width: 0; }
+        #main-tab-2 .section table td:first-child { min-width: 0; }
+        #main-tab-2 .section table td,
+        #main-tab-2 .section table th { padding: 9px 8px; }
+        #main-tab-2 .section table input[type="number"] { max-width: 100%; }
+        .result-hero, .info-hint, .sources { overflow-wrap: anywhere; }
+        @media (max-width: 860px) {
+            #main-tab-1 .table-responsive table { min-width: 930px; }
+            #main-tab-1 .table-responsive::before {
+                content: 'Scroll the table horizontally to view all columns →';
+                display: block;
+                position: sticky;
+                left: 0;
+                max-width: 500px;
+                padding-bottom: 7px;
+                color: #486581;
+                font-size: 12px;
+            }
+        }
+        @media (max-width: 780px) {
+            .card, .matrix-content-body { padding: 15px; }
+            .matrix-tab-bar { max-width: 100%; }
+            #main-tab-2 .section table { min-width: 790px; }
+            #main-tab-2 .section .table-responsive::before {
+                content: 'Scroll horizontally to see all columns →';
+                display: block;
+                position: sticky;
+                left: 0;
+                max-width: 500px;
+                padding-bottom: 7px;
+                color: #486581;
+                font-size: 12px;
+            }
+            .svc-select { width: 100%; min-width: 0; }
+            .svc-save-box input[type="text"] { min-width: 0; width: 100%; }
+        }
+        @media print {
+            .table-responsive { overflow: visible; }
+            .table-responsive table { min-width: 0 !important; }
+            #main-tab-1 .table-responsive table { font-size: 9px; }
+            #main-tab-1 .table-responsive th,
+            #main-tab-1 .table-responsive td { padding: 4px 3px; }
+            #main-tab-2 .section table { font-size: 10px; }
+        }
+
+    </style>
+
+    <!-- Счётчик GoatCounter ОТКЛЮЧЁН, НЕ УДАЛЁН (12.11.2026, на время рассмотрения заявки DPGA). Чтобы вернуть, снимите этот комментарий.
+    <script data-goatcounter="https://anatolidolgov.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+    -->
+
+    <!-- Google Analytics: включается только после согласия посетителя («Agree»); выбор хранится в браузере (asuir_ga_consent) -->
+    <script>
+                        (function () {
+                            var KEY = 'asuir_ga_consent', ID = 'G-SCZYX0Z5VX';
+                            function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+                            function set(v) { try { localStorage.setItem(KEY, v); } catch (e) { } }
+                            function loadGA() {
+                                var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.appendChild(s);
+                                window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+                                gtag('js', new Date()); gtag('config', ID);
+                            }
+                            if (get() === 'yes') { loadGA(); return; }
+                            if (get() === 'no') return;
+                            document.addEventListener('DOMContentLoaded', function () {
+                                var b = document.createElement('div');
+                                b.id = 'ga-consent';
+                                b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#1f4e78;color:#fff;padding:10px 16px;font:14px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;box-shadow:0 -2px 8px rgba(0,0,0,.2);';
+                                b.innerHTML = '<span>This site counts visits with Google Analytics. Allow it? <a href="/privacy.html" style="color:#cfe3f7;">Details</a></span>' +
+                                    '<button type="button" data-v="yes" style="background:#fff;color:#1f4e78;border:0;border-radius:4px;padding:6px 16px;font-weight:700;cursor:pointer;">Agree</button>' +
+                                    '<button type="button" data-v="no" style="background:transparent;color:#fff;border:1px solid #cfe3f7;border-radius:4px;padding:6px 16px;cursor:pointer;">No</button>';
+                                b.addEventListener('click', function (e) {
+                                    var v = e.target.getAttribute && e.target.getAttribute('data-v'); if (!v) return;
+                                    set(v); b.remove(); document.body.style.paddingBottom = ''; if (v === 'yes') loadGA();
+                                });
+                                document.body.appendChild(b); var padGA = function () { if (b.isConnected) document.body.style.paddingBottom = b.offsetHeight + 'px'; }; padGA(); window.addEventListener('resize', padGA);
+                            });
+                        })();
+    </script>
+<style id="agTabsCss">.ag-tabs{display:flex;flex-wrap:wrap;justify-content:flex-start;background:#fff;border-bottom:1px solid #ddd;margin:0 0 18px;padding:0}.ag-tabs a{position:relative;display:block;padding:11px 20px;color:#888;text-decoration:none!important;font-family:Segoe UI,Arial,sans-serif;font-size:14px;font-weight:400;line-height:1.4;letter-spacing:0;white-space:nowrap;border:0}.ag-tabs a:hover{color:#333}.ag-tabs a.on{color:#333}.ag-tabs a.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#F06292}@media print{.ag-tabs{display:none}}</style>
+<style id="unifyText">:is(p,li,.sub):not(footer *,nav *,table *,.ag-tabs *,.nav-tabs-container *,.top-utility-bar *,.brand-title-block *,#ga-consent *,.lang-switcher *){font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:16px!important;line-height:1.55!important}:is(.card h1,.card h2,.container h1,.container h2):not(.brand-title-text){font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:22px!important;line-height:1.3!important}</style>
+<style id="unifyAll">
+/* по образцу страницы «Введение» (index_ru.html) */
+.main-wrapper,.main-wrapper *{letter-spacing:0}
+.brand-title-text{font-family:"Times New Roman",Times,serif!important;font-size:45px!important;font-weight:400!important;color:#676565!important;letter-spacing:0!important}
+#brandTop{font-size:45px!important;color:#676565!important;letter-spacing:0!important}
+.nav-global-link .main-label{font-family:sans-serif!important;font-size:13px!important;font-weight:700!important;color:#444242!important;letter-spacing:0!important}
+.nav-global-link.active .main-label{color:#1f4e78!important}
+.nav-global-link .sub-label{font-family:sans-serif!important;font-size:12px!important;font-weight:500!important;color:#807e7e!important;letter-spacing:0!important}
+.ag-tabs a{font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:14px!important}
+.ag-tabs a.on{font-weight:700!important;color:#333!important}
+:is(p,li,.sub):not(footer *,nav *,table *,.ag-tabs *,.nav-tabs-container *,.top-utility-bar *,.brand-title-block *,#ga-consent *,.lang-switcher *){color:#333}
+:is(.card,.container,.tab-content,.section-card,.panel) :is(label,small,.note,.hint){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important}
+:is(textarea,input:not([type=checkbox]):not([type=radio]),select){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:15px!important}
+:is(button,.btn):not(.ag-tabs *){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important}
+:is(td,th):not(nav *){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:14px!important}
+:is(p,li,.sub):not(footer *,nav *,table *,.ag-tabs *,.nav-tabs-container *,.top-utility-bar *,.brand-title-block *,#ga-consent *,.lang-switcher *){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:16px!important;line-height:1.55!important}
+:is(.card h1,.card h2,.container h1,.container h2):not(.brand-title-text){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:22px!important;line-height:1.3!important}
+:is(.card,.step,.container) h3{font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:18px!important;line-height:1.35!important}
+body{zoom:1!important}.ag-tabs{zoom:1!important}
+:is(.card,.container,.tab-content,.section-card,.panel,.step) label{font-size:14px!important}
+:is(button,.btn):not(.ag-tabs *):not(.top-utility-bar *){font-size:14px!important}
+</style>
+<style id="asuir-width-1400">
+.main-wrapper,body>.card,body>.footer{max-width:1400px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+</style>
+<style id="salCss">
+.sl-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px 24px;margin:12px 0 14px}
+.sl-in label,.sl-lab{display:block;font-weight:600;margin-bottom:4px;color:#333}
+.sl-in input,#slAns,#slShare{width:100%;padding:8px 10px;border:1px solid #c8d0d8;border-radius:4px;font-size:15px;box-sizing:border-box}
+.sl-in .hint{font-size:13px;color:#777;margin-top:3px}
+#slAns{min-height:110px;font-family:Consolas,monospace;font-size:13px}
+.sl-btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.sl-btns button{padding:9px 16px;border:1px solid #1f4e78;background:#1f4e78;color:#fff;border-radius:4px;cursor:pointer}
+.sl-btns button.sec{background:#fff;color:#1f4e78}
+#slMsg{color:#555;font-size:14px;min-height:20px}
+#slOut{display:none;margin-top:14px;padding:14px 18px;border:1px solid #d0d7dd;border-left:4px solid #1f4e78;border-radius:4px;background:#fff}
+#slOut:before{content:attr(data-h);display:block;font-weight:700;color:#1f4e78;margin-bottom:8px}
+#slOut p{margin:0 0 6px}
+#slOut .dem{font-weight:700;color:#1f4e78;font-size:17px}
+#slOut h4{margin:12px 0 6px;color:#1f4e78;font-size:16px}
+.sl-share{display:flex;align-items:center;gap:10px;margin:8px 0}
+#slShare{width:110px}
+</style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="top-utility-bar">
+            <div style="cursor:pointer; font-weight:600;" onclick="window.location.href='sales_ru.html'">Languages ⌵</div>
+        </div>
+
+        <div class="brand-title-block"><h1 class="brand-title-text" style="font-size:40px">ASUIR — AGENTIC AI SYSTEM</h1></div>
+        <div style="height:1px; background:#d0d7dd; margin:15px 0 10px;"></div>
+
+        <nav class="nav-global-menu">
+            <a href="index.html" class="nav-global-link"><span class="main-label">HOME</span><span class="sub-label">agentic AI system</span></a>
+    <a href="about.html" class="nav-global-link"><span class="main-label">ABOUT</span><span class="sub-label">history, expertise, author</span></a>
+            <a style="display:none" href="flowsolve_en.html" class="nav-global-link"> <span class="main-label">FLOWSOLVE</span><span class="sub-label">solution generator</span></a>
+            <a style="display:none" href="aristotle_en.html" class="nav-global-link"><span class="main-label">ARISTOTLE</span> <span class="sub-label">technology generator</span></a>
+            <a style="display:none" href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">driver production</span></a>
+            <a style="display:none" href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label" style="color:#1f4e78;">SERVICES</span><span class="sub-label">services generator</span></a>
+            <a style="display:none" href="Catalog_en.html" class="nav-global-link" ><span class="main-label">CATALOG</span><span class="sub-label">equipment, modules, products</span></a>
+            <a href="HelpServices.html?lang=en" class="nav-global-link"><span class="main-label">HELP</span><span class="sub-label">how to use</span></a>
+        </nav>
+<div class="asuir-chain" style="max-width:1400px;margin:10px auto 14px;padding:10px 16px;border-left:4px solid #1f4e78;background:#f4f8fb;font-size:15px;line-height:1.55;color:#222">The ASUIR platform covers the full cycle — from problem statement to series production. The <a href="flowsolve_en.html" style="color:#1f4e78">FlowSolve</a> solution generator establishes the principle of the solution; where the required technology is lacking, the <a href="aristotle_en.html" style="color:#1f4e78">Aristotle</a> technology generator develops it; the efficiency generator (<a href="ASUIRGeminiCalculationModule_en.html" style="color:#1f4e78">production</a> and <a href="ASUIRServices_en.html" style="color:#1f4e78">services</a>) determines the parameters of production or service delivery. The result can be reproduced in any country: unit cost approaches the cost of components while sales are at market price, and staff wages and entrepreneurial income reach the highest attainable level. No other system currently combines these functions.</div>
+<div class="ag-tabs" id="agTabs" style="margin-top:-15px"><a href="flowsolve_en.html" title="FlowSolve">Solution generator</a><a href="aristotle_en.html" title="Aristotle">Technology generator</a><a href="ASUIRGeminiCalculationModule_en.html" title="ASUIR — production">Production generator</a><a href="ASUIRServices_en.html" title="ASUIR — services">Services generator</a><a href="Catalog_en.html" title="equipment, modules, products">Catalog</a><a href="sales_en.html" title="demand and sales channels" class="on">Sales agent</a><a href="employment_en.html" title="regional employment program">Employment program</a><a href="Help_en.html?lang=en" title="how to use">Help</a></div>
+<div class="card">
+<h2 style="margin:0 0 10px">Sales agent</h2>
+<p>The sales agent estimates how many units can be sold per day. The estimate rests on annual sales in the country, the share of the price segment and the market share available to a new producer. The estimated demand is passed to the production generator and to the employment program, so that profit is calculated from actual sales.</p>
+<div class="sl-in">
+<div><label for="slProd">Product</label><input id="slProd" type="text" placeholder="e.g. a budget smartphone"></div>
+<div><label for="slCountry">Country of sale</label><input id="slCountry" type="text" value="USA"></div>
+<div><label for="slPrice">Planned selling price, $</label><input id="slPrice" type="text" inputmode="decimal"><div class="hint">Optional. If not given, the agent determines competitors' prices.</div></div>
+</div>
+<div class="sl-btns"><button class="aiOnly" onclick="slAI()">Obtain analysis from AI</button><button class="sec" onclick="slCopy()">Copy the request for AI</button><button class="sec" onclick="slExample()">Show example</button><button class="sec" onclick="slClear()">Clear</button></div>
+<label class="sl-lab" for="slAns" style="margin-top:8px">AI answer</label>
+<div style="font-size:13px;color:#777;margin-bottom:4px">The request is copied with the button and pasted into any free AI (Gemini, ChatGPT, Claude); the answer is pasted into this field.</div>
+<textarea id="slAns"></textarea>
+<div class="sl-btns"><button onclick="slParse()">Parse the AI answer</button></div>
+<div id="slMsg"></div>
+<div id="slOut" data-h="Result of the sales analysis"></div>
+</div>
+</div>
+<script>
+(function(){
+var C={"ru": false, "M": {"need": "Please specify the product.", "copied": "Request copied. Paste it into an AI and paste the answer into the \"AI answer\" field.", "copyFail": "Copying failed.", "work": "The AI is preparing the answer…", "done": "Answer received", "err": "Error", "bad": "The answer was not recognized: it contains no valid JSON.", "noPrice": "not specified", "prod": "Product", "country": "Country", "cat": "Product type", "ann": "Annual sales of this product type in the country", "pcs": "units.", "basis": "Basis", "seg": "Share of the product's price segment", "sh": "Share of the segment attainable by a new producer", "dem": "Estimated demand", "day": "per day", "month": "per month", "shL": "Attainable segment share, %:", "shH": "Changing the share recalculates demand.", "pr": "Competitors' prices", "from_": "from", "to": "to", "typ": "typical price", "comp": "Competitors", "cprice": "Price", "cnote": "Distinctive feature", "ch": "Sales channels", "buyers": "Buyers", "cond": "Condition of entry", "risk": "Sales risks", "src": "Sources", "toProd": "Pass demand to the production generator", "toEmp": "Pass demand to the employment program"}, "prompt": "You are the sales analyst of the ASUIR agentic AI system. Assess the market for a new small producer.\nProduct: {{P}}\nCountry of sale: {{C}}\nPlanned selling price: {{PR}}\nUse current data (web search, if available). Do not invent figures: where exact data are lacking, give a reasoned estimate and state explicitly that it is an estimate.\nAll texts in English, in short academic sentences, without jargon.\nReply with JSON ONLY, no surrounding text, strictly following this schema:\n{\"category\":\"product type the item belongs to\",\"annual_units\":number — units of this type sold in the country per year,\"annual_basis\":\"basis of the annual volume estimate\",\"segment_pct\":number — share of the product's price segment in annual volume, %,\"segment_basis\":\"basis of the segment share\",\"share_pct\":number — share of the segment attainable by a new small producer within 2–3 years, %,\"share_basis\":\"basis of the attainable share\",\"price_low\":number,\"price_high\":number,\"price_typical\":number — competitors' prices in US dollars,\"competitors\":[{\"name\":\"producer or brand\",\"price\":number,\"note\":\"distinctive feature\"}],\"channels\":[{\"channel\":\"sales channel\",\"buyers\":\"who buys through this channel\",\"note\":\"condition of entry\"}],\"risks\":\"main sales risks in one or two sentences\",\"sources\":[{\"title\":\"source title\",\"url\":\"link\"}]}", "cv": "USA", "prod": "ASUIRGeminiCalculationModule_en.html", "emp": "employment_en.html", "ex": {"category": "Smartphones", "annual_units": 130000000, "annual_basis": "Illustrative estimate for the example: order of annual smartphone sales in the USA.", "segment_pct": 6, "segment_basis": "Illustrative estimate: share of budget models under $100.", "share_pct": 4, "share_basis": "Illustrative estimate: share available to a new producer selling through marketplaces and prepaid carriers.", "price_low": 50, "price_high": 100, "price_typical": 85, "competitors": [{"name": "Major Asian brands", "price": 80, "note": "Mass production and a wide sales network."}, {"name": "Prepaid carrier brands", "price": 60, "note": "Sold bundled with a service plan."}], "channels": [{"channel": "Marketplaces (Amazon, Walmart)", "buyers": "Private buyers", "note": "Reviews and seller rating are required."}, {"channel": "Prepaid carriers", "buyers": "Buyers of low-cost plans", "note": "Certification for the carrier network is required."}], "risks": "Strong price competition. Declining demand for the cheapest models.", "sources": []}, "exP": "budget smartphone"};var M=C.M;var LOC=C.ru?"ru-RU":"en-US";var $=function(i){return document.getElementById(i)};var R=null,KEY="asuir_sales_"+(C.ru?"ru":"en");
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function n(x){var v=parseFloat(String(x==null?"":x).replace(/[\s,]/g,function(c){return c===","?".":""}));return isFinite(v)?v:0}
+function num(x,d){return Number(x).toLocaleString(LOC,{maximumFractionDigits:d||0})}
+function usd(x){return "$"+num(x,x<100?2:0)}
+function iz(x){x=Math.round(x);if(!C.ru)return x===1?"unit":"units";var a=x%100,b=x%10;if(a>10&&a<20)return "изделий";if(b===1)return "изделие";if(b>=2&&b<=4)return "изделия";return "изделий"}
+function dline(d){return M.dem+" — "+num(d)+" "+iz(d)+" "+M.day+" ("+num(d*30)+" "+iz(d*30)+" "+M.month+")."}
+function msg(t){$("slMsg").textContent=t}
+function aiCfg(){try{return JSON.parse(localStorage.getItem("asuir_ai_keys")||"{}")}catch(e){return{}}}
+function aiReady(){var c=aiCfg();return !!(c.gk||c.ok||c.ak)}
+function prompt(){var pr=n($("slPrice").value);return C.prompt.replace("{{P}}",$("slProd").value.trim()).replace("{{C}}",$("slCountry").value.trim()||C.cv).replace("{{PR}}",pr?"$"+pr:M.noPrice)}
+async function aiCall(p){var c=aiCfg();var who=c.main&&({gemini:c.gk,openai:c.ok,anthropic:c.ak})[c.main]?c.main:(c.gk?"gemini":c.ok?"openai":"anthropic");
+ if(who==="anthropic"){var r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":c.ak,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:c.am||"claude-sonnet-5-5",max_tokens:16000,messages:[{role:"user",content:p}]})});var j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return (j.content||[]).filter(function(b){return b.type==="text"}).map(function(b){return b.text}).join("")}
+ if(who==="openai"){var r2=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+c.ok},body:JSON.stringify({model:c.om||"gpt-5",messages:[{role:"user",content:p}],max_completion_tokens:16000})});var j2=await r2.json();if(!r2.ok)throw new Error((j2.error&&j2.error.message)||("HTTP "+r2.status));return j2.choices[0].message.content||""}
+ var model=c.gm||"gemini-2.5-flash";var go=async function(s){var body={contents:[{role:"user",parts:[{text:p}]}],generationConfig:{maxOutputTokens:16000}};if(s)body.tools=[{google_search:{}}];var r3=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":c.gk},body:JSON.stringify(body)});var j3=await r3.json();if(!r3.ok)throw new Error((j3.error&&j3.error.message)||("HTTP "+r3.status));var cd=(j3.candidates||[])[0];return((cd&&cd.content&&cd.content.parts)||[]).map(function(x){return x.text||""}).join("")};
+ try{return await go(c.search!==false)}catch(e){return await go(false)}}
+window.slAI=async function(){if(!$("slProd").value.trim()){msg(M.need);return}var t0=Date.now(),tk=setInterval(function(){msg(M.work+" "+Math.round((Date.now()-t0)/1000)+" s")},1000);try{$("slAns").value=await aiCall(prompt());clearInterval(tk);msg(M.done);slParse()}catch(e){clearInterval(tk);msg(M.err+": "+e.message)}};
+window.slCopy=async function(){if(!$("slProd").value.trim()){msg(M.need);return}var p=prompt();try{await navigator.clipboard.writeText(p);msg(M.copied)}catch(e){var ta=document.createElement("textarea");ta.value=p;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");msg(M.copied)}catch(_){msg(M.copyFail)}ta.remove()}};
+window.slParse=function(){var t=$("slAns").value,a=t.indexOf("{"),z=t.lastIndexOf("}");try{R=JSON.parse(t.slice(a,z+1))}catch(e){msg(M.bad);return}R._share=n(R.share_pct);draw();save()};
+window.slExample=function(){$("slProd").value=C.exP;$("slCountry").value=C.cv;$("slPrice").value="85";$("slAns").value=JSON.stringify(C.ex,null,1);slParse();msg("")};
+window.slClear=function(){["slProd","slPrice","slAns"].forEach(function(i){$(i).value=""});$("slCountry").value=C.cv;R=null;$("slOut").style.display="none";try{localStorage.removeItem(KEY)}catch(e){}msg("")};
+function demand(){return n(R.annual_units)*n(R.segment_pct)/100*R._share/100/365}
+function price(){return n($("slPrice").value)||n(R.price_typical)}
+function draw(){var D=demand(),h=[],p=$("slProd").value.trim(),c=$("slCountry").value.trim()||C.cv;
+ h.push("<p>"+M.prod+" — <b>"+esc(p)+"</b>. "+M.country+" — "+esc(c)+". "+M.cat+" — "+esc(R.category)+".</p>");
+ h.push("<p>"+M.ann+" — "+num(n(R.annual_units))+" "+M.pcs+" "+M.basis+" — "+esc(R.annual_basis)+"</p>");
+ h.push("<p>"+M.seg+" — "+num(n(R.segment_pct),1)+"%. "+M.basis+" — "+esc(R.segment_basis)+"</p>");
+ h.push("<p>"+M.sh+" — "+num(n(R.share_pct),1)+"%. "+M.basis+" — "+esc(R.share_basis)+"</p>");
+ h.push('<div class="sl-share"><span class="sl-lab" style="margin:0">'+M.shL+'</span><input id="slShare" type="text" inputmode="decimal" value="'+R._share+'"><span style="font-size:13px;color:#777">'+M.shH+'</span></div>');
+ h.push('<p class="dem" id="slDem">'+dline(D)+"</p>");
+ if(n(R.price_low)||n(R.price_high))h.push("<p>"+M.pr+" — "+M.from_+" "+usd(n(R.price_low))+" "+M.to+" "+usd(n(R.price_high))+"; "+M.typ+" — "+usd(n(R.price_typical))+".</p>");
+ if((R.competitors||[]).length){h.push("<h4>"+M.comp+"</h4>");R.competitors.forEach(function(x){h.push("<p><b>"+esc(x.name)+"</b>. "+M.cprice+" — "+usd(n(x.price))+". "+M.cnote+" — "+esc(x.note)+"</p>")})}
+ if((R.channels||[]).length){h.push("<h4>"+M.ch+"</h4>");R.channels.forEach(function(x){h.push("<p><b>"+esc(x.channel)+"</b>. "+M.buyers+" — "+esc(x.buyers)+". "+M.cond+" — "+esc(x.note)+"</p>")})}
+ if(R.risks)h.push("<h4>"+M.risk+"</h4><p>"+esc(R.risks)+"</p>");
+ if((R.sources||[]).length){h.push("<h4>"+M.src+"</h4>");R.sources.forEach(function(x){var u=String(x.url||"");h.push("<p>"+(/^https?:\/\//.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(x.title||u)+"</a>":esc(x.title))+"</p>")})}
+ h.push('<div class="sl-btns"><button onclick="slTo(\'prod\')">'+M.toProd+'</button><button onclick="slTo(\'emp\')">'+M.toEmp+'</button></div>');
+ var O=$("slOut");O.innerHTML=h.join("");O.style.display="block";
+ $("slShare").addEventListener("input",function(){var v=n(this.value);if(v>=0){R._share=v;var d=demand();$("slDem").textContent=dline(d);save()}})}
+window.slTo=function(w){var d=Math.round(demand()),p=price();var q=w==="prod"?C.prod+"?sales="+d+(p?"&price="+p:""):C.emp+"?demand="+d+(p?"&price="+p:"");location.href=q};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({p:$("slProd").value,c:$("slCountry").value,pr:$("slPrice").value,a:$("slAns").value,s:R?R._share:null}))}catch(e){}}
+document.querySelectorAll(".aiOnly").forEach(function(b){b.style.display=aiReady()?"":"none"});
+try{var S=JSON.parse(localStorage.getItem(KEY)||"null");if(S){$("slProd").value=S.p||"";$("slCountry").value=S.c||C.cv;$("slPrice").value=S.pr||"";$("slAns").value=S.a||"";if(S.a){slParse();if(R&&S.s!=null){R._share=S.s;draw()}}msg("")}}catch(e){}
+})();
+</script>
+</body>
+</html>
