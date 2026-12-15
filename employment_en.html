@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASUIR — agentic AI system · Regional employment program</title>
+    <meta name="description" content="The impact of robotization on employment: an ASUIR calculation for your own product.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff;
+            color: #222;
+            padding: 20px 40px 60px;
+        }
+
+        .main-wrapper {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .top-utility-bar {
+            display: flex;
+            justify-content: flex-end;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .brand-title-block {
+            text-align: center;
+            margin: 20px 0 15px;
+        }
+
+        .brand-title-text {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 52px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #555;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .nav-global-menu {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            padding: 8px 0 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-global-link {
+            text-decoration: none;
+            text-align: center;
+        }
+
+            .nav-global-link .main-label {
+                display: block;
+                font-size: 13px;
+                font-weight: 700;
+                color: #222;
+                text-transform: uppercase;
+                letter-spacing: .5px;
+            }
+
+            .nav-global-link .sub-label {
+                display: block;
+                font-size: 12px;
+                color: #666;
+                margin-top: 2px;
+            }
+
+            .nav-global-link:hover .main-label {
+                color: #1f4e78;
+            }
+
+        .divider {
+            margin: 10px 0 25px;
+        }
+
+            .divider .thin {
+                height: 1px;
+                background: #d0d7dd;
+                margin-bottom: 4px;
+            }
+
+            .divider .thick {
+                height: 4px;
+                background: #a0a8b0;
+            }
+
+        .card {
+            background: #fff;
+            border: 1px solid #d0d7dd;
+            border-radius: 4px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #1f4e78;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 16px;
+            color: #1f4e78;
+            margin: 18px 0 8px;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .result-hero {
+            background: #eef6ff;
+            border-left: 5px solid #1f4e78;
+            border-radius: 6px;
+            padding: 16px 18px;
+            margin-bottom: 16px;
+            line-height: 1.55;
+        }
+
+        .rh-head {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f4e78;
+        }
+
+        .rh-sub {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .rh-note {
+            font-size: 13px;
+            color: #4a5568;
+            margin-top: 6px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 10px 0 6px;
+        }
+
+        .step {
+            border: 1px solid #d5dde6;
+            border-radius: 6px;
+            padding: 14px;
+            background: #f9fbfe;
+        }
+
+            .step b {
+                display: block;
+                color: #1f4e78;
+                font-size: 15px;
+                margin-bottom: 6px;
+            }
+
+            .step span {
+                font-size: 14px;
+                line-height: 1.5;
+                color: #333;
+            }
+
+            .step.hyp {
+                border-style: dashed;
+            }
+
+        .catalog {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .cat-item {
+            border: 1px solid #d0d7dd;
+            border-radius: 4px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            background: #f7f9fa;
+            color: #4a5568;
+        }
+
+            .cat-item.active {
+                background: #1f4e78;
+                color: #fff;
+                border-color: #1f4e78;
+            }
+
+            .cat-item small {
+                display: block;
+                font-weight: 400;
+                font-size: 11px;
+                opacity: .8;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 9px 12px;
+            border: 1px solid #e0e4e8;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+            th.hyp, td.hyp {
+                border-left: 2px dashed #1f4e78;
+            }
+
+            td.num, th.num {
+                text-align: right;
+                white-space: nowrap;
+            }
+
+                td.num .small {
+                    white-space: normal;
+                    text-align: right;
+                }
+
+        tr.subgroup td {
+            background: #e9eff6;
+            color: #1f4e78;
+            font-weight: 700;
+        }
+
+        td.na {
+            text-align: right;
+            color: #9aa5b1;
+        }
+
+        tr.total td {
+            background: #f0f5fa;
+            font-weight: 700;
+            color: #1f4e78;
+            font-size: 16px;
+        }
+
+        tr.group td {
+            background: #1f4e78;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 12px;
+        }
+
+        input[type=number] {
+            width: 110px;
+            height: 34px;
+            padding: 4px 8px;
+            border: 1px solid #d0d7dd;
+            border-radius: 4px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 14px;
+            background: #fcfcfc;
+        }
+
+            input[type=number]:focus {
+                outline: none;
+                border-color: #1f4e78;
+            }
+
+        input.qty {
+            width: 70px;
+        }
+
+        .small {
+            display: block;
+            font-size: 12px;
+            color: #6c7a8a;
+            margin-top: 2px;
+            font-weight: 400;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 10px;
+            border: 1px solid #c9d3de;
+            color: #4a5568;
+            background: #f7f9fa;
+            white-space: nowrap;
+        }
+
+            .tag.ok {
+                border-color: #1f4e78;
+                color: #1f4e78;
+            }
+
+            .tag.hyp {
+                border-style: dashed;
+            }
+
+        .info-hint {
+            background: #f0f5fa;
+            padding: 12px 16px;
+            border-left: 4px solid #1f4e78;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #3a4a5a;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        a {
+            color: #4a90d9;
+        }
+
+        .sources {
+            font-size: 12px;
+            color: #6c7a8a;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e8ecf0;
+            font-size: 12px;
+            color: #6c7a8a;
+            text-align: center;
+        }
+
+            .footer a {
+                color: #6c7a8a;
+            }
+
+        .btn {
+            display: inline-block;
+            background: #4a90d9;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 18px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px 16px;
+            }
+
+            .brand-title-text {
+                font-size: 34px;
+            }
+
+            .nav-global-menu {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            .btn, .top-utility-bar {
+                display: none;
+            }
+
+            input[type=number] {
+                border: none;
+            }
+        }
+        /* ИНТЕРФЕЙС КАК В ГЕНЕРАТОРЕ ПРОИЗВОДСТВ */
+        .main-two-tabs-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .main-two-tab-btn {
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #4a5568;
+            background: #edf2f7;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+        }
+
+            .main-two-tab-btn:hover {
+                background: #e2e8f0;
+                color: #111;
+            }
+
+            .main-two-tab-btn.active {
+                background: #1f4e78;
+                color: #fff;
+                border-color: #1f4e78;
+            }
+
+        .main-tab-content-panel {
+            display: none;
+        }
+
+            .main-tab-content-panel.active {
+                display: block;
+            }
+
+        .matrix-card-box {
+            background: #fff;
+            border: 1px solid #d0d7dd;
+            border-radius: 3px;
+            margin-bottom: 20px;
+        }
+
+        .matrix-tab-bar {
+            display: flex;
+            background: #fbfbfb;
+            border-bottom: 1px solid #d0d7dd;
+            padding: 0 6px;
+            overflow-x: auto;
+        }
+
+        .matrix-tab-item {
+            padding: 13px 18px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -1px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+            .matrix-tab-item:hover {
+                color: #111;
+                background: #f0f2f5;
+            }
+
+            .matrix-tab-item.active {
+                color: #111;
+                font-weight: 700;
+                border-bottom: 3px solid #d53f8c;
+                background: #fff;
+            }
+
+        .matrix-content-body {
+            padding: 24px 24px 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+            .section.active {
+                display: block;
+            }
+
+        .svc-select {
+            max-width: 100%;
+            height: 38px;
+            padding: 6px 10px;
+            border: 1px solid #d0d7dd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f4e78;
+            background: #fcfcfc;
+            min-width: 340px;
+        }
+
+        tr.lst-topic td {
+            background: #eef6ff;
+            color: #1f4e78;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .btn-open {
+            background: #f0f5fa;
+            border: 1px solid #c9daf8;
+            color: #1f4e78;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .svc-save-box {
+            margin: 14px 0 4px;
+            padding: 12px 14px;
+            background: #f0f5fa;
+            border: 1px solid #c9daf8;
+            border-radius: 4px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+            .svc-save-box input[type=text] {
+                height: 34px;
+                padding: 4px 8px;
+                border: 1px solid #d0d7dd;
+                border-radius: 4px;
+                font-size: 14px;
+                min-width: 300px;
+                flex: 1;
+            }
+
+        .btn-save {
+            background: #1f4e78;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-light {
+            background: #fff;
+            color: #1f4e78;
+            border: 1px solid #c9daf8;
+            border-radius: 4px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-del {
+            background: #fff5f5;
+            border: 1px solid #f5c2c2;
+            color: #b42318;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        tr.lst-mine td {
+            background: #f3f9f1;
+            color: #2f5d1f;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        @media print {
+            .svc-save-box, .btn-open, .btn-del {
+                display: none;
+            }
+
+            .main-two-tabs-nav, .matrix-tab-bar {
+                display: none;
+            }
+
+            .main-tab-content-panel, .section {
+                display: block !important;
+            }
+        }
+
+        #main-tab-2 th.num {
+            white-space: normal;
+            min-width: 120px;
+        }
+
+        #main-tab-2 .section table td:first-child {
+            min-width: 220px;
+        }
+    
+        /* 2026-11-26: responsive tables; keep headings and numerical results visible. */
+        .main-wrapper, .card, .matrix-card-box,
+        .main-tab-content-panel, .matrix-content-body, .section,
+        .table-responsive { min-width: 0; max-width: 100%; }
+
+        .table-responsive {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+        .table-responsive table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed;
+        }
+        .table-responsive th, .table-responsive td {
+            overflow-wrap: anywhere;
+            word-break: normal;
+            vertical-align: top;
+            line-height: 1.4;
+        }
+        .table-responsive th.num, .table-responsive td.num {
+            white-space: normal;
+        }
+        .table-responsive td.num b,
+        .table-responsive td.num strong,
+        .table-responsive td.num input {
+            white-space: nowrap;
+        }
+        .table-responsive td .small {
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.35;
+        }
+        #main-tab-1 .table-responsive table { min-width: 0; font-size: 12px; }
+        #main-tab-1 .table-responsive th,
+        #main-tab-1 .table-responsive td { padding: 8px 6px; }
+        #main-tab-1 .table-responsive th:nth-child(1),
+        #main-tab-1 .table-responsive td:nth-child(1) { width: 4%; }
+        #main-tab-1 .table-responsive th:nth-child(2),
+        #main-tab-1 .table-responsive td:nth-child(2) { width: 21%; }
+        #main-tab-1 .table-responsive th:nth-child(3),
+        #main-tab-1 .table-responsive td:nth-child(3) { width: 12%; }
+        #main-tab-1 .table-responsive th:nth-child(4),
+        #main-tab-1 .table-responsive td:nth-child(4) { width: 8%; }
+        #main-tab-1 .table-responsive th:nth-child(5),
+        #main-tab-1 .table-responsive td:nth-child(5) { width: 12%; }
+        #main-tab-1 .table-responsive th:nth-child(6),
+        #main-tab-1 .table-responsive td:nth-child(6) { width: 12%; }
+        #main-tab-1 .table-responsive th:nth-child(7),
+        #main-tab-1 .table-responsive td:nth-child(7) { width: 16%; }
+        #main-tab-1 .table-responsive th:nth-child(8),
+        #main-tab-1 .table-responsive td:nth-child(8) { width: 15%; }
+        #main-tab-1 .table-responsive td[colspan="8"] { width: auto; }
+        #main-tab-2 .section table { width: 100%; table-layout: fixed; }
+        #main-tab-2 .section table tr > :first-child { width: 37%; min-width: 0; }
+        #main-tab-2 .section table tr > :not(:first-child) { width: 21%; min-width: 0; }
+        #main-tab-2 .section table th.num { min-width: 0; }
+        #main-tab-2 .section table td:first-child { min-width: 0; }
+        #main-tab-2 .section table td,
+        #main-tab-2 .section table th { padding: 9px 8px; }
+        #main-tab-2 .section table input[type="number"] { max-width: 100%; }
+        .result-hero, .info-hint, .sources { overflow-wrap: anywhere; }
+        @media (max-width: 860px) {
+            #main-tab-1 .table-responsive table { min-width: 930px; }
+            #main-tab-1 .table-responsive::before {
+                content: 'Scroll the table horizontally to view all columns →';
+                display: block;
+                position: sticky;
+                left: 0;
+                max-width: 500px;
+                padding-bottom: 7px;
+                color: #486581;
+                font-size: 12px;
+            }
+        }
+        @media (max-width: 780px) {
+            .card, .matrix-content-body { padding: 15px; }
+            .matrix-tab-bar { max-width: 100%; }
+            #main-tab-2 .section table { min-width: 790px; }
+            #main-tab-2 .section .table-responsive::before {
+                content: 'Scroll horizontally to see all columns →';
+                display: block;
+                position: sticky;
+                left: 0;
+                max-width: 500px;
+                padding-bottom: 7px;
+                color: #486581;
+                font-size: 12px;
+            }
+            .svc-select { width: 100%; min-width: 0; }
+            .svc-save-box input[type="text"] { min-width: 0; width: 100%; }
+        }
+        @media print {
+            .table-responsive { overflow: visible; }
+            .table-responsive table { min-width: 0 !important; }
+            #main-tab-1 .table-responsive table { font-size: 9px; }
+            #main-tab-1 .table-responsive th,
+            #main-tab-1 .table-responsive td { padding: 4px 3px; }
+            #main-tab-2 .section table { font-size: 10px; }
+        }
+
+    </style>
+
+    <!-- Счётчик GoatCounter ОТКЛЮЧЁН, НЕ УДАЛЁН (12.11.2026, на время рассмотрения заявки DPGA). Чтобы вернуть, снимите этот комментарий.
+    <script data-goatcounter="https://anatolidolgov.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+    -->
+
+    <!-- Google Analytics: включается только после согласия посетителя («Agree»); выбор хранится в браузере (asuir_ga_consent) -->
+    <script>
+                        (function () {
+                            var KEY = 'asuir_ga_consent', ID = 'G-SCZYX0Z5VX';
+                            function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+                            function set(v) { try { localStorage.setItem(KEY, v); } catch (e) { } }
+                            function loadGA() {
+                                var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.appendChild(s);
+                                window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+                                gtag('js', new Date()); gtag('config', ID);
+                            }
+                            if (get() === 'yes') { loadGA(); return; }
+                            if (get() === 'no') return;
+                            document.addEventListener('DOMContentLoaded', function () {
+                                var b = document.createElement('div');
+                                b.id = 'ga-consent';
+                                b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#1f4e78;color:#fff;padding:10px 16px;font:14px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;box-shadow:0 -2px 8px rgba(0,0,0,.2);';
+                                b.innerHTML = '<span>This site counts visits with Google Analytics. Allow it? <a href="/privacy.html" style="color:#cfe3f7;">Details</a></span>' +
+                                    '<button type="button" data-v="yes" style="background:#fff;color:#1f4e78;border:0;border-radius:4px;padding:6px 16px;font-weight:700;cursor:pointer;">Agree</button>' +
+                                    '<button type="button" data-v="no" style="background:transparent;color:#fff;border:1px solid #cfe3f7;border-radius:4px;padding:6px 16px;cursor:pointer;">No</button>';
+                                b.addEventListener('click', function (e) {
+                                    var v = e.target.getAttribute && e.target.getAttribute('data-v'); if (!v) return;
+                                    set(v); b.remove(); document.body.style.paddingBottom = ''; if (v === 'yes') loadGA();
+                                });
+                                document.body.appendChild(b); var padGA = function () { if (b.isConnected) document.body.style.paddingBottom = b.offsetHeight + 'px'; }; padGA(); window.addEventListener('resize', padGA);
+                            });
+                        })();
+    </script>
+<style id="agTabsCss">.ag-tabs{display:flex;flex-wrap:wrap;justify-content:flex-start;background:#fff;border-bottom:1px solid #ddd;margin:0 0 18px;padding:0}.ag-tabs a{position:relative;display:block;padding:11px 20px;color:#888;text-decoration:none!important;font-family:Segoe UI,Arial,sans-serif;font-size:14px;font-weight:400;line-height:1.4;letter-spacing:0;white-space:nowrap;border:0}.ag-tabs a:hover{color:#333}.ag-tabs a.on{color:#333}.ag-tabs a.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#F06292}@media print{.ag-tabs{display:none}}</style>
+<style id="unifyText">:is(p,li,.sub):not(footer *,nav *,table *,.ag-tabs *,.nav-tabs-container *,.top-utility-bar *,.brand-title-block *,#ga-consent *,.lang-switcher *){font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:16px!important;line-height:1.55!important}:is(.card h1,.card h2,.container h1,.container h2):not(.brand-title-text){font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:22px!important;line-height:1.3!important}</style>
+<style id="unifyAll">
+/* по образцу страницы «Введение» (index_ru.html) */
+.main-wrapper,.main-wrapper *{letter-spacing:0}
+.brand-title-text{font-family:"Times New Roman",Times,serif!important;font-size:45px!important;font-weight:400!important;color:#676565!important;letter-spacing:0!important}
+#brandTop{font-size:45px!important;color:#676565!important;letter-spacing:0!important}
+.nav-global-link .main-label{font-family:sans-serif!important;font-size:13px!important;font-weight:700!important;color:#444242!important;letter-spacing:0!important}
+.nav-global-link.active .main-label{color:#1f4e78!important}
+.nav-global-link .sub-label{font-family:sans-serif!important;font-size:12px!important;font-weight:500!important;color:#807e7e!important;letter-spacing:0!important}
+.ag-tabs a{font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:14px!important}
+.ag-tabs a.on{font-weight:700!important;color:#333!important}
+:is(p,li,.sub):not(footer *,nav *,table *,.ag-tabs *,.nav-tabs-container *,.top-utility-bar *,.brand-title-block *,#ga-consent *,.lang-switcher *){color:#333}
+:is(.card,.container,.tab-content,.section-card,.panel) :is(label,small,.note,.hint){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important}
+:is(textarea,input:not([type=checkbox]):not([type=radio]),select){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:15px!important}
+:is(button,.btn):not(.ag-tabs *){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important}
+:is(td,th):not(nav *){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:14px!important}
+:is(p,li,.sub):not(footer *,nav *,table *,.ag-tabs *,.nav-tabs-container *,.top-utility-bar *,.brand-title-block *,#ga-consent *,.lang-switcher *){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:16px!important;line-height:1.55!important}
+:is(.card h1,.card h2,.container h1,.container h2):not(.brand-title-text){font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:22px!important;line-height:1.3!important}
+:is(.card,.step,.container) h3{font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:18px!important;line-height:1.35!important}
+body{zoom:1!important}.ag-tabs{zoom:1!important}
+:is(.card,.container,.tab-content,.section-card,.panel,.step) label{font-size:14px!important}
+:is(button,.btn):not(.ag-tabs *):not(.top-utility-bar *){font-size:14px!important}
+</style>
+<style id="asuir-width-1400">
+.main-wrapper,body>.card,body>.footer{max-width:1400px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+</style>
+<style id="empCss">
+.emp-st{margin:0 0 18px;padding:14px 18px;border-left:4px solid #1f4e78;background:#f4f8fb}
+.emp-st h2{margin:0 0 8px;color:#1f4e78}
+.emp-st p{margin:0 0 8px}
+.emp-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px 24px;margin:12px 0 16px}
+.emp-in label{display:block;font-weight:600;margin-bottom:4px;color:#333}
+.emp-in input{width:100%;padding:8px 10px;border:1px solid #c8d0d8;border-radius:4px;font-size:15px}
+.emp-in .hint{font-size:13px;color:#777;margin-top:3px}
+#empOut{margin-top:6px;padding:14px 18px;border:1px solid #d0d7dd;border-left:4px solid #1f4e78;border-radius:4px;background:#fff}
+#empOut:before{content:attr(data-h);display:block;font-weight:700;color:#1f4e78;margin-bottom:8px}
+#empOut p{margin:0 0 6px}
+#empOut .concl{margin-top:10px;font-weight:700;color:#1f4e78}
+</style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="top-utility-bar">
+            <div style="cursor:pointer; font-weight:600;" onclick="window.location.href='employment_ru.html'">Languages ⌵</div>
+        </div>
+
+        <div class="brand-title-block"><h1 class="brand-title-text" style="font-size:40px">ASUIR — AGENTIC AI SYSTEM</h1></div>
+        <div style="height:1px; background:#d0d7dd; margin:15px 0 10px;"></div>
+
+        <nav class="nav-global-menu">
+            <a href="index.html" class="nav-global-link"><span class="main-label">HOME</span><span class="sub-label">agentic AI system</span></a>
+    <a href="about.html" class="nav-global-link"><span class="main-label">ABOUT</span><span class="sub-label">history, expertise, author</span></a>
+            <a style="display:none" href="flowsolve_en.html" class="nav-global-link"> <span class="main-label">FLOWSOLVE</span><span class="sub-label">solution generator</span></a>
+            <a style="display:none" href="aristotle_en.html" class="nav-global-link"><span class="main-label">ARISTOTLE</span> <span class="sub-label">technology generator</span></a>
+            <a style="display:none" href="ASUIRGeminiCalculationModule_en.html" class="nav-global-link"><span class="main-label">ASUIR</span><span class="sub-label">driver production</span></a>
+            <a style="display:none" href="ASUIRServices_en.html" class="nav-global-link"><span class="main-label" style="color:#1f4e78;">SERVICES</span><span class="sub-label">services generator</span></a>
+            <a style="display:none" href="Catalog_en.html" class="nav-global-link" ><span class="main-label">CATALOG</span><span class="sub-label">equipment, modules, products</span></a>
+            <a href="HelpServices.html?lang=en" class="nav-global-link"><span class="main-label">HELP</span><span class="sub-label">how to use</span></a>
+        </nav>
+<div class="asuir-chain" style="max-width:1400px;margin:10px auto 14px;padding:10px 16px;border-left:4px solid #1f4e78;background:#f4f8fb;font-size:15px;line-height:1.55;color:#222">The ASUIR platform covers the full cycle — from problem statement to series production. The <a href="flowsolve_en.html" style="color:#1f4e78">FlowSolve</a> solution generator establishes the principle of the solution; where the required technology is lacking, the <a href="aristotle_en.html" style="color:#1f4e78">Aristotle</a> technology generator develops it; the efficiency generator (<a href="ASUIRGeminiCalculationModule_en.html" style="color:#1f4e78">production</a> and <a href="ASUIRServices_en.html" style="color:#1f4e78">services</a>) determines the parameters of production or service delivery. The result can be reproduced in any country: unit cost approaches the cost of components while sales are at market price, and staff wages and entrepreneurial income reach the highest attainable level. No other system currently combines these functions.</div>
+<div class="ag-tabs" id="agTabs" style="margin-top:-15px"><a href="flowsolve_en.html" title="FlowSolve">Solution generator</a><a href="aristotle_en.html" title="Aristotle">Technology generator</a><a href="ASUIRGeminiCalculationModule_en.html" title="ASUIR — production">Production generator</a><a href="ASUIRServices_en.html" title="ASUIR — services">Services generator</a><a href="Catalog_en.html" title="equipment, modules, products">Catalog</a><a href="employment_en.html" title="regional employment program" class="on">Employment program</a><a href="Help_en.html?lang=en" title="how to use">Help</a></div>
+<div class="card">
+<h2 style="margin:0 0 14px">Regional employment program</h2>
+<h3 style="margin:0 0 10px">1. The impact of robotization on employment</h3>
+<div class="emp-st"><h2>Robotization and employment: findings of ASUIR calculations</h2><p>ASUIR calculations indicate that robotization is unlikely to cause mass layoffs. Where layoffs do occur, they will be limited in scale.</p><p>The advantage of robotic complexes holds only until the market is saturated. Released workers are able to establish their own production. The market is divided among many producers, and the incentive to displace people further disappears.</p><p>The ASUIR model applies to enterprises of any size. Profit is determined by the difference between the market selling price and the unit cost, which in the ASUIR model approaches the cost of components. The resulting difference simultaneously provides wages at the level of developed countries and the highest entrepreneurial income — indicators that in conventional enterprise economics are in conflict.</p></div>
+<h3 style="margin:18px 0 6px">Verification on your own product</h3>
+<p>The calculation compares production by human workers with a robotic complex under the same demand. The default values correspond to the assembly of a budget smartphone.</p>
+<div class="emp-in"><div><label for="e_price">Selling price per unit, $</label><input id="e_price" type="text" inputmode="decimal" value="85"></div><div><label for="e_comp">Cost of components per unit, $</label><input id="e_comp" type="text" inputmode="decimal" value="47.5"></div><div><label for="e_staff">Number of workers in the team</label><input id="e_staff" type="text" inputmode="decimal" value="3"></div><div><label for="e_out">Team output, units per day</label><input id="e_out" type="text" inputmode="decimal" value="250"></div><div><label for="e_wage">Wage per worker, $ per month</label><input id="e_wage" type="text" inputmode="decimal" value="10000"><div class="hint">The operator of the robotic complex receives the same wage.</div></div><div><label for="e_robot">Robotic complex output, units per day</label><input id="e_robot" type="text" inputmode="decimal" value="25000"><div class="hint">An automated line operates up to 24 hours a day.</div></div><div><label for="e_capex">Cost of the robotic complex, $</label><input id="e_capex" type="text" inputmode="decimal" value="500000"><div class="hint">A specialized automated line costs from $50,000 to $1,000,000.</div></div><div><label for="e_demand">Demand: units that can be sold per day</label><input id="e_demand" type="text" inputmode="decimal" value="820"><div class="hint">Determined by the market share the product can attain.</div></div></div>
+<div id="empOut" data-h="Calculation result"></div>
+<p style="margin-top:14px">Production and services for released workers are selected by the <a href="ASUIRGeminiCalculationModule_en.html">production generator</a> and the <a href="ASUIRServices_en.html">services generator</a>.</p>
+<div style="display:none" id="empSec2"><h3>2. Calculation for a region</h3><p>This section is under development.</p></div>
+<div style="display:none" id="empSec3"><h3>3. Sales</h3><p>This section is under development.</p></div>
+</div>
+</div>
+<script>
+(function(){
+var L=document.documentElement.lang==="ru";var LOC=L?"ru-RU":"en-US";
+function v(id){var x=parseFloat(String(document.getElementById(id).value).replace(/\s/g,"").replace(",","."));return isFinite(x)&&x>0?x:0}
+function usd(x){return "$"+Math.round(x).toLocaleString(LOC)}
+function num(x,d){return Number(x).toLocaleString(LOC,{maximumFractionDigits:d||0})}
+function rz(k){if(!L)return "times";var r=Math.round(k*10)/10;if(r%1)return "раза";var n=r%100,m=r%10;if(n>10&&n<20)return "раз";if(m>=2&&m<=4)return "раза";return "раз"}
+function chel(n){if(!L)return n===1?"worker":"workers";var a=n%100,b=n%10;if(a>10&&a<20)return "работников";if(b===1)return "работник";if(b>=2&&b<=4)return "работника";return "работников"}
+window.empCalc=function(){
+ var price=v("e_price"),comp=v("e_comp"),W=Math.round(v("e_staff")),P=v("e_out"),wage=v("e_wage"),R=v("e_robot"),cap=v("e_capex"),D=v("e_demand");
+ var O=document.getElementById("empOut");
+ if(!price||!W||!P||!R||!D){O.innerHTML="<p>"+(L?"Заполните все поля.":"Please fill in all fields.")+"</p>";return}
+ var mg=price-comp,per=P/W;
+ var soldP=Math.min(P,D),profP=mg*soldP*30-W*wage;
+ var soldR=Math.min(R,D),costR=cap/60+wage,profR=mg*soldR*30-costR;
+ var need=Math.ceil(D/per),profN=mg*D*30-need*wage;
+ var kR=soldR/soldP,kMax=R/P,gain=profR-profN,gp=profN>0?gain/profN*100:0,free=Math.max(need-1,0);
+ var h=[];
+ if(L){
+  h.push("Спрос — "+num(D)+" изделий в день. Бригада из "+W+" "+(W%10===1&&W%100!==11?"работника":"работников")+" выпускает "+num(P)+" изделий в день.");
+  h.push("Роботизированный комплекс способен выпускать "+num(R)+" изделий в день. Продать удаётся "+num(soldR)+".");
+  h.push("Реализуемое ускорение выпуска — в "+num(kR,1)+" "+rz(kR)+" из возможных "+num(kMax,1)+".");
+  h.push("Прибыль бригады — "+usd(profP)+" в месяц.");
+  h.push("Прибыль роботизированного комплекса — "+usd(profR)+" в месяц. Учтены оплата оператора и стоимость комплекса, распределённая на 5 лет.");
+  if(D>P)h.push("Тот же спрос обеспечивают "+need+" "+chel(need)+". Прибыль в этом случае — "+usd(profN)+" в месяц при оплате труда "+usd(wage)+" каждому.");
+  else h.push("Спрос полностью покрывается одной бригадой. Роботизация не увеличивает продажи.");
+  h.push("Роботизация "+(gain>=0?"увеличивает":"уменьшает")+" прибыль на "+usd(Math.abs(gain))+" в месяц ("+num(Math.abs(gp),0)+"%) и высвобождает "+free+" "+(free%10===1&&free%100!==11?"рабочее место":(free%10>=2&&free%10<=4&&(free%100<10||free%100>20)?"рабочих места":"рабочих мест"))+".");
+  var c=(D<=P||gp<30)?"Вывод: при ограниченном спросе выигрыш от роботизации невелик, и производство с участием людей сохраняет конкурентоспособность.":"Вывод: при ненасыщенном рынке роботизация даёт существенный выигрыш. По мере насыщения рынка этот выигрыш снижается.";
+  O.innerHTML="<p>"+h.join("</p><p>")+"</p><p class=concl>"+c+"</p>";
+ }else{
+  h.push("Demand is "+num(D)+" units per day. A team of "+W+" "+chel(W)+" produces "+num(P)+" units per day.");
+  h.push("The robotic complex can produce "+num(R)+" units per day. Sales reach "+num(soldR)+".");
+  h.push("Realized output acceleration: "+num(kR,1)+" "+rz(kR)+" out of a possible "+num(kMax,1)+".");
+  h.push("Profit of the team: "+usd(profP)+" per month.");
+  h.push("Profit of the robotic complex: "+usd(profR)+" per month. The operator's wage and the complex's cost, spread over 5 years, are included.");
+  if(D>P)h.push("The same demand is met by "+need+" "+chel(need)+". Profit in that case is "+usd(profN)+" per month, with a wage of "+usd(wage)+" each.");
+  else h.push("Demand is fully met by one team. Robotization does not increase sales.");
+  h.push("Robotization "+(gain>=0?"increases":"reduces")+" profit by "+usd(Math.abs(gain))+" per month ("+num(Math.abs(gp),0)+"%) and frees "+free+" "+(free===1?"job":"jobs")+".");
+  var c=(D<=P||gp<30)?"Conclusion: with limited demand the gain from robotization is small, and production with human workers remains competitive.":"Conclusion: in an unsaturated market robotization yields a substantial gain. As the market saturates, this gain declines.";
+  O.innerHTML="<p>"+h.join("</p><p>")+"</p><p class=concl>"+c+"</p>";
+ }
+};
+document.querySelectorAll(".emp-in input").forEach(function(i){i.addEventListener("input",empCalc)});
+empCalc();
+})();
+</script>
+</body>
+</html>
