@@ -1,0 +1,74 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "solutions": {
+      "public": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && (data.exists() ? data.child('owner_uid').val() == auth.uid : newData.child('owner_uid').val() == auth.uid)"
+        }
+      },
+      "private": {
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider == 'google.com'"
+        }
+      }
+    },
+    "equipment_listing": {
+      ".read": true,
+      "$lineId": {
+        ".write": "auth != null && (data.exists() ? data.child('owner_uid').val() === auth.uid : newData.child('owner_uid').val() === auth.uid)",
+        ".validate": "!newData.exists() || (newData.child('owner_uid').val() === auth.uid && newData.child('name').isString() && newData.child('name').val().length <= 300 && newData.child('topic_title').isString())"
+      }
+    },
+    "equipment_listing_en": {
+      ".read": true,
+      "$lineId": {
+        ".write": "auth != null && (data.exists() ? data.child('owner_uid').val() === auth.uid : newData.child('owner_uid').val() === auth.uid)",
+        ".validate": "!newData.exists() || (newData.child('owner_uid').val() === auth.uid && newData.child('name').isString() && newData.child('name').val().length <= 300 && newData.child('topic_title').isString())"
+      }
+    },
+    "service_variants": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "blog": {
+      "posts": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && (data.exists() ? data.child('uid').val() == auth.uid : newData.child('uid').val() == auth.uid)",
+          ".validate": "!newData.exists() || (newData.child('uid').val() == auth.uid && newData.child('title').isString() && newData.child('title').val().length <= 200 && newData.child('text').isString() && newData.child('text').val().length <= 50000)"
+        }
+      },
+      "images": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && root.child('blog/posts/' + $id + '/uid').val() == auth.uid",
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length < 1500000)"
+        }
+      },
+      "likes": {
+        ".read": true,
+        "$pid": {
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "newData.val() == true"
+          }
+        }
+      },
+      "comments": {
+        ".read": true,
+        "$pid": {
+          "$cid": {
+            ".write": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && (data.exists() ? data.child('uid').val() == auth.uid : newData.child('uid').val() == auth.uid)",
+            ".validate": "!newData.exists() || (newData.child('text').isString() && newData.child('text').val().length <= 3000)"
+          }
+        }
+      }
+    }
+  }
+}

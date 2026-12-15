@@ -1,0 +1,32 @@
+=== РУССКАЯ ВЕРСИЯ ===
+
+ЗАГОЛОВОК:
+Роботизация и занятость: выводы расчётов АСУИР
+
+ТЕКСТ:
+Расчёты АСУИР показывают, что роботизация с высокой вероятностью не приведёт к массовым увольнениям. Там, где увольнения произойдут, они будут носить ограниченный характер.
+
+Преимущество роботизированных комплексов реализуется лишь до насыщения рынка. Высвобожденные работники способны организовать собственные производства. Рынок распределяется между множеством производителей, и стимул к дальнейшему вытеснению людей исчезает.
+
+Пример расчёта: сборка недорогого смартфона. Спрос составляет 820 изделий в день. Роботизированный комплекс способен ускорить выпуск в 100 раз, однако реализуемое ускорение составляет лишь 3,3 раза. Тот же спрос обеспечивают 10 работников при оплате труда $10 000 каждому. Прибыль роботизированного комплекса превышает прибыль производства с участием людей лишь на 10%.
+
+Модель АСУИР применима к предприятиям любого масштаба. Прибыль определяется разностью между рыночной ценой продажи и себестоимостью, которая в модели АСУИР приближается к стоимости комплектующих. Достигаемая разность обеспечивает одновременно оплату труда на уровне развитых стран и максимальный предпринимательский доход — показатели, которые в традиционной экономике предприятия находятся в противоречии.
+
+Проверить выводы на собственном изделии можно в расчёте АСУИР: https://asuir.org/employment_ru.html
+
+
+=== ENGLISH VERSION ===
+
+TITLE:
+Robotization and employment: findings of ASUIR calculations
+
+TEXT:
+ASUIR calculations indicate that robotization is unlikely to cause mass layoffs. Where layoffs do occur, they will be limited in scale.
+
+The advantage of robotic complexes holds only until the market is saturated. Released workers are able to establish their own production. The market is divided among many producers, and the incentive to displace people further disappears.
+
+Example calculation: assembly of a budget smartphone. Demand is 820 units per day. A robotic complex can accelerate output 100 times, yet the realized acceleration is only 3.3 times. The same demand is met by 10 workers earning $10,000 each. The profit of the robotic complex exceeds that of production with human workers by only 10%.
+
+The ASUIR model applies to enterprises of any size. Profit is determined by the difference between the market selling price and the unit cost, which in the ASUIR model approaches the cost of components. The resulting difference simultaneously provides wages at the level of developed countries and the highest entrepreneurial income — indicators that in conventional enterprise economics are in conflict.
+
+The findings can be verified on your own product in the ASUIR calculation: https://asuir.org/employment_en.html
