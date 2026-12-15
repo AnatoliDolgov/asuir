@@ -832,7 +832,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 <div id="blList" class="bl-grid" style="display:grid"><div id="blGrid" style="display:contents"></div></div>
 <div id="blEd">
 <label for="blTitle">Title</label><input type="text" id="blTitle" maxlength="200">
-<label for="blText">Text of the post</label><div style="font-size:13px;color:#777;margin-bottom:4px">Separate paragraphs with a blank line. Links become active automatically.</div><textarea id="blText"></textarea>
+<label for="blText">Text of the post</label><div style="font-size:13px;color:#777;margin-bottom:4px">Separate paragraphs with a blank line. Links become active automatically. To emphasize text, select it with the mouse and press «Bold» or a colour button.</div><div id="blTools" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px"><button class="bl-btn sec" data-w="b" style="font-weight:700">Bold</button><button class="bl-btn sec" data-w="red" style="color:#c0392b">Red</button><button class="bl-btn sec" data-w="blue" style="color:#1f4e78">Blue</button><button class="bl-btn sec" data-w="green" style="color:#1e7b34">Green</button></div><textarea id="blText"></textarea>
 <label for="blFile">Image (optional)</label><input type="file" id="blFile" accept="image/*"> <a href="#" id="blImgDel" style="font-size:13px">remove image</a><div id="blImgPrev"></div>
 <p style="margin-top:14px"><button class="bl-btn" id="blSave">Publish</button> <button class="bl-btn sec" id="blCancel">Cancel</button></p>
 </div>
@@ -849,21 +849,24 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, get, set, push, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-const T={"ru": false, "as_": "Signed in:", "out": "sign out", "in_": "Sign in with Google", "inHint": "— to publish posts, like and comment.", "err": "Error", "hidden": "Hidden: visible to the author only", "cm": "Comments:", "more": "Read", "empty": "No posts yet.", "back": "Back to posts", "edited": "edited", "edit": "Edit", "hide": "Hide", "unhide": "Show", "cms": "Comments", "cmPh": "Comment text", "cmSend": "Send", "cmNeed": "to leave a comment.", "dl": "delete", "noCm": "No comments yet.", "need": "Please fill in the title and text.", "saved": "Post saved.", "imgErr": "The image could not be read."};const LOC=T.ru?"ru-RU":"en-US";
+const T={"ru": false, "as_": "Signed in:", "out": "sign out", "in_": "Sign in with Google", "inHint": "— to publish posts, like and comment.", "err": "Error", "hidden": "Hidden: visible to the author only", "cm": "Comments:", "more": "Read", "empty": "No posts yet.", "back": "Back to posts", "edited": "edited", "edit": "Edit", "hide": "Hide", "unhide": "Show", "cms": "Comments", "cmPh": "Comment text", "cmSend": "Send", "cmNeed": "to leave a comment.", "dl": "delete", "noCm": "No comments yet.", "need": "Please fill in the title and text.", "saved": "Post saved.", "imgErr": "The image could not be read.", "selFirst": "Select the text with the mouse first."};const LOC=T.ru?"ru-RU":"en-US";
 const app=initializeApp({apiKey:"AIzaSyAh0DERnVCDBf6KLpaDDnobKBds4c6SKmI",authDomain:"asuir-gemini.firebaseapp.com",projectId:"asuir-gemini",storageBucket:"asuir-gemini.firebasestorage.app",messagingSenderId:"53572749601",appId:"1:53572749601:web:e3c33578afd4bdac309660",databaseURL:"https://asuir-gemini-default-rtdb.firebaseio.com"},"blog");
 const db=getDatabase(app),auth=getAuth(app);
 const $=i=>document.getElementById(i);let U=null,P={},LK={},CC={},sort="date",q="",EDIT=null,IMG=null;
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dt=t=>new Date(t).toLocaleDateString(LOC,{year:"numeric",month:"short",day:"numeric"});
 const msg=t=>{$("blMsg").textContent=t||""};
-function body(t){return String(t||"").split(/\n\s*\n/).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>").replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')+"</p>").join("")}
-function exc(t){t=String(t||"").replace(/\s+/g," ").trim();return t.length>170?t.slice(0,170).replace(/\s\S*$/,"")+"…":t}
+const COL={red:"#c0392b",blue:"#1f4e78",green:"#1e7b34"};
+function fmt(h){return h.replace(/\*\*([\s\S]+?)\*\*/g,"<b>$1</b>").replace(/\[(red|blue|green)\]([\s\S]*?)\[\/\1\]/g,(m,c,x)=>'<span style="color:'+COL[c]+'">'+x+"</span>")}
+function plain(t){return String(t||"").replace(/\*\*/g,"").replace(/\[\/?(red|blue|green)\]/g,"")}
+function body(t){return String(t||"").split(/\n\s*\n/).map(p=>"<p>"+fmt(esc(p)).replace(/\n/g,"<br>").replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')+"</p>").join("")}
+function exc(t){t=plain(t).replace(/\s+/g," ").trim();return t.length>170?t.slice(0,170).replace(/\s\S*$/,"")+"…":t}
 function authUI(){$("blAuth").innerHTML=U?(T.as_+" "+esc(U.displayName||U.email)+' · <a href="#" id="blOut">'+T.out+"</a>"):'<a href="#" id="blIn">'+T.in_+"</a> "+T.inHint;
  if(U)$("blOut").onclick=e=>{e.preventDefault();signOut(auth)};else $("blIn").onclick=e=>{e.preventDefault();signIn()};}
 async function signIn(){try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){msg(T.err+": "+(e.code||e.message))}}
 function likes(id){return Object.keys(LK[id]||{}).length}
 function list(){let a=Object.entries(P).map(([id,p])=>Object.assign({id},p)).filter(p=>!p.hidden||(U&&p.uid===U.uid));
- if(q){const s=q.toLowerCase();a=a.filter(p=>(p.title+" "+p.text+" "+p.author).toLowerCase().includes(s))}
+ if(q){const s=q.toLowerCase();a=a.filter(p=>(p.title+" "+plain(p.text)+" "+p.author).toLowerCase().includes(s))}
  a.sort(sort==="best"?(x,y)=>likes(y.id)-likes(x.id)||y.ts-x.ts:(x,y)=>y.ts-x.ts);return a}
 function grid(){const a=list();$("blGrid").innerHTML=a.length?a.map(p=>`<div class="bl-card">${p.img?`<div class="im" data-id="${p.id}" data-img="${p.id}"></div>`:""}<div class="bd"><h3 data-id="${p.id}">${esc(p.title)}</h3>${p.hidden?`<div class="bl-hid">${T.hidden}</div>`:""}<div class="ex">${esc(exc(p.text))}</div><div class="bl-meta">${esc(p.author)} · ${dt(p.ts)}</div></div><div class="bl-foot"><span>${T.cm} ${CC[p.id]||0} · ♥ ${likes(p.id)}</span><a data-id="${p.id}">${T.more} →</a></div></div>`).join(""):`<p>${T.empty}</p>`;
  document.querySelectorAll("#blGrid [data-id]").forEach(e=>e.onclick=()=>{location.hash="p="+e.dataset.id});
@@ -889,6 +892,8 @@ async function editor(id){if(!U||(id&&(!P[id]||P[id].uid!==U.uid))){show("blList
  const p=id?P[id]:{title:"",text:""};$("blTitle").value=p.title;$("blText").value=p.text;$("blFile").value="";$("blImgPrev").innerHTML="";
  if(id&&p.img){try{const s=await get(ref(db,"blog/images/"+id));if(s.exists())$("blImgPrev").innerHTML='<img src="'+s.val()+'" style="max-height:140px;margin-top:8px">'}catch(_){}}}
 function resize(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1200/im.width);const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",0.8))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)})}
+function wrap(a,b){const ta=$("blText"),x=ta.selectionStart,y=ta.selectionEnd;if(x===y){msg(T.selFirst);return}const v=ta.value;ta.value=v.slice(0,x)+a+v.slice(x,y)+b+v.slice(y);ta.focus();ta.setSelectionRange(x+a.length,y+a.length);msg("")}
+document.querySelectorAll("#blTools [data-w]").forEach(b=>b.onclick=e=>{e.preventDefault();const w=b.dataset.w;w==="b"?wrap("**","**"):wrap("["+w+"]","[/"+w+"]")});
 $("blFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{IMG=await resize(f);$("blImgPrev").innerHTML='<img src="'+IMG+'" style="max-height:140px;margin-top:8px">'}catch(_){msg(T.imgErr)}};
 $("blImgDel").onclick=e=>{e.preventDefault();IMG=null;$("blFile").value="";$("blImgPrev").innerHTML=""};
 $("blSave").onclick=async()=>{const title=$("blTitle").value.trim(),text=$("blText").value.trim();if(!title||!text){msg(T.need);return}
