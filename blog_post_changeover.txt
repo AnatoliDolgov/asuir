@@ -1,0 +1,40 @@
+=== РУССКАЯ ВЕРСИЯ ===
+
+ЗАГОЛОВОК:
+Реальный спрос, переналадка и роботы: расчёт АСУИР
+
+ТЕКСТ:
+Генератор производств АСУИР рассчитывает прибыль по реальному спросу. Спрос на каждое изделие оценивает агент сбыта. Оценка основана на годовом объёме продаж, доле ценового сегмента и доле рынка, доступной новому производителю.
+
+Расчёт показал: выпуск ограничивает сбыт, а не оборудование. Если спрос меньше выпуска людей, роботы не добавляют ни одного проданного изделия. Их ускорение не реализуется.
+
+Положение меняет переналадка. Роботизированная линия быстро закрывает спрос на одно изделие и переходит на следующее. Пример — группа из восьми изделий электроники. Линия с людьми полностью занята одним бюджетным смартфоном. Роботизированная линия за месяц выпускает все восемь изделий. Переналадка занимает около 35 часов, загрузка линии — лишь 17%. Прибыль роботизированной линии выше в несколько раз.
+
+Однако тот же выпуск силами людей на нескольких рабочих местах даёт прибыль того же порядка. Робот экономит рабочие места, оборудование и площадь, но не создаёт нового сбыта. Его выгода реализуется лишь при переходе одной линии с изделия на изделие.
+
+Для производства с участием людей из расчёта следует практический вывод. Если спрос загружает линию не полностью, свободное время следует занять новым изделием. Модуль переналадки позволяет выпускать на том же оборудовании другое изделие. В сфере услуг тот же вывод означает усовершенствование услуги.
+
+Модель АСУИР применима к предприятиям любого масштаба. Прибыль определяется разностью между рыночной ценой продажи и себестоимостью, которая в модели АСУИР приближается к стоимости комплектующих. Достигаемая разность обеспечивает одновременно оплату труда на уровне развитых стран и максимальный предпринимательский доход.
+
+Оценки спроса ориентировочные. Расчёт для собственного изделия выполняется в генераторе производств: https://asuir.org/ASUIRGemeniCalculatOptimizer_ru.html
+
+
+=== ENGLISH VERSION ===
+
+TITLE:
+Actual demand, changeover and robots: an ASUIR calculation
+
+TEXT:
+The ASUIR production generator calculates profit from actual demand. Demand for each product is estimated by the sales agent. The estimate rests on annual sales, the share of the price segment and the market share available to a new producer.
+
+The calculation shows that output is limited by sales, not by equipment. Where demand is below the output of human workers, robots add not a single sold unit. Their acceleration is not realized.
+
+Changeover alters the picture. A robotic line quickly meets the demand for one product and moves to the next. Example: a group of eight electronic products. A line with workers is fully occupied by one budget smartphone. A robotic line produces all eight products within a month. Changeover takes about 35 hours, and the line load is only 17%. The profit of the robotic line is several times higher.
+
+However, the same output by workers at several workstations yields profit of the same order. A robot saves workstations, equipment and floor space, but creates no new sales. Its advantage is realized only when one line moves from product to product.
+
+For production with human workers the calculation yields a practical conclusion. Where demand does not fully load the line, the spare time should be used for a new product. A changeover module allows another product to be made on the same equipment. In services the same conclusion means improving the service.
+
+The ASUIR model applies to enterprises of any size. Profit is determined by the difference between the market selling price and the unit cost, which in the ASUIR model approaches the cost of components. The resulting difference simultaneously provides wages at the level of developed countries and the highest entrepreneurial income.
+
+Demand estimates are approximate. A calculation for your own product is available in the production generator: https://asuir.org/ASUIRGeminiCalculationModule_en.html

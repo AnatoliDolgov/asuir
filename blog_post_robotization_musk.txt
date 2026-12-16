@@ -1,0 +1,44 @@
+=== РУССКАЯ ВЕРСИЯ ===
+
+ЗАГОЛОВОК:
+Что готовит всеобщая роботизация и что делать
+
+ТЕКСТ:
+**Обещание изобилия.** Илон Маск неоднократно заявлял, что роботы и искусственный интеллект создадут изобилие. Труд станет необязательным, деньги утратят значение, все будут жить в достатке. Однако источник доходов людей в этой концепции не назван.
+
+**Разрыв в цепочке.** Прибыль существует только при продаже товара. Продать можно лишь тому, у кого есть доход. Если работают только роботы, у людей нет зарплаты, а значит, нет покупателя. Нет продаж — нет налогов. Нет налогов — нет источника для субсидий. Подобное уже происходило в 1930-х годах: заводы могли производить, но у покупателей не было денег. Остановка сбыта вела к увольнениям, увольнения — к новому падению сбыта.
+
+**Эмиссия как последний источник.** Остаётся выпуск новых денег в объёме, равном массе товаров. Но новые деньги выгодны прежде всего тем, кто получает их первым. Это явление описано ещё в XVIII веке и известно как эффект Кантильона. Первые получатели скупают землю, предприятия и ресурсы по старым ценам. Людям достаётся компенсация на потребление, но не собственность.
+
+**Жизнь без денег.** Изобилие касается лишь того, что выпускают роботы. Земля, жильё в лучших местах, время квалифицированного специалиста остаются редкими. Без денег их распределяет не цена, а решение распределителя. Итог — монополия на всё: на производство, на деньги и на распределение.
+
+**Что делать.** Расчёты АСУИР показывают иной путь. При реальном спросе роботизированная линия даёт лишь небольшую прибавку прибыли по сравнению с производством с участием людей. Выгода роботов реализуется только при переналадке линии на многие изделия. Оплата труда в модели АСУИР составляет малую долю цены. Поэтому найм людей с оплатой на уровне развитых стран почти не влияет на себестоимость.
+
+Отсюда стимул для владельца. Работник получает зарплату и покупает продукцию своего и соседних предприятий. Деньги возвращаются владельцу как выручка. Этот механизм применил Генри Форд в 1914 году, когда повысил рабочим оплату, чтобы они могли купить его же автомобиль.
+
+Устойчивость сети малых производств укрепляет собственный банк. Он кредитует новых владельцев на оборудование с возвратом из выручки, ведёт взаимные расчёты между предприятиями и удерживает деньги внутри сети. Опыт 1990-х годов показал: при нехватке денег предприятия переходят на бартер, и банк взаимных расчётов этот разрыв устраняет.
+
+**Вывод.** Всеобщая роботизация без собственности у людей ведёт либо к остановке рынка, либо к власти немногих. Модель АСУИР сохраняет рынок: владельцу выгодно нанимать людей, люди остаются покупателями, деньги обращаются без эмиссии и без распределителя.
+
+
+=== ENGLISH VERSION ===
+
+TITLE:
+What universal robotization holds in store, and what to do
+
+TEXT:
+**The promise of abundance.** Elon Musk has repeatedly stated that robots and artificial intelligence will create abundance. Work will become optional, money will lose its significance, and everyone will live in prosperity. Yet this concept names no source of income for people.
+
+**The break in the chain.** Profit exists only when goods are sold. Goods can be sold only to those who have income. If only robots work, people have no wages, and hence there is no buyer. No sales means no taxes. No taxes means no source for subsidies. This has happened before, in the 1930s: factories could produce, but buyers had no money. Falling sales led to layoffs, and layoffs to a further fall in sales.
+
+**Money issuance as the last source.** What remains is the issuance of new money in an amount equal to the mass of goods. But new money benefits first of all those who receive it first. This phenomenon was described in the eighteenth century and is known as the Cantillon effect. The first recipients buy land, enterprises and resources at old prices. People receive compensation for consumption, but not ownership.
+
+**Life without money.** Abundance extends only to what robots produce. Land, housing in the best locations and the time of a qualified specialist remain scarce. Without money, they are allocated not by price but by the decision of an allocator. The result is a monopoly on everything: on production, on money and on allocation.
+
+**What to do.** ASUIR calculations show another path. With actual demand, a robotic line yields only a small increase in profit compared with production by human workers. The advantage of robots is realized only when a line is changed over to many products. In the ASUIR model, wages account for a small share of the price. Hiring people at wages of developed countries therefore has almost no effect on unit cost.
+
+Hence the incentive for the owner. A worker receives wages and buys the products of his own and neighbouring enterprises. The money returns to the owner as revenue. Henry Ford applied this mechanism in 1914, when he raised his workers' pay so that they could buy his own car.
+
+The stability of a network of small producers is reinforced by its own bank. It lends to new owners for equipment, repaid from revenue, conducts mutual settlements between enterprises and keeps money within the network. The experience of the 1990s showed that when money is scarce, enterprises turn to barter, and a bank of mutual settlements removes this gap.
+
+**Conclusion.** Universal robotization without ownership by people leads either to a halt of the market or to the power of a few. The ASUIR model preserves the market: the owner benefits from hiring people, people remain buyers, and money circulates without issuance and without an allocator.

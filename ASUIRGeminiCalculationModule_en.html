@@ -2613,7 +2613,7 @@ rcEl.innerHTML = `<div class="rh-head">Outlook in 3–5 years: profit per month 
                                                                             `<div class="rh-note">With robotic complexes: direct expenses $${f0(expR)} a day, required output ${fq(reqR)} pcs a day, the line makes ${actualPerf} — ${okR}.</div>` +
                                                                             `<div class="rh-note">With people: direct expenses $${f0(expP)} a day, required output ${fq(reqP)} pcs a day, the line makes ${basePerf} — ${okP}.</div>` +
                                                                             `<div class="rh-note">${rSalesRaw > 0 ? `Profit is calculated for sales of ${rSalesRaw} a day.` : `<b>No sales set: profit is calculated on the assumption that the whole output is sold — ${f0(actualPerf)} pcs a day.</b>`} Robotic complexes: ${rCount} at $${f0(rPrice)}, service life ${rLife} years, maintenance ${rSvc}% a year, ${rHours} h a day, ${rSpeed} times faster than workers. Human supervisors: ${rHumans}. With people — ${staff} workers at $10,000 a month, 8 hours a day.</div>`;
-                                                                                rcEl.style.display = '';
+                                                                                rcEl.innerHTML += '<div class="rh-note" id="rcBuyerNote" style="color:#c0392b;font-weight:700">The profit of robotic complexes is realized only if there are buyers with income — people employed in production and services. Under full robotization there will be no one to buy.</div>'; rcEl.style.display = '';
                                                                             } else rcEl.style.display = 'none';
                                                                 }
                                                             }
@@ -2626,9 +2626,9 @@ rcEl.innerHTML = `<div class="rh-head">Outlook in 3–5 years: profit per month 
 
                                                             if (document.getElementById('fitted-salary-display')) {
                                                                 // Максимальная зарплата по правилу 10%: фонд в день = выпуск × 10% × цена − (износ + роботы + прочие расходы)
-                                                                        const dailyProductionExpenses = actualPerf * dShare * rawCost;
+                                                                        const _sv = parseFloat(document.getElementById('sales-input')?.value); const _soldW = _sv > 0 ? Math.min(_sv, actualPerf) : actualPerf; const dailyProductionExpenses = _soldW * dShare * rawCost;
                                                                         const availableDailySalaryFund = Math.max(0, dailyProductionExpenses - (amort + robotPerDay + totalOtherCosts));
-                                                                        const fittedMonthlySalary = Math.round(availableDailySalaryFund * 30 / ((robotMode ? rHumans : staff) || 1));
+                                                                        const fittedMonthlySalary = robotMode ? 10000 : Math.round(availableDailySalaryFund * 30 / (staff || 1));
                                                                         document.getElementById('fitted-salary-display').textContent = `$${fittedMonthlySalary.toLocaleString('en-US')} / mo`;
                                                             }
 
@@ -4312,7 +4312,7 @@ var D=[{"ru": "Бюджетный смартфон", "en": "Budget smartphone", 
 RU=!!document.querySelector('#sales-input')&&/вы продаёте/.test((document.getElementById('sales-input').closest('tr')||{}).textContent||'');
 var LOC=RU?"ru-RU":"en-US";function num(x,d){return Number(x).toLocaleString(LOC,{maximumFractionDigits:d||0})}
 function iz(x){x=Math.round(x);if(!RU)return x===1?"unit":"units";var a=x%100,b=x%10;if(a>10&&a<20)return "изделий";if(b===1)return "изделие";if(b>=2&&b<=4)return "изделия";return "изделий"}
-var inp=document.getElementById("sales-input");if(!inp)return;var tr=inp.closest("tr");
+var inp=document.getElementById("sales-input");if(!inp)return;var touched=false;inp.addEventListener("input",function(){touched=true});var tr=inp.closest("tr");
 var row=document.createElement("tr");row.id="slEstRow";row.style.display="none";row.innerHTML='<td colspan="2" id="slEstCell" style="padding:8px 10px;border-left:4px solid #1f4e78;background:#f4f8fb;font-size:14px"></td>';
 tr.parentNode.insertBefore(row,tr.nextSibling);
 function find(){var q=((document.getElementById("equip-search-query")||{}).value||"").toLowerCase();if(!q)return null;var best=null;
@@ -4321,13 +4321,15 @@ function show(){var e=find(),c=document.getElementById("slEstCell");if(!e){var q
  var pr=parseFloat((document.getElementById("sale-price-input")||{}).value)||"";var u=(RU?"sales_ru.html":"sales_en.html")+"?prod="+encodeURIComponent(qv.split(": ").pop())+(pr?"&price="+pr:"");
  c.innerHTML=(RU?"Оценка спроса для этого изделия не подготовлена. ":"No demand estimate has been prepared for this product. ")+'<a href="'+u+'" style="color:#1f4e78;font-weight:700">'+(RU?"Оценить спрос в агенте сбыта":"Estimate demand in the sales agent")+"</a>";row.style.display="";return}
  var d=Math.max(1,Math.round(e.d)),b=S[e.b][RU?0:1];
- c.innerHTML=(RU?"Оценка спроса агентом сбыта — <b>"+num(d)+" "+iz(d)+" в день</b>. ":"Sales agent demand estimate — <b>"+num(d)+" "+iz(d)+" per day</b>. ")+
+ c.innerHTML=(RU?"Сбыт задан по оценке агента сбыта — <b>"+num(d)+" "+iz(d)+" в день</b>. Значение можно изменить. ":"Sales are set from the sales agent estimate — <b>"+num(d)+" "+iz(d)+" per day</b>. The value can be changed. ")+
  '<button type="button" id="slEstUse" style="margin-left:6px;padding:4px 10px;border:1px solid #1f4e78;background:#1f4e78;color:#fff;border-radius:4px;cursor:pointer;font-size:13px">'+(RU?"Учесть оценку спроса":"Apply the demand estimate")+"</button>"+
  '<div style="font-size:12.5px;color:#555;margin-top:5px">'+(RU?"Основание: годовой объём продаж — "+num(e.u)+" шт.; доля ценового сегмента — "+num(e.seg,1)+"%; доля, достижимая для нового производителя, — "+num(e.sh,3)+"%. ":"Basis: annual sales — "+num(e.u)+" units; price segment share — "+num(e.seg,1)+"%; share attainable by a new producer — "+num(e.sh,3)+"%. ")+b+"</div>";
- row.style.display="";document.getElementById("slEstUse").onclick=function(){inp.value=d;if(typeof window.calculateAll==="function")window.calculateAll()}}
+ row.style.display="";document.getElementById("slEstUse").onclick=function(){inp.value=d;touched=false;if(typeof window.calculateAll==="function")window.calculateAll()};
+ if(!inp.value&&!touched){inp.value=d;if(typeof window.calculateAll==="function")window.calculateAll()}
+ document.getElementById("slEstUse").style.display=(String(inp.value)===String(d))?"none":"";}
 var o=window.calculateAll;if(typeof o==="function"){window.calculateAll=function(){var r=o.apply(this,arguments);try{show()}catch(_){}return r}}
 var q=document.getElementById("equip-search-query");if(q){q.addEventListener("input",show);q.addEventListener("change",show)}
-var last=null;setInterval(function(){var v=((document.getElementById("equip-search-query")||{}).value||"");if(v!==last){last=v;try{show()}catch(_){}}},600);
+var last=null;setInterval(function(){var v=((document.getElementById("equip-search-query")||{}).value||"");if(v!==last){last=v;touched=false;try{show()}catch(_){}}var bu=document.getElementById("slEstUse"),ee=find();if(bu&&ee)bu.style.display=(String(inp.value)===String(Math.max(1,Math.round(ee.d))))?"none":"";},600);
 })();</script>
 <script id="mixCompare">(function(){
 var RU=/вы продаёте/.test(((document.getElementById("sales-input")||{}).closest&&document.getElementById("sales-input").closest("tr")||{}).textContent||"");
@@ -4344,29 +4346,35 @@ function run(){var g=group();if(!g||!(parseFloat((document.getElementById("val-s
  var W=10000,staff=v("val-staff",1),eq=v("val-equip",0),k=v("robot-speed",50),rh=v("robot-hours",16),rp=v("robot-price",30000),rl=v("robot-life",5),rs=v("robot-svc",10),rn=v("robot-humans",1);
  var items=g.L.rows.filter(function(r){return r.st!=="not"&&r.sale}).map(function(r){var comp=(r.c||[]).reduce(function(a,c){return a+(parseFloat(c[1])||0)},0);return{n:r.n,sale:+r.sale,comp:comp,m:(+r.sale)-comp,perf:+r.perf||1,mp:+r.mp||0,chh:chH(r.ch),dm:est(r.n)*30}}).filter(function(p){return p.dm>0&&p.m>0});
  if(!items.length){box.style.display="none";return}
- items.sort(function(a,b){return(a.n===g.cur?-1:0)-(b.n===g.cur?-1:0)||b.m*b.dm-a.m*a.dm});
- var curItem=items[0].n===g.cur?items[0]:null;
+ var fixH0=staff*W+eq/60;
+ items.forEach(function(p){p.hp=p.m*Math.min(p.dm,p.perf*30)-fixH0;var capRh=p.perf*k/8;p.rr=p.m*p.dm/(p.dm/capRh+p.chh)});
+ var itH=items.slice().sort(function(a,b){return b.hp-a.hp}),itR=items.slice().sort(function(a,b){return b.rr-a.rr});
+ items=itH;
  function profit(P,fixed){var s=0,mods=0;P.out.forEach(function(o,i){s+=o.p.m*o.q;if(i>0)mods+=o.p.mp/60});return s-fixed-mods}
- var H=plan(items,1,8),fixH=staff*W+eq/60;var pH=profit(H,fixH);
- var R=plan(items,k*rh/8,rh),fixR=rn*W+eq/60+rp*(1/(rl*12)+rs/1200);var pR=profit(R,fixR);
- var qR=R.out.reduce(function(a,o){return a+o.q},0)/30,capH1=(items[0].perf);var nSt=Math.max(1,Math.ceil(qR/capH1));
+ var H=plan(itH,1,8),fixH=staff*W+eq/60;var pH=profit(H,fixH);
+ var R=plan(itR,k*rh/8,rh),fixR=rn*W+eq/60+rp*(1/(rl*12)+rs/1200);var pR=profit(R,fixR);
+ var qR=R.out.reduce(function(a,o){return a+o.q},0)/30,capH1=(itH[0].perf);var nSt=Math.max(1,Math.ceil(qR/capH1));
  var pHeq=R.out.reduce(function(a,o){return a+o.p.m*o.q},0)-nSt*(staff*W+eq/60);
- var only1=plan([items[0]],1,8),p1=profit(only1,fixH);
+ var only1=plan([itH[0]],1,8),p1=profit(only1,fixH);
  var nm=function(P){return P.out.map(function(o){return"«"+o.p.n+"»"}).join(", ")};
  var h=[];
  if(RU){
   h.push("<b>Расчёт по реальному спросу с учётом переналадки, на один месяц.</b> Спрос оценён агентом сбыта; цифры ориентировочные.");
+  h.push("Выгодность изделий для линии с людьми — прибыль при выпуске одного изделия в месяц: "+itH.slice(0,3).map(function(p){return"«"+p.n+"» — "+usd(p.hp)}).join("; ")+".");
+  h.push("Выгодность изделий для роботизированной линии — прибыль за час работы с учётом переналадки: "+itR.slice(0,3).map(function(p){return"«"+p.n+"» — "+usd(p.rr)}).join("; ")+". Линия с людьми выбирает изделия с наибольшей прибылью; роботизированная — изделия, спрос на которые закрывается быстро и с наибольшей прибылью за час.");
   h.push("Линия с людьми выпускает "+nm(H)+". Загрузка линии — "+num(H.load*100)+"%. Прибыль — <b>"+usd(pH)+"</b> в месяц.");
   h.push("Роботизированная линия выпускает "+nm(R)+". Загрузка линии — "+num(R.load*100)+"%; переналадка занимает "+num(R.ch,1)+" ч в месяц. Прибыль — <b>"+usd(pR)+"</b> в месяц.");
   var mm=nSt%100>10&&nSt%100<20?"рабочих мест":(nSt%10===1?"рабочее место":(nSt%10>=2&&nSt%10<=4?"рабочих места":"рабочих мест"));h.push("Тот же выпуск силами людей требует "+num(nSt)+" "+mm+": оборудование — "+usd(nSt*eq)+", работников — "+num(nSt*staff)+". Прибыль в этом случае — "+usd(pHeq)+" в месяц.");
-  if(only1.load<0.999&&H.out.length>1)h.push("Спрос на «"+items[0].n+"» загружает линию с людьми лишь на "+num(only1.load*100)+"% (прибыль "+usd(p1)+"). Переход на дополнительные изделия с помощью модулей повышает прибыль до "+usd(pH)+".");
+  if(only1.load<0.999&&H.out.length>1)h.push("Спрос на «"+itH[0].n+"» загружает линию с людьми лишь на "+num(only1.load*100)+"% (прибыль "+usd(p1)+"). Переход на дополнительные изделия с помощью модулей повышает прибыль до "+usd(pH)+".");
   else if(only1.load<0.999)h.push("Спрос загружает линию с людьми лишь на "+num(only1.load*100)+"%. Свободное время следует занять новым изделием или усовершенствованной услугой.");
  }else{
   h.push("<b>Calculation from actual demand, including changeover, for one month.</b> Demand is estimated by the sales agent; figures are approximate.");
+  h.push("Profitability of products for the line with workers — monthly profit when making one product: "+itH.slice(0,3).map(function(p){return"«"+p.n+"» — "+usd(p.hp)}).join("; ")+".");
+  h.push("Profitability of products for the robotic line — profit per hour of operation including changeover: "+itR.slice(0,3).map(function(p){return"«"+p.n+"» — "+usd(p.rr)}).join("; ")+". The line with workers selects the products with the highest profit; the robotic line selects products whose demand is met quickly and with the highest profit per hour.");
   h.push("The line with workers produces "+nm(H)+". Line load — "+num(H.load*100)+"%. Profit — <b>"+usd(pH)+"</b> per month.");
   h.push("The robotic line produces "+nm(R)+". Line load — "+num(R.load*100)+"%; changeover takes "+num(R.ch,1)+" h per month. Profit — <b>"+usd(pR)+"</b> per month.");
   h.push("The same output by workers requires "+num(nSt)+(nSt===1?" workstation":" workstations")+": equipment — "+usd(nSt*eq)+", workers — "+num(nSt*staff)+". Profit in that case — "+usd(pHeq)+" per month.");
-  if(only1.load<0.999&&H.out.length>1)h.push("Demand for «"+items[0].n+"» loads the line with workers to only "+num(only1.load*100)+"% (profit "+usd(p1)+"). Moving to additional products with modules raises profit to "+usd(pH)+".");
+  if(only1.load<0.999&&H.out.length>1)h.push("Demand for «"+itH[0].n+"» loads the line with workers to only "+num(only1.load*100)+"% (profit "+usd(p1)+"). Moving to additional products with modules raises profit to "+usd(pH)+".");
   else if(only1.load<0.999)h.push("Demand loads the line with workers to only "+num(only1.load*100)+"%. The spare time should be used for a new product or an improved service.");
  }
  box.innerHTML="<p style='margin:0 0 6px'>"+h.join("</p><p style='margin:0 0 6px'>")+"</p>";box.style.display="";}
