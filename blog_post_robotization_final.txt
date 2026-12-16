@@ -1,0 +1,60 @@
+=== РУССКАЯ ВЕРСИЯ ===
+
+ЗАГОЛОВОК:
+Роботизация: что происходит, к чему идём и как выжить
+
+ТЕКСТ:
+**Что происходит.** Роботы и искусственный интеллект вытесняют людей из производства и услуг. Владельцам это обещают как путь к огромной прибыли. Сторонники полной роботизации, в том числе Илон Маск, говорят об изобилии, в котором деньги не понадобятся. Однако никто из них не называет, откуда у людей возьмётся доход.
+
+**Расчёт на примере.** Генератор производств АСУИР сравнил линию сборки светодиодных ламп с людьми и с роботизированным комплексом. Сбыт — около 700 ламп в день, столько способен продать новый производитель.
+
+Сравнение прибыли в месяц: с роботизированными комплексами — $24 596, с людьми — убыток $84 664.
+
+Производительность роботов примерно в 50 раз выше. С учётом сбыта это позволяет произвести и реализовать на том же оборудовании больше изделий. При работе только с людьми реализуется лишь часть произведённой продукции, что ведёт к убыткам. При работе только с роботами прибыль составляет $24 596 в месяц. Переналадка на несколько наименований продукции увеличивает её дальше.
+
+Внимание! Прибыль роботизированных комплексов реализуется только при наличии покупателей с доходом — людей, занятых в производстве и услугах. При полной роботизации покупать будет некому.
+
+**К чему идём.** Если роботизация станет полной, у людей исчезнет зарплата, а с ней — покупатель. Нет продаж — нет налогов, нет и источника для пособий. Роботизация приносит прибыль только тогда, когда покупатель существует. Продавать продукцию роботам бессмысленно: у роботов нет дохода, и платить им никто не собирается. Остаётся выпуск новых денег. Но такие деньги первыми получают владельцы роботов и крупные компании. Они скупают собственность, а людям достаётся компенсация на жизнь. Итог с высокой вероятностью — монополия немногих на производство, деньги и распределение. Похожее уже было в 1930-х годах: товар есть, денег у покупателей нет, и экономика останавливается.
+
+**Как выжить.** Главное — стать не получателем пособия, а владельцем. Расчёты АСУИР показывают, что это возможно и для малого производства, даже семейного.
+
+Во-первых, выбирать изделие по реальному спросу, а не по возможностям оборудования. Агент сбыта АСУИР оценивает, сколько изделий в день можно продать.
+
+Во-вторых, загружать оборудование несколькими изделиями. Модуль переналадки позволяет выпускать на той же линии другое изделие, когда спрос на первое закрыт.
+
+В-третьих, нанимать людей. В модели АСУИР оплата труда составляет малую долю цены. Поэтому оплата на уровне развитых стран почти не влияет на себестоимость, а каждый работник становится покупателем. Так поступил Генри Форд в 1914 году: он повысил рабочим оплату, чтобы они могли купить его автомобиль.
+
+В-четвёртых, объединяться. Сеть малых производств с общим банком взаимных расчётов кредитует новых владельцев и удерживает деньги внутри сети.
+
+**Вывод.** Роботизация выгодна до тех пор, пока у людей есть доход. Выживет тот, кто станет владельцем производства, будет продавать по реальному спросу и сохранит людей как работников и покупателей.
+
+
+=== ENGLISH VERSION ===
+
+TITLE:
+Robotization: what is happening, where we are heading and how to survive
+
+TEXT:
+**What is happening.** Robots and artificial intelligence are displacing people from production and services. Owners are promised enormous profit. Advocates of full robotization, Elon Musk among them, speak of an abundance in which money will no longer be needed. Yet none of them names where people's income will come from.
+
+**A worked example.** The ASUIR production generator compared an LED lamp assembly line operated by people and by a robotic complex. Sales are about 700 lamps a day — the volume a new producer can sell.
+
+Profit comparison per month: with robotic complexes — $24,596; with people — a loss of $84,664.
+
+Robot productivity is roughly 50 times higher. Taking sales into account, this allows more products to be made and sold on the same equipment. When the equipment is operated by people only, only part of the products made is sold, which leads to losses. When it is operated by robots only, profit is $24,596 per month. Changeover to several products increases it further.
+
+Attention! The profit of robotic complexes is realized only if there are buyers with income — people employed in production and services. Under full robotization there will be no one to buy.
+
+**Where we are heading.** If robotization becomes complete, people lose their wages, and with them the buyer disappears. No sales means no taxes, and no source for benefits. Robotization yields profit only while a buyer exists. Selling products to robots is meaningless: robots have no income, and no one intends to pay them. What remains is the issuance of new money. But such money reaches robot owners and large companies first. They buy up property, while people receive compensation for living expenses. The likely result is a monopoly of a few over production, money and distribution. Something similar happened in the 1930s: goods existed, buyers had no money, and the economy stopped.
+
+**How to survive.** The main thing is to become an owner rather than a recipient of benefits. ASUIR calculations show that this is possible even for small, family-run production.
+
+First, choose a product by actual demand, not by equipment capacity. The ASUIR sales agent estimates how many units can be sold per day.
+
+Second, load the equipment with several products. A changeover module allows another product to be made on the same line once demand for the first is met.
+
+Third, hire people. In the ASUIR model, wages account for a small share of the price. Wages at the level of developed countries therefore have almost no effect on unit cost, and every worker becomes a buyer. Henry Ford did this in 1914, when he raised his workers' pay so that they could buy his car.
+
+Fourth, unite. A network of small producers with a common bank of mutual settlements lends to new owners and keeps money within the network.
+
+**Conclusion.** Robotization pays as long as people have income. Those who survive will be those who become owners of production, sell according to actual demand and keep people as workers and buyers.
