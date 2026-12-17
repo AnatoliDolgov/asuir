@@ -1044,6 +1044,12 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 </style>
 <script>(function(){var M=[["Budget Smartphone Assembly Line", "https://www.alibaba.com/product-detail/Manual-Production-Workbench-Assembly-Line-Working-1601271185643.html"], ["Mid-range Smartphone Assembly Line", "https://www.alibaba.com/product-detail/Manual-Production-Workbench-Assembly-Line-Working-1601271185643.html"], ["Quartz Watch Assembly", "https://www.alibaba.com/product-detail/Customized-Aluminum-Work-Bench-Watchmaking-Electronic_1600906222400.html"], ["Mechanical Watch Assembly", "https://www.alibaba.com/product-detail/Customized-Aluminum-Work-Bench-Watchmaking-Electronic_1600906222400.html"], ["Knitwear Sewing", "https://www.alibaba.com/product-detail/AS757-High-Speed-5-Thread-Overlock_60742993972.html"], ["Sensor Calibration", "https://www.alibaba.com/product-detail/Detall-esd-test-workshop-lab-mobile_62138342759.html"], ["Compact Rotary Mini-Bakery", "https://www.alibaba.com/product-detail/Complete-GRACE-Commercial-Bakery-Machine-32_1600428546967.html"]];
 window.asuirEqFallback=function(n){n=String(n||'').trim();for(var i=0;i<M.length;i++){if(n.indexOf(M[i][0])===0)return M[i][1]}return ''};})();</script>
+<style id="simpleViewCss">
+body.asuir-simple #tabHeaders a[data-tab="tab2"],body.asuir-simple #tabHeaders a[data-tab="tab4"],
+body.asuir-simple .sv-hide,body.asuir-simple .robot-row,body.asuir-simple #tab5 .res-eng,body.asuir-simple #tab5 .res-eng-row,
+body.asuir-simple #market-share-row,body.asuir-simple #import-advantage,body.asuir-simple #mixBox,body.asuir-simple #slEstCell>div{display:none!important}
+#svToggle{display:block;margin:14px auto 0;background:none;border:none;color:#6c7a8a;font-size:12px;text-decoration:underline;cursor:pointer}
+</style>
 </head>
 <body>
 
@@ -4389,5 +4395,58 @@ var sig="";setInterval(function(){var s=["equip-search-query","val-staff","val-e
 function fill(){var a=document.getElementById("sales-input"),b=document.getElementById("sale-price-input"),c=document.getElementById("market-price-input");if(S&&a&&!a.value)a.value=S;if(P&&b&&!b.value)b.value=P;if(P&&c&&!c.value)c.value=P}
 var o=window.calculateAll;if(typeof o==="function"){window.calculateAll=function(){fill();return o.apply(this,arguments)}}
 window.addEventListener("load",function(){setTimeout(function(){fill();if(typeof window.calculateAll==="function")try{window.calculateAll()}catch(e){}},700)})})();</script>
+<script id="deepLink">(function(){var q=new URLSearchParams(location.search),m=q.get("mod"),t=q.get("topic");if(!m&&!t)return;
+var B={"grp-0":[6,60000],"grp-1":[4,25000],"grp-2":[6,30000],"grp-3":[5,80000],"grp-4":[5,120000],"grp-5":[4,50000],"grp-6":[4,40000],"grp-7":[4,40000],"grp-8":[4,50000]};
+window.addEventListener("load",function(){setTimeout(function(){
+ if(m){var g=m.split(":")[0],r=+(m.split(":")[1]||0),b=B[g]||[5,50000];var st=document.getElementById("val-staff"),eq=document.getElementById("val-equip");if(st)st.value=b[0];if(eq)eq.value=b[1];
+  if(typeof window.reconfigureToModule==="function")window.reconfigureToModule(g,r);}
+ else{var s=document.getElementById("topic-selector-dropdown");if(s){s.value=t;if(typeof loadCatalogTemplate==="function")loadCatalogTemplate(t)}}
+ setTimeout(function(){var b2=document.querySelector('.matrix-tab-item[data-tab="tab5"]');if(b2)b2.click();var x=document.getElementById("tab5");if(x)x.scrollIntoView({behavior:"smooth"})},1200)},900)})})();</script>
+<script id="simpleView">(function(){
+var RU=/Прибыль|прибыль/.test((document.getElementById("own-profit")||{closest:function(){return null}}).closest("tr")?document.getElementById("own-profit").closest("tr").textContent:"");
+var T=RU?{t1:"🏭 1. Оборудование и люди",t3:"⚙️ 2. Комплектующие и где их взять",t5:"🎯 3. Прибыль",t6:"🧩 4. Другие изделия на этой линии",
+staff:'<span class="icon-text"><span class="ico">👷</span> <span style="font-weight:600;">Сколько работников нужно на линии</span></span>',
+prof:'Ваша прибыль за месяц<span class="res-small">после всех расходов, включая оплату труда по модели АСУИР — $10 000 в месяц каждому работнику</span>',
+price:'<b>Цена продажи изделия в стране <span style="color:#c40000;">*</span></b><span class="res-small" style="color:#c40000;">обязательно для расчёта прибыли</span>',
+ppl:"Сколько работников нужно",on:"Показать подробный расчёт",off:"Скрыть подробный расчёт",
+h6:[/во вкладках 1–5|вкладках 1–5/,"на остальных вкладках"]}
+:{t1:"🏭 1. Equipment and staff",t3:"⚙️ 2. Components and where to buy them",t5:"🎯 3. Profit",t6:"🧩 4. Other products on this line",
+staff:'<span class="icon-text"><span class="ico">👷</span> <span style="font-weight:600;">Workers needed on the line</span></span>',
+prof:'Your profit per month<span class="res-small">after all costs, including ASUIR-model pay of $10,000 per month for each worker</span>',
+price:'<b>Selling price of the item in your country <span style="color:#c40000;">*</span></b><span class="res-small" style="color:#c40000;">required to calculate profit</span>',
+ppl:"Workers needed",on:"Show the detailed calculation",off:"Hide the detailed calculation",
+h6:[/tabs 1–5/,"the other tabs"]};
+function tr(id){var e=document.getElementById(id);return e?e.closest("tr"):null}
+function hide(el){if(el)el.classList.add("sv-hide")}
+// rows and blocks hidden in the simple view (not deleted)
+["val-actual-perf","total-daily-cost","own-cost","fitted-salary-display","market-price-input","freight-input","tariff-input","import-landed"].forEach(function(i){hide(tr(i))});
+var bom=document.getElementById("total-bom-cost");if(bom)hide(bom.closest("tfoot"));
+var t3h=document.querySelectorAll("#tab3 .info-hint");if(t3h[1])hide(t3h[1]);
+document.querySelectorAll("#tab5 .info-hint").forEach(hide);
+document.querySelectorAll("#tab5 .res-group").forEach(function(g,i){if(i>0)hide(g)});
+// labels: original kept, simple text applied
+var L=[];function lab(el,html){if(el)L.push([el,el.innerHTML,html])}
+var a=function(t){return document.querySelector('#tabHeaders a[data-tab="'+t+'"]')};
+lab(a("tab1"),T.t1);lab(a("tab3"),T.t3);lab(a("tab5"),T.t5);lab(a("tab6"),T.t6);
+var s=tr("val-staff");if(s)lab(s.cells[0],T.staff);
+var p=tr("own-profit");if(p)lab(p.cells[0],T.prof);
+var pr=tr("sale-price-input");if(pr)lab(pr.cells[0],T.price);
+var h6=document.querySelector("#tab6 .info-hint");if(h6)lab(h6,h6.innerHTML.replace(T.h6[0],T.h6[1]));
+// people needed, shown next to profit
+var row=document.createElement("tr");row.id="svPeopleRow";row.className="res-main";
+row.innerHTML='<td>'+T.ppl+'</td><td class="right"><span id="svPeople">—</span></td>';
+if(p)p.parentNode.insertBefore(row,p.nextSibling);
+function chel(n){if(!RU)return n===1?"person":"people";var a=n%100,b=n%10;return(b>=2&&b<=4&&!(a>=12&&a<=14))?"человека":"человек"}
+function upd(){var rm=(document.getElementById("robot-mode")||{}).checked;var n=parseInt((document.getElementById(rm?"robot-humans":"val-staff")||{}).value)||0;
+var e=document.getElementById("svPeople");if(e)e.textContent=n>0?n+" "+chel(n):"—"}
+setInterval(upd,700);upd();
+// switch
+var on=true;function apply(){document.body.classList.toggle("asuir-simple",on);L.forEach(function(x){x[0].innerHTML=on?x[2]:x[1]});
+row.style.display=on?"":"none";btn.textContent=on?T.on:T.off;
+if(on){var act=document.querySelector("#tabHeaders a.active");if(act&&/tab2|tab4/.test(act.dataset.tab)){var b=a("tab1");if(b)b.click()}}}
+var btn=document.createElement("button");btn.type="button";btn.id="svToggle";btn.onclick=function(){on=!on;apply()};
+var body=document.querySelector("#upload-admin-content .matrix-content-body");if(body)body.parentNode.insertBefore(btn,body.nextSibling);
+apply();
+})();</script>
 </body>
 </html>
