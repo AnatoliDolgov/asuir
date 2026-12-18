@@ -1120,7 +1120,7 @@ body.asuir-simple #market-share-row,body.asuir-simple #import-advantage,body.asu
 <script>(function(){var t=new URLSearchParams(location.search).get('task');if(!t)return;var d=document.getElementById('fromTask');d.textContent='Ваша задача: '+t;d.style.display='block'})();</script>
 <div id="asuirAdv" style="margin:0 0 16px;padding:12px 16px;border:1px solid #d0d7dd;border-left:4px solid #1f4e78;border-radius:4px;background:#fff">
 <div style="font-size:16px;font-weight:700;color:#1f4e78;margin-bottom:4px">Генератор производств обеспечивает следующие уникальные характеристики, не имеющиеся одновременно ни в одной системе:</div>
-<div style="font-size:14.5px;line-height:1.55;color:#333"><ul style="margin:4px 0 8px 20px;padding:0"><li>изделие обходится вам по цене Бангладеш;</li><li>зарплата персонала на уровне США или Швейцарии, $10 000 в месяц каждому;</li><li>доход владельца — $100 000 – $1 000 000 в месяц, с использованием в производственных процессах наемного персонала.</li></ul><p style="margin:0 0 6px">При этом ни зарплата персонала, ни стоимость оборудования, ни аренда помещения практически не влияют на величину себестоимости продукции – она близка к себестоимости комплектующих продукции.</p><p style="margin:0 0 6px">Отдельно необходимо отметить возможность переналадки уже имеющегося оборудования на новый вид продукции.</p></div></div>
+<div style="font-size:14.5px;line-height:1.55;color:#333"><ul style="margin:4px 0 8px 20px;padding:0"><li>изделие обходится вам по цене Бангладеш;</li><li>зарплата персонала на уровне США или Швейцарии, $10 000 в месяц каждому;</li><li>доход владельца — максимально возможный при данном объёме сбыта, с использованием в производственных процессах наемного персонала.</li></ul><p style="margin:0 0 6px">При этом ни зарплата персонала, ни стоимость оборудования, ни аренда помещения практически не влияют на величину себестоимости продукции – она близка к себестоимости комплектующих продукции.</p><p style="margin:0 0 6px">Отдельно необходимо отметить возможность переналадки уже имеющегося оборудования на новый вид продукции.</p></div></div>
 
 
 
@@ -2928,7 +2928,7 @@ return l1+l2+l3+l4;})() + `<div style="display:none">` +`<div class="rh-head">П
                                                                             <td>${Number(line.perf) || 0} шт/день</td>
                                                                             <td>${line.staff} чел</td>
                                                                             <td style="color:#6c7a8a; font-weight:600;">$${Number(e.fitted).toLocaleString('ru-RU')}</td>
-                                                                            <td><b style="color:#1f4e78;">$${e.profit > 0 ? e.profit.toLocaleString('ru-RU') : '0'} / мес</b></td>
+                                                                            <td><b style="color:#1f4e78;">${e.profit < 0 ? '−$' : '$'}${Math.abs(e.profit).toLocaleString('ru-RU')} / мес</b></td>
                                                                             <td style="font-weight:600; color:#007600;">${ruNum(plainImportCell(e.unit, getTopicBenchmarkPrice(line.topic_title, line.class_key), lineRates(line)))}</td>
                                                                             ${showAdminCol ? '<td></td>' : ''}`;
                                                                         container.appendChild(tr);
@@ -3437,6 +3437,7 @@ const VERIFIED_LINES = [
  },
  {
   "id": "v-led-us",
+  "demand": 712,
   "topic": "universal",
   "country_key": "us",
   "checked": "2026-11-04",
@@ -3483,16 +3484,18 @@ function verifiedEconomics(v) {
     const bom = v.comps.reduce((s, c) => s + c[1] * c[2], 0) * (1 + r.ct / 100);
     const amort = v.cost / 5 / 365;
     const exp = (v.exp || []).reduce((s, e) => s + e[1] * e[2], 0);
-    const direct = amort + 10000 * v.staff / 30 + exp;
+    const sold = v.demand ? Math.min(v.demand, v.perf) : v.perf;
+    const staffR = v.demand && v.demand < v.perf ? Math.max(1, Math.ceil(v.staff * v.demand / v.perf)) : v.staff;
+    const direct = amort + 10000 * staffR / 30 + exp;
     const req = bom > 0 ? Math.ceil(direct / (bom * d)) : Infinity;
     const unit = bom + (v.perf > 0 ? direct / v.perf : 0); // детали с пошлиной + прямые расходы ÷ реальный выпуск
-    const profit = Math.round(v.perf * (v.sale - unit) * 30);
+    const profit = Math.round((sold * (v.sale - bom) - direct) * 30);
     const fitted = Math.round(Math.max(0, v.perf * d * bom - amort - exp) * 30 / (v.staff || 1));
     // Альтернатива: наименьшая доля d (5–40%), при которой выпуска линии хватает.
     const dMin = bom > 0 ? Math.max(5, Math.ceil(100 * direct / (bom * v.perf))) : Infinity;
     const reqMin = Number.isFinite(dMin) ? Math.ceil(direct / (bom * dMin / 100)) : Infinity;
     const dAct = bom > 0 && v.perf > 0 ? direct / v.perf / bom * 100 : Infinity;
-    return { unit, profit, fitted, req, ok: v.perf >= req, pct: Math.round(d * 100), dMin, reqMin, dAct, rates: r };
+    return { unit, profit, fitted, req, staffR, sold, ok: v.perf >= req, pct: Math.round(d * 100), dMin, reqMin, dAct, rates: r };
 }
 const REF_HOWTO_HTML = `<details style="margin:2px 0 6px 0;"><summary style="cursor:pointer; font-weight:700; color:#7a4f01;">📖 Как создать свой домашний бизнес с возможным заработком около 60 000 долларов в месяц (пример) — нажмите, чтобы раскрыть</summary><div style="padding:8px 6px 4px 6px; font-size:13px; line-height:1.55; color:#333; max-width:900px;"><div style="color:#4a90d9; margin-bottom:8px;">asuir.org/ASUIRGemeniCalculatOptimizer_ru.html</div><ol style="margin:0 0 4px 20px; padding:0;"><li style="margin:0 0 10px 0;">Откройте вкладку «📋 Листинг готовых производственных линий». В самом верху, в жёлтом блоке, найдите строку «Семья в гараже: сборка 10-дюймовых FPV-дронов».<div style="margin-top:4px;">Из текста следует:</div><ul style="margin:4px 0 4px 18px; padding:0;"><li style="margin:2px 0;">что стоимость оборудования составляет $1 396,70 (2 рабочих стола, 2 паяльные станции, 2 вытяжки паяльного дыма);</li><li style="margin:2px 0;">что 2 сборщика с максимальной зарплатой $11 507 собирают 16 дронов в день (оценка: на линии Sanhok 12 человек собирают 100 дронов в день, около 1 часа работы на дрон; 2 сборщика × 8 часов = 16);</li><li style="margin:2px 0;">что один дрон обходится в $281,68: детали с пошлиной плюс оборудование и зарплата;</li><li style="margin:2px 0;">что такой же дрон в магазинах США продаётся по $423;</li><li style="margin:2px 0;">что прибыль составляет $67 834 в месяц.</li></ul><div style="font-style:italic;">При этом семья в сборке не участвует, а занимается только продажей.</div></li><li style="margin:0 0 10px 0;">Давайте посмотрим, из чего складываются эти цифры: нажмите в этой строке «📥 Открыть в генераторе производств». Все поля заполнятся сами.<div style="margin-top:4px;">Откроется вкладка «💰 1. Прямые затраты бизнеса». Здесь вы можете выбрать или откорректировать:</div><ul style="margin:4px 0 4px 18px; padding:0;"><li style="margin:2px 0;">тип бизнеса и страну, в которой предполагается бизнес, — переключатель «США» и кнопка «Каталог»;</li><li style="margin:2px 0;">стоимость оборудования: найдите его по выбранному каталогу кнопкой «Найти», а ссылку на конкретное оборудование вставьте в поле «вставьте сюда ссылку на линию, которую вы выбрали»;</li><li style="margin:2px 0;">фактическую производительность оборудования;</li><li style="margin:2px 0;">количество рабочих, обслуживающих оборудование.</li></ul><div style="font-style:italic;">Все эти операции занимают сравнительно немного времени.</div></li><li style="margin:0 0 10px 0;">Вы можете добавить или откорректировать дополнительные расходы на оснастку на вкладке «📦 2. Оснастка и Цеховые расходы».</li><li style="margin:0 0 10px 0;">Осталась последняя операция — заполнить или откорректировать данные о комплектующих самой продукции на вкладке «⚙️ 3. Сырьё и комплектующие». Подробности и примеры заполнения описаны в разделе «⚙️ Создание новой производственной линии».</li><li style="margin:0 0 10px 0;">Суммарная информация о себестоимости продукции собрана на вкладке «📊 4. Себестоимость продукции», а основные данные по затратам, прибыли за месяц и максимальной зарплате каждого работника — на вкладке «🎯 5. Результаты».</li></ol></div></details><details style="margin:2px 0 6px 0;"><summary style="cursor:pointer; font-weight:700; color:#7a4f01;">📖 Как в том же гараже добавить родственное изделие — модуль — и заработать около 170 000 долларов в месяц (пример) — нажмите, чтобы раскрыть</summary><div style="padding:8px 6px 4px 6px; font-size:13px; line-height:1.55; color:#333; max-width:900px;"><div style="color:#4a90d9; margin-bottom:8px;">asuir.org/ASUIRGemeniCalculatOptimizer_ru.html</div><ol style="margin:0 0 4px 20px; padding:0;"><li style="margin:0 0 10px 0;">На вкладке «📋 Листинг готовых производственных линий» в жёлтом блоке найдите вторую строку: «Семья в гараже: модуль — 7-дюймовые FPV-дроны с GPS».<div style="margin-top:4px;">Из текста следует:</div><ul style="margin:4px 0 4px 18px; padding:0;"><li style="margin:2px 0;">что оборудование то же самое — $1 396,70 (2 рабочих стола, 2 паяльные станции, 2 вытяжки паяльного дыма), докупать ничего не нужно;</li><li style="margin:2px 0;">что те же 2 сборщика с максимальной зарплатой $11 858 собирают те же 16 дронов в день;</li><li style="margin:2px 0;">что меняются только комплектующие: рама 7 дюймов ($11,20) вместо 10-дюймовой и добавляется GPS-модуль ($8,59);</li><li style="margin:2px 0;">что один дрон обходится в $288,99;</li><li style="margin:2px 0;">что такой же дрон в магазинах США продаётся по $652,99;</li><li style="margin:2px 0;">что прибыль составляет $174 722 в месяц.</li></ul><div style="font-style:italic;">Семья по-прежнему занимается только продажей.</div></li><li style="margin:0 0 10px 0;">Нажмите в этой строке «📥 Открыть в генераторе производств». Все поля заполнятся сами.<div style="margin-top:4px;">На вкладках «💰 1. Прямые затраты бизнеса» и «📦 2. Оснастка и Цеховые расходы» всё то же, что у основного изделия.</div></li><li style="margin:0 0 10px 0;">На вкладке «⚙️ 3. Сырьё и комплектующие» видно, чем модуль отличается: другая рама и GPS-модуль. Остальные детали те же.</li><li style="margin:0 0 10px 0;">Себестоимость — на вкладке «📊 4. Себестоимость продукции», прибыль и максимальная зарплата — на вкладке «🎯 5. Результаты».</li><li style="margin:0 0 10px 0;">На вкладке «🧩 6. Модули: другие изделия» можно посмотреть, какие ещё изделия собираются на том же оборудовании.</li></ol></div></details>`;
 // ASUIR pinned two reference scenarios; static, not Firebase records.
@@ -3616,9 +3619,9 @@ function renderVerifiedBlock(container, colspan, showAdminCol) {
             <td>${v.links ? v.links.map(l => `<a href="${l[1]}" target="_blank" style="color:#4a90d9; font-weight:600; text-decoration:none; white-space:nowrap;">🔗 ${l[0]} ↗</a>`).join('<br>') : `<a href="${v.url}" target="_blank" style="color:#4a90d9; font-weight:600; text-decoration:none;">🔗 Источник ↗</a>`}</td>
             <td>$${Number(v.cost).toLocaleString('ru-RU', {minimumFractionDigits: Number.isInteger(Number(v.cost)) ? 0 : 2, maximumFractionDigits: 2})}${v.costNote ? `<div style="font-size:11px; color:#666; margin-top:3px; line-height:1.35;">${v.costNote}</div>` : ''}</td>
             <td>${v.perf.toLocaleString('ru-RU')} шт/день${v.perfNote ? `<div style="font-size:11px; color:#666; margin-top:3px; line-height:1.35; min-width:180px;">${v.perfNote}</div>` : ''}</td>
-            <td>${v.staff} чел</td>
-            <td style="color:#6c7a8a; font-weight:600;">$${Number(e.fitted).toLocaleString('ru-RU')}</td>
-            <td><b style="color:#1f4e78;">$${e.profit > 0 ? e.profit.toLocaleString('ru-RU') : '0'} / мес</b><br><span style="font-size:11px; color:#4a5568;">цена продажи в США $${v.sale.toFixed(2)}</span></td>
+            <td>${e.staffR} чел</td>
+            <td style="color:#6c7a8a; font-weight:600;">$10 000</td>
+            <td><b style="color:#1f4e78;">${e.profit < 0 ? '−$' : '$'}${Math.abs(e.profit).toLocaleString('ru-RU')} / мес</b><br><span style="font-size:11px; color:#4a5568;">цена продажи в США $${v.sale.toFixed(2)}</span>${v.demand ? '<br><span style="font-size:11px; color:#4a5568;">при спросе ' + e.sold.toLocaleString('ru-RU') + ' шт. в день</span>' : ''}</td>
             <td style="font-weight:600; color:#007600;">${v.factory ? ruNum(plainImportCell(e.unit, v.factory, e.rates)) : 'Себестоимость: <b>$' + ruNum(e.unit.toFixed(2)) + '</b><br><span style="font-weight:400; font-size:11px; color:#4a5568;">цена такого же изделия на заводе за границей не указана</span>'}</td>
             ${showAdminCol ? '<td></td>' : ''}`;
         container.appendChild(tr);
@@ -3647,7 +3650,7 @@ window.openVerifiedLine = function (id) {
     const te = document.getElementById('expense-dynamic-rows'); if (te) te.innerHTML = '';
     (v.exp || []).forEach(e => addExpenseRow(e[0], e[1], e[2], e[3]));
     const set = (i, x) => { const el = document.getElementById(i); if (el) el.value = x; };
-    set('val-equip', v.cost); set('val-staff', v.staff); set('val-actual-perf', v.perf); set('equip-url', v.url); set('equip-search-query', v.name);
+    set('val-equip', v.cost); set('val-staff', v.demand && v.demand < v.perf ? Math.max(1, Math.ceil(v.staff * v.demand / v.perf)) : v.staff); if (v.demand) set('sales-input', v.demand); set('val-actual-perf', v.perf); set('equip-url', v.url); set('equip-search-query', v.name);
     set('market-price-input', v.factory || ''); set('sale-price-input', v.sale);
     calculateAll();
     switchMainTab('main-tab-2');
@@ -4331,6 +4334,7 @@ function iz(x){x=Math.round(x);if(!RU)return x===1?"unit":"units";var a=x%100,b=
 var inp=document.getElementById("sales-input");if(!inp)return;var touched=false;inp.addEventListener("input",function(){touched=true});var tr=inp.closest("tr");
 var row=document.createElement("tr");row.id="slEstRow";row.style.display="none";row.innerHTML='<td colspan="2" id="slEstCell" style="padding:8px 10px;border-left:4px solid #1f4e78;background:#f4f8fb;font-size:14px"></td>';
 tr.parentNode.insertBefore(row,tr.nextSibling);
+function fitStaff(d){var s=document.getElementById("val-staff"),pf=parseFloat((document.getElementById("val-actual-perf")||{}).value);if(!s||!(pf>0))return;var key=(document.getElementById("equip-search-query")||{}).value||"";if(s.dataset.fitKey!==key){s.dataset.fitKey=key;s.dataset.base=s.value}var b=parseFloat(s.dataset.base);if(!(b>0))return;s.value=d<pf?Math.max(1,Math.ceil(b*d/pf)):b;}
 function find(){var q=((document.getElementById("equip-search-query")||{}).value||"").toLowerCase();if(!q)return null;var best=null;
  D.forEach(function(e){var n=(RU?e.ru:e.en).toLowerCase();if(q.indexOf(n)>=0&&(!best||n.length>(RU?best.ru:best.en).length))best=e});return best}
 function show(){var e=find(),c=document.getElementById("slEstCell");if(!e){var qv=((document.getElementById("equip-search-query")||{}).value||"").trim();if(!qv){row.style.display="none";return}
@@ -4340,8 +4344,8 @@ function show(){var e=find(),c=document.getElementById("slEstCell");if(!e){var q
  c.innerHTML=(RU?"Сбыт задан по оценке агента сбыта — <b>"+num(d)+" "+iz(d)+" в день</b>. Значение можно изменить. ":"Sales are set from the sales agent estimate — <b>"+num(d)+" "+iz(d)+" per day</b>. The value can be changed. ")+
  '<button type="button" id="slEstUse" style="margin-left:6px;padding:4px 10px;border:1px solid #1f4e78;background:#1f4e78;color:#fff;border-radius:4px;cursor:pointer;font-size:13px">'+(RU?"Учесть оценку спроса":"Apply the demand estimate")+"</button>"+
  '<div style="font-size:12.5px;color:#555;margin-top:5px">'+(RU?"Основание: годовой объём продаж — "+num(e.u)+" шт.; доля ценового сегмента — "+num(e.seg,1)+"%; доля, достижимая для нового производителя, — "+num(e.sh,3)+"%. ":"Basis: annual sales — "+num(e.u)+" units; price segment share — "+num(e.seg,1)+"%; share attainable by a new producer — "+num(e.sh,3)+"%. ")+b+"</div>";
- row.style.display="";document.getElementById("slEstUse").onclick=function(){inp.value=d;touched=false;if(typeof window.calculateAll==="function")window.calculateAll()};
- if(!inp.value&&!touched){inp.value=d;if(typeof window.calculateAll==="function")window.calculateAll()}
+ row.style.display="";document.getElementById("slEstUse").onclick=function(){inp.value=d;fitStaff(d);touched=false;if(typeof window.calculateAll==="function")window.calculateAll()};
+ if(!inp.value&&!touched){inp.value=d;fitStaff(d);if(typeof window.calculateAll==="function")window.calculateAll()}
  document.getElementById("slEstUse").style.display=(String(inp.value)===String(d))?"none":"";}
 var o=window.calculateAll;if(typeof o==="function"){window.calculateAll=function(){var r=o.apply(this,arguments);try{show()}catch(_){}return r}}
 var q=document.getElementById("equip-search-query");if(q){q.addEventListener("input",show);q.addEventListener("change",show)}

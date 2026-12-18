@@ -795,7 +795,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
 <script>(function(){var t=new URLSearchParams(location.search).get('task');if(!t)return;var d=document.getElementById('fromTask');d.textContent='Your task: '+t;d.style.display='block'})();</script>
 <div id="asuirAdv" style="margin:0 0 16px;padding:12px 16px;border:1px solid #d0d7dd;border-left:4px solid #1f4e78;border-radius:4px;background:#fff">
 <div style="font-size:16px;font-weight:700;color:#1f4e78;margin-bottom:4px">The services generator provides the following unique characteristics, which no other system offers at the same time:</div>
-<div style="font-size:14.5px;line-height:1.55;color:#333"><ul style="margin:4px 0 8px 20px;padding:0"><li>each service costs you as much as in Bangladesh;</li><li>staff wages at the level of the USA or Switzerland, $10,000 a month each;</li><li>the owner's income is $100,000 – $1,000,000 a month, with hired staff used in providing the services.</li></ul><p style="margin:0 0 6px">Neither staff wages, nor the cost of equipment, nor the rent of premises has practically any effect on the cost of the service – it is close to the cost of consumables.</p><p style="margin:0 0 6px">Special mention should be made that productivity grows not by intensifying the staff's work but through automation – robotic systems.</p></div></div>
+<div style="font-size:14.5px;line-height:1.55;color:#333"><ul style="margin:4px 0 8px 20px;padding:0"><li>each service costs you as much as in Bangladesh;</li><li>staff wages at the level of the USA or Switzerland, $10,000 a month each;</li><li>the owner's income is the highest attainable at the given sales volume, with hired staff used in providing the services.</li></ul><p style="margin:0 0 6px">Neither staff wages, nor the cost of equipment, nor the rent of premises has practically any effect on the cost of the service – it is close to the cost of consumables.</p><p style="margin:0 0 6px">Special mention should be made that productivity grows not by intensifying the staff's work but through automation – robotic systems.</p></div></div>
 
 
         <!-- INTRODUCTION -->
@@ -977,7 +977,7 @@ body{zoom:1!important}.ag-tabs{zoom:1!important}
         <div style="text-align:center; margin-top:16px;"><button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button></div>
     </div>
     <div class="footer">
-        © Anatoly Dolgov, Los Angeles, California, USA. Free use for humanity.
+        © Anatoli Dolgov, Los Angeles, California, USA. Free use for humanity.
         <br>Developed with technical support from Claude, the AI assistant from Anthropic.
         <a href="https://doi.org/10.5281/zenodo.23789163"><img src="https://zenodo.org/badge/1325356812.svg" alt="DOI"></a>
         <br>Code — <a href="https://opensource.org/licenses/MIT" target="_blank">MIT License</a>, texts and methodology — <a href="https://creativecommons.org/licenses/by/4.0/deed.en" target="_blank">CC BY 4.0</a>.
@@ -1307,5 +1307,7 @@ var mh=location.hash.match(/^#gs=(.+)$/);if(mh){try{var H=JSON.parse(decodeURICo
  history.replaceState(null,"",location.pathname+location.search);window.addEventListener("load",function(){setTimeout(function(){if(typeof switchMainTab==="function")switchMainTab("main-tab-2");show(true);document.getElementById("gsPanel").scrollIntoView()},600)})}catch(e){}}
 })();
 </script>
+<script id="deepLink">(function(){var q=new URLSearchParams(location.search),t=q.get("svc");if(!t)return;
+window.addEventListener("load",function(){setTimeout(function(){var s=document.getElementById("svc-topic");if(!s)return;s.value=t;if(typeof svcTopic==="function")svcTopic(t);s.scrollIntoView({behavior:"smooth"})},600)})})();</script>
 </body>
 </html>
