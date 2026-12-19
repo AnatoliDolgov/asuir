@@ -1051,6 +1051,7 @@ body.asuir-simple .sv-hide,body.asuir-simple .robot-row,body.asuir-simple #tab5 
 body.asuir-simple #market-share-row,body.asuir-simple #import-advantage,body.asuir-simple #mixBox,body.asuir-simple #slEstCell>div{display:none!important}
 #svToggle{display:block;margin:14px auto 0;background:none;border:none;color:#6c7a8a;font-size:12px;text-decoration:underline;cursor:pointer}
 </style>
+<script id="asuirAbsorb">/* Алгоритм АСУИР: все прямые расходы нивелируются в изделиях — себестоимость = комплектующие × (1 + d), d от 10% и выше — сколько требует производительность оборудования; отдельно не вычитаются. */function asuirD(direct,comp,q,d0){d0=d0||0.1;if(!(comp>0&&q>0))return d0;return Math.max(d0,direct/(comp*q));}</script>
 </head>
 <body>
 
@@ -1828,7 +1829,7 @@ Thank you!
                                                                         const cost = (sumC > 0 && perf > 0) ? sumC + (fixedPerDay + mpEff / 5 / 365) / perf : null; // детали с пошлиной + прямые расходы ÷ реальный выпуск
                                                                         const direct = fixedPerDay + mpEff / 5 / 365;
                                                                         const req = sumC > 0 ? Math.ceil(direct / (sumC * dSh)) : Infinity;
-                                                                        const profit = (cost !== null && perf > 0 && sale > 0) ? Math.round((sale - cost) * perf * 30) : null;
+                                                                        const profit = (sumC > 0 && perf > 0 && sale > 0) ? Math.round(perf * (sale - sumC * (1 + asuirD(direct, sumC, perf, dSh))) * 30) : null;
                                                                         const landed = fob * (1 + (freightPct + tariffPct) / 100);
                                                                         const diff = (cost !== null && fob > 0) ? landed - cost : null;
                                                                         const isCur = (currentModuleName && L.rows.some(x => x.n === currentModuleName)) ? (r.n === currentModuleName) : (r.base || (r.ref && r.ref[0] === topicKey && (r.ref[1] || null) === (currentClassKey || null)));
@@ -2615,7 +2616,7 @@ Thank you!
                                                                                 const okR = actualPerf >= reqR ? 'хватает' : 'не хватает', okP = basePerf >= reqP ? 'хватает' : 'не хватает';
                                                                                 const soldR = rSalesRaw > 0 ? Math.min(rSalesRaw, actualPerf) : actualPerf;
                                                                                 const soldP = rSalesRaw > 0 ? Math.min(rSalesRaw, basePerf) : basePerf;
-                                                                                const profR = ((sale - rawCost) * soldR - expR) * 30, profP = ((sale - rawCost) * soldP - expP) * 30;
+                                                                                const profR = soldR * (sale - rawCost * (1 + asuirD(expR, rawCost, soldR, 0.1))) * 30, profP = soldP * (sale - rawCost * (1 + asuirD(expP, rawCost, soldP, 0.1))) * 30;
                                                                                 const rz=t=>{const n=parseFloat(String(t).replace(",","."));if(!isFinite(n))return "раз";if(n%1)return "раза";const m=n%100,d=n%10;return (m>=11&&m<=14)?"раз":(d>=2&&d<=4)?"раза":"раз"};const kFmt=x=>Number.isFinite(x)?(Math.round(x*10)/10).toLocaleString("ru-RU"):"—";const kR=kFmt(soldP>0?soldR/soldP:NaN),kMax=kFmt(basePerf>0?actualPerf/basePerf:NaN),kP=kFmt(profP>0?profR/profP:NaN),lim=soldR<actualPerf?"ограничено сбытом":"сбыт не ограничивает";
 rcEl.innerHTML = (()=>{const mR=x=>(x<0?'−$':'$')+f0(Math.abs(x));const allP=soldP>=basePerf;
 const l1=`<div class="rh-head">Сравнение прибыли в месяц: с роботизированными комплексами — ${saleOk?mR(profR):'—'}, с людьми — ${saleOk?mR(profP):'—'}</div>`;
@@ -2692,7 +2693,7 @@ return l1+l2+l3+l4;})() + `<div style="display:none">` +`<div class="rh-head">П
                                                                         const sales = (salesRaw > 0) ? Math.min(salesRaw, actualPerf) : actualPerf;
                                                                         const fmt = (v, d) => v.toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d });
                                                                         const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-                                                                        const sCost = rawCost + (sales > 0 ? totalFixedPerDay / sales : 0); // детали с пошлиной + прямые расходы на одно проданное изделие
+                                                                        const sCost = rawCost * (1 + asuirD(totalFixedPerDay, rawCost, sales, (parseFloat(document.getElementById('asuir-direct-share')?.value) || 10) / 100)); // детали с пошлиной + прямые расходы на одно проданное изделие
                                                                         const sProfit = Math.round((sale - sCost) * sales * 30);
                                                                         set('sales-load', fmt(sales / actualPerf * 100, 0) + '%' + (salesRaw > actualPerf ? ' (запрос выше мощности линии; учтено не больше выпуска)' : ''));
                                                                         set('sales-unit-cost', fmt(sCost, 2));
@@ -3489,7 +3490,7 @@ function verifiedEconomics(v) {
     const direct = amort + 10000 * staffR / 30 + exp;
     const req = bom > 0 ? Math.ceil(direct / (bom * d)) : Infinity;
     const unit = bom + (v.perf > 0 ? direct / v.perf : 0); // детали с пошлиной + прямые расходы ÷ реальный выпуск
-    const profit = Math.round((sold * (v.sale - bom) - direct) * 30);
+    const profit = Math.round(sold * (v.sale - bom * (1 + asuirD(direct, bom, sold, d))) * 30);
     const fitted = Math.round(Math.max(0, v.perf * d * bom - amort - exp) * 30 / (v.staff || 1));
     // Альтернатива: наименьшая доля d (5–40%), при которой выпуска линии хватает.
     const dMin = bom > 0 ? Math.max(5, Math.ceil(100 * direct / (bom * v.perf))) : Infinity;
@@ -3507,7 +3508,7 @@ function asuirEtalonMetrics(mode) {
     const bom=mode==='human'?v.parts.reduce((n,c)=>n+c[1]*c[2],0):v.parts;
     const other=mode==='human'?v.expenses.reduce((n,e)=>n+e[1]*e[2],0):v.other_day;
     const daily=mode==='human'?(v.equipment/5/365+v.workers*v.salary/30+other):(v.capex/5/365+v.capex*v.maintenance_pct/100/365+v.ai_month/30+other);
-    return {q,bom,daily,amortUnit:(mode==='human'?v.equipment:v.capex)/5/365/q,cost:bom+daily/q,profit:Math.round(((v.sale-bom)*q-daily)*30),actualPct:daily/q/bom*100,required:Math.ceil(daily/(bom*v.d/100))};
+    return {q,bom,daily,amortUnit:(mode==='human'?v.equipment:v.capex)/5/365/q,cost:bom+daily/q,profit:Math.round(q*(v.sale-bom*(1+asuirD(daily,bom,q,v.d/100)))*30),actualPct:daily/q/bom*100,required:Math.ceil(daily/(bom*v.d/100))};
 }
 function asuirEtalonDollars(value) {return '$'+Number(value).toLocaleString('ru-RU',{maximumFractionDigits:0});}
 function renderASUIREtalons(container,colspan) {
@@ -4367,14 +4368,14 @@ function run(){var g=group();if(!g||!(parseFloat((document.getElementById("val-s
  var items=g.L.rows.filter(function(r){return r.st!=="not"&&r.sale}).map(function(r){var comp=(r.c||[]).reduce(function(a,c){return a+(parseFloat(c[1])||0)},0);return{n:r.n,sale:+r.sale,comp:comp,m:(+r.sale)-comp,perf:+r.perf||1,mp:+r.mp||0,chh:chH(r.ch),dm:est(r.n)*30}}).filter(function(p){return p.dm>0&&p.m>0});
  if(!items.length){box.style.display="none";return}
  var fixH0=staff*W+eq/60;
- items.forEach(function(p){p.hp=p.m*Math.min(p.dm,p.perf*30)-fixH0;var capRh=p.perf*k/8;p.rr=p.m*p.dm/(p.dm/capRh+p.chh)});
+ items.forEach(function(p){var q0=Math.min(p.dm,p.perf*30);p.hp=q0*(p.m-p.comp*asuirD(fixH0,p.comp,q0));var capRh=p.perf*k/8;p.rr=p.m*p.dm/(p.dm/capRh+p.chh)});
  var itH=items.slice().sort(function(a,b){return b.hp-a.hp}),itR=items.slice().sort(function(a,b){return b.rr-a.rr});
  items=itH;
- function profit(P,fixed){var s=0,mods=0;P.out.forEach(function(o,i){s+=o.p.m*o.q;if(i>0)mods+=o.p.mp/60});return s-fixed-mods}
+ function profit(P,fixed){var s=0,c=0,mods=0;P.out.forEach(function(o,i){s+=o.p.m*o.q;c+=o.p.comp*o.q;if(i>0)mods+=o.p.mp/60});return s-c*asuirD(fixed+mods,c,1)}
  var H=plan(itH,1,8),fixH=staff*W+eq/60;var pH=profit(H,fixH);
  var R=plan(itR,k*rh/8,rh),fixR=rn*W+eq/60+rp*(1/(rl*12)+rs/1200);var pR=profit(R,fixR);
  var qR=R.out.reduce(function(a,o){return a+o.q},0)/30,capH1=(itH[0].perf);var nSt=Math.max(1,Math.ceil(qR/capH1));
- var pHeq=R.out.reduce(function(a,o){return a+o.p.m*o.q},0)-nSt*(staff*W+eq/60);
+ var cHeq=R.out.reduce(function(a,o){return a+o.p.comp*o.q},0);var pHeq=R.out.reduce(function(a,o){return a+o.p.m*o.q},0)-cHeq*asuirD(nSt*(staff*W+eq/60),cHeq,1);
  var only1=plan([itH[0]],1,8),p1=profit(only1,fixH);
  var nm=function(P){return P.out.map(function(o){return"«"+o.p.n+"»"}).join(", ")};
  var h=[];
