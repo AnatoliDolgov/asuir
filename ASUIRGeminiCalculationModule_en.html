@@ -1538,7 +1538,7 @@ body.asuir-simple #market-share-row,body.asuir-simple #import-advantage,body.asu
                                     <td class="right"><span id="actual-perf-val">20</span> pcs</td>
                                 </tr>
                                 <tr class="res-eng-row" style="display:none;">
-                                    <td>Direct-expense compression share, % of unit cost<span class="res-small">5 to 40%, usually 10%</span></td>
+                                    <td>Direct-expense compression share, % of unit cost<span class="res-small">usually 10%; higher if equipment capacity is insufficient</span></td>
                                     <td class="right"><input type="number" id="asuir-direct-share" class="input-field input-field-sm" value="10" min="5" max="40" step="1"> %<br><span id="actual-d" style="font-size:11px; color:#4a5568;"></span></td>
                                 </tr>
                                 <tr class="res-eng-row" style="display:none;">
@@ -2580,8 +2580,8 @@ Thank you!
                                                             // ПРАВИЛО 10% (алгоритм автора, версия 22.08.2026): все прямые расходы в день (зарплата, износ, аренда, прочее) должны уложиться в 10% от цены изделия.
                                                                     // 10% берутся с себестоимости деталей вместе с пошлиной на комплектующие (указание автора 01.11.2026).
                                                                     // If the line makes less than the chosen compression share needs, the share rises to the actual one, but not above 40% (author's decision 08.12.2026).
-                                                                    if (rawCost > 0 && actualPerf > 0) { const needShare = totalFixedPerDay / (rawCost * actualPerf); if (needShare > dShare) dShare = Math.min(needShare, 0.40); }
-                                                                    const reqPerf = rawCost > 0 ? Math.ceil(totalFixedPerDay / (rawCost * dShare)) : Infinity;
+                                                                    const reqPerf = rawCost > 0 ? Math.ceil(totalFixedPerDay / (rawCost * dShare)) : Infinity; if (rawCost > 0 && actualPerf > 0) { const needShare = totalFixedPerDay / (rawCost * actualPerf); if (needShare > dShare) dShare = needShare; } /* без верхнего предела (решение автора 18.12.2026) */
+                                                                    /* reqPerf перенесён выше: считается от базовой доли 10% */
                                                             if (document.getElementById('perf-val')) document.getElementById('perf-val').textContent = (reqPerf === Infinity) ? '∞' : reqPerf;
                                                             if (document.getElementById('actual-perf-val')) document.getElementById('actual-perf-val').textContent = actualPerf;
 
@@ -4330,7 +4330,7 @@ function iz(x){x=Math.round(x);if(!RU)return x===1?"unit":"units";var a=x%100,b=
 var inp=document.getElementById("sales-input");if(!inp)return;var touched=false;inp.addEventListener("input",function(){touched=true});var tr=inp.closest("tr");
 var row=document.createElement("tr");row.id="slEstRow";row.style.display="none";row.innerHTML='<td colspan="2" id="slEstCell" style="padding:8px 10px;border-left:4px solid #1f4e78;background:#f4f8fb;font-size:14px"></td>';
 tr.parentNode.insertBefore(row,tr.nextSibling);
-function fitStaff(d){var s=document.getElementById("val-staff"),pf=parseFloat((document.getElementById("val-actual-perf")||{}).value);if(!s||!(pf>0))return;var key=(document.getElementById("equip-search-query")||{}).value||"";if(s.dataset.fitKey!==key){s.dataset.fitKey=key;s.dataset.base=s.value}var b=parseFloat(s.dataset.base);if(!(b>0))return;s.value=d<pf?Math.max(1,Math.ceil(b*d/pf)):b;}
+function fitStaff(d){var s=document.getElementById("val-staff"),pf=parseFloat((document.getElementById("val-actual-perf")||{}).value);if(!s||!(pf>0))return;var key=(document.getElementById("equip-search-query")||{}).value||"";if(s.dataset.fitKey!==key){s.dataset.fitKey=key;s.dataset.base=s.value}var b=parseFloat(s.dataset.base);if(!(b>0))return;var sold=Math.min(d,pf),comp=0;document.querySelectorAll("#component-dynamic-rows tr").forEach(function(tr){var x=tr.querySelectorAll("input");if(x.length>=4)comp+=(parseFloat(x[2].value)||0)*(parseFloat(x[3].value)||0)});var eq=parseFloat((document.getElementById("val-equip")||{}).value)||0;/* Персонал — по фонду заработной платы при доле 10%: комплектующие × 0,1 × сбыт × 30 − амортизация; не больше штатного */var n=d<pf?Math.max(1,Math.ceil(b*d/pf)):b;if(comp>0&&sold>0){var fund=comp*0.1*sold*30-eq/5/365*30;n=Math.min(n,Math.max(1,Math.ceil(fund/10000)))}s.value=n;}
 function find(){var q=((document.getElementById("equip-search-query")||{}).value||"").toLowerCase();if(!q)return null;var best=null;
  D.forEach(function(e){var n=(RU?e.ru:e.en).toLowerCase();if(q.indexOf(n)>=0&&(!best||n.length>(RU?best.ru:best.en).length))best=e});return best}
 function show(){var e=find(),c=document.getElementById("slEstCell");if(!e){var qv=((document.getElementById("equip-search-query")||{}).value||"").trim();if(!qv){row.style.display="none";return}
@@ -4453,5 +4453,35 @@ var btn=document.createElement("button");btn.type="button";btn.id="svToggle";btn
 var body=document.querySelector("#upload-admin-content .matrix-content-body");if(body)body.parentNode.insertBefore(btn,body.nextSibling);
 apply();
 })();</script>
+<script id="startSteps">(function(){
+var RU=/Прибыль/.test((document.querySelector('#tabHeaders a[data-tab="tab5"]')||{}).textContent||"")||document.documentElement.lang==="ru"||/_ru\.html/.test(location.pathname);
+var K=[["el",/смартфон|телефон|планшет|ноутбук|телевиз|рация|пауэрбанк|power bank|часы умн|smart|phone|tablet|laptop|tv|radio|led|светодиод|электрон|electron|sensor|датчик|термометр|thermometer/i],
+["food",/хлеб|пекар|выпеч|bakery|bread|пицц|pizza|food|еда|продукт/i],
+["cloth",/одежд|футболк|трикотаж|швей|cloth|t-shirt|knit|sew|apparel/i],
+["furn",/мебел|furniture|мдф|mdf|кухон|cabinet/i],
+["jew",/ювелир|серебр|золот|jewel|silver|gold/i],
+["watch",/часы|watch/i]];
+var R={
+el:["Изделие проходит подтверждение соответствия техническим регламентам ЕАЭС ТР ТС 004/2011 и ТР ТС 020/2011.","Radio devices require FCC equipment authorization; lithium batteries require UN 38.3 testing for shipping."],
+food:["Продукция декларируется по ТР ТС 021/2011; до начала работы направляется уведомление в Роспотребнадзор.","Production requires a permit from the local health department; food facilities register with the FDA."],
+cloth:["Продукция декларируется по ТР ТС 017/2011 и подлежит маркировке в системе «Честный знак».","Labels must meet FTC textile rules (fibre content, origin, care); children's items require CPSIA testing."],
+furn:["Продукция подтверждает соответствие ТР ТС 025/2012.","Composite-wood products require TSCA Title VI formaldehyde certification."],
+jew:["Производство встаёт на специальный учёт в Пробирной палате; изделия проходят клеймение.","Metal content markings must follow the FTC Jewelry Guides; children's items require CPSIA testing."],
+watch:["Требования зависят от типа часов; электронные часы подтверждают соответствие ТР ТС 020/2011.","Requirements depend on the type of watch; smartwatches require FCC equipment authorization."],
+gen:["Требования к изделию определяются техническими регламентами ЕАЭС; консультацию дают центры «Мой бизнес».","Product requirements can be checked free of charge with the local SBA office or SCORE mentors."]};
+var CH={food:["Каналы сбыта — местные магазины, кафе и торговые сети.","Sales channels — local stores, cafés and farmers' markets."],
+any:["Каналы сбыта — маркетплейсы Wildberries, Ozon и Яндекс Маркет, оптовые покупатели и местные магазины.","Sales channels — Amazon, Walmart Marketplace and eBay, wholesale buyers and local stores."]};
+var M=["Средства на оборудование — лизинг через региональные лизинговые компании Корпорации МСП, программы центров «Мой бизнес»; для крупных линий — займы Фонда развития промышленности.",
+"Funds for equipment — SBA 7(a) loans and SBA Microloans of up to $50,000, as well as equipment leasing."];
+var i=RU?0:1;
+var box=document.createElement("div");box.id="startBox";box.style.cssText="margin:18px 0 6px;padding:12px 14px;border:1px solid #c9d6e3;border-radius:6px;background:#f7fafc;font-size:15px;line-height:1.55";
+var t5=document.getElementById("tab5");if(!t5)return;t5.appendChild(box);
+var last=null;function upd(){var q=((document.getElementById("equip-search-query")||{}).value||"")+" "+((document.getElementById("topic-selector-dropdown")||{}).value||"");if(q===last)return;last=q;
+var c="gen";for(var k=0;k<K.length;k++){if(K[k][1].test(q)){c=K[k][0];break}}
+box.innerHTML='<div style="font-weight:700;margin-bottom:6px">'+(RU?"Запуск производства":"Launching production")+'</div>'+
+'<p style="margin:0 0 6px">'+M[i]+'</p><p style="margin:0 0 6px">'+(RU?"Разрешения — ":"Permits — ")+R[c][i].charAt(0).toLowerCase()+R[c][i].slice(1)+'</p><p style="margin:0">'+(c==="food"?CH.food:CH.any)[i]+'</p>';}
+upd();setInterval(upd,1000);
+})();</script>
+
 </body>
 </html>
