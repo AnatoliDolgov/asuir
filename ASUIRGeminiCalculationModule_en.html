@@ -4483,5 +4483,18 @@ box.innerHTML='<div style="font-weight:700;margin-bottom:6px">'+(RU?"Запус�
 upd();setInterval(upd,1000);
 })();</script>
 
+<style id="svMoreCss">
+body.asuir-simple .sv-more .sv-hide,body.asuir-simple .sv-more .res-eng,body.asuir-simple .sv-more .res-eng-row,body.asuir-simple .sv-more .robot-row{display:revert!important}
+.svMoreBtn{display:none;margin:12px 0 0;background:none;border:none;color:#1f4e78;font-size:14px;text-decoration:underline;cursor:pointer;padding:0}
+body.asuir-simple .svMoreBtn{display:inline-block}
+</style>
+<script id="svMore">(function(){
+var RU=/_ru\.html/i.test(location.pathname)||/Прибыль/.test((document.querySelector('#tabHeaders a[data-tab="tab5"]')||{}).textContent||"");
+var ON=RU?"Подробнее ▾":"More details ▾",OFF=RU?"Скрыть подробности ▴":"Hide details ▴";
+/* Подробности по каждой вкладке открываются отдельно, в порядке расчёта; скрытое не удаляется. */
+["tab1","tab3","tab5"].forEach(function(id){var t=document.getElementById(id);if(!t)return;
+var b=document.createElement("button");b.type="button";b.className="svMoreBtn";b.textContent=ON;
+b.onclick=function(){var o=t.classList.toggle("sv-more");b.textContent=o?OFF:ON};t.appendChild(b)});
+})();</script>
 </body>
 </html>
