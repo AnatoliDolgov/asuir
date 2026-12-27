@@ -4503,5 +4503,5 @@ var ON=RU?"Подробнее ▾":"More details ▾",OFF=RU?"Скрыть по�
 var b=document.createElement("button");b.type="button";b.className="svMoreBtn";b.textContent=ON;
 b.onclick=function(){var o=t.classList.toggle("sv-more");b.textContent=o?OFF:ON};t.appendChild(b)});
 })();</script>
-<script id="wageParam">(function(){var w=new URLSearchParams(location.search).get("wage");if(!w)return;function f(){var i=document.getElementById("wage-input");if(i){i.value=w;if(window.calculateAll)calculateAll()}}window.addEventListener("load",function(){f();setTimeout(f,1500);setTimeout(f,4000)})})();</script>
+<script id="wageParam">(function(){var w=new URLSearchParams(location.search).get("wage");if(!w)return;var touched=false;var i0=document.getElementById("wage-input");if(i0)i0.addEventListener("input",function(e){if(e.isTrusted)touched=true});function f(){if(touched)return;var i=document.getElementById("wage-input");if(i&&i.value!==w){i.value=w;try{if(window.calculateAll)calculateAll()}catch(e){}}}[0,500,1500,3000,5000,8000,12000].forEach(function(t){setTimeout(f,t)})})();</script>
 </body>
