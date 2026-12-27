@@ -1372,7 +1372,7 @@ body.asuir-simple #market-share-row,body.asuir-simple #import-advantage,body.asu
                                     <td class="right"><input type="number" id="robot-speed" class="input-field input-field-sm" value="50" min="1" oninput="calculateAll()"></td>
                                 </tr>
                                 <tr class="robot-row" style="display:none; background:#f4f8fc;">
-                                    <td style="padding-left:28px;">Людей-контролёров на линии<br><span style="font-size:12px; color:#6c7a8a;">каждому — зарплата $10 000 в месяц</span></td>
+                                    <td style="padding-left:28px;">Людей-контролёров на линии<br><span style="font-size:12px; color:#6c7a8a;">каждому — зарплата как у работника</span></td>
                                     <td class="right"><input type="number" id="robot-humans" class="input-field input-field-sm" value="1" oninput="calculateAll()"></td>
                                 </tr>
 
@@ -1495,7 +1495,8 @@ body.asuir-simple #market-share-row,body.asuir-simple #import-advantage,body.asu
                                     <td>Ваша прибыль за месяц<span class="res-small">после всех расходов, включая зарплату</span></td>
                                     <td class="right">$ <span id="own-profit">—</span></td>
                                 </tr>
-                                <tr>
+                                <tr id="wageRow"><td>Зарплата каждого работника, $ в месяц<span class="res-small">в модели АСУИР — $10 000; можно поставить свою</span></td><td class="right">$ <input type="number" id="wage-input" class="input-field input-field-sm" value="10000" min="0" step="100" style="font-weight:700; color:#c65911;"></td></tr>
+<tr style="display:none">
                                     <td>Зарплата каждого работника</td>
                                     <td class="right"><span id="fitted-salary-display" style="background:#007600; color:#fff; padding:5px 11px; border-radius:4px; font-size:15px; font-weight:700;">$10 000 / мес</span></td>
                                 </tr>
@@ -2521,7 +2522,7 @@ Thank you!
                                                                     let dShare = getDirectShare();
                                                                     const equip = parseFloat(document.getElementById('val-equip')?.value) || 0;
                                                                     const staff = parseFloat(document.getElementById('val-staff')?.value) || 1;
-                                                                    const salary = 10000;
+                                                                    const salary = (parseFloat((document.getElementById("wage-input")||{}).value)||10000);
 
                                                                     const market = parseFloat(document.getElementById('market-price-input')?.value) || 0;
                                                                     // Цена продажи в стране: по ней считаются 10% на расходы, нужный выпуск и прибыль. Пусто — цена завода за границей.
@@ -2629,7 +2630,7 @@ return l1+l2+l3+l4;})() + `<div style="display:none">` +`<div class="rh-head">П
 `<div class="rh-sub">Себестоимость изделия = детали с пошлиной $${f2(rawCost)} + прямые расходы на одно изделие: с роботизированными комплексами — $${f2(unitR)}, с людьми — $${f2(unitP)}.</div>` +
                                                                                     `<div class="rh-note">С роботизированными комплексами: прямые расходы $${f0(expR)} в день, нужная производительность ${fq(reqR)} шт. в день, линия выпускает ${actualPerf} — ${okR}.</div>` +
                                                                                     `<div class="rh-note">С людьми: прямые расходы $${f0(expP)} в день, нужная производительность ${fq(reqP)} шт. в день, линия выпускает ${basePerf} — ${okP}.</div>` +
-                                                                                    `<div class="rh-note">${rSalesRaw > 0 ? `Прибыль посчитана по сбыту ${rSalesRaw} шт. в день.` : `<b>Сбыт не задан: прибыль посчитана при условии, что продаётся весь выпуск — ${f0(actualPerf)} шт. в день.</b>`} Роботизированных комплексов: ${rCount} по $${f0(rPrice)}, срок службы ${rLife} лет, обслуживание ${rSvc}% в год, ${rHours} ч в сутки, в ${rSpeed} раз быстрее рабочих. Людей-контролёров: ${rHumans}. С людьми — ${staff} рабочих по $10 000 в месяц, 8 часов в сутки.</div>` + `</div>`;
+                                                                                    `<div class="rh-note">${rSalesRaw > 0 ? `Прибыль посчитана по сбыту ${rSalesRaw} шт. в день.` : `<b>Сбыт не задан: прибыль посчитана при условии, что продаётся весь выпуск — ${f0(actualPerf)} шт. в день.</b>`} Роботизированных комплексов: ${rCount} по $${f0(rPrice)}, срок службы ${rLife} лет, обслуживание ${rSvc}% в год, ${rHours} ч в сутки, в ${rSpeed} раз быстрее рабочих. Людей-контролёров: ${rHumans}. С людьми — ${staff} рабочих по $${Math.round(salary).toLocaleString('ru-RU')} в месяц, 8 часов в сутки.</div>` + `</div>`;
                                                                                 rcEl.innerHTML += '<div class="rh-note" id="rcBuyerNote" style="color:#c0392b;font-weight:700">Внимание! Прибыль роботизированных комплексов реализуется только при наличии покупателей с доходом — людей, занятых в производстве и услугах. При полной роботизации покупать будет некому.</div>'; rcEl.style.display = '';
                                                                             } else rcEl.style.display = 'none';
                                                                         }
@@ -2645,7 +2646,7 @@ return l1+l2+l3+l4;})() + `<div style="display:none">` +`<div class="rh-head">П
                                                                         // Максимальная зарплата по правилу 10%: фонд в день = выпуск × 10% × цена − (износ + роботы + прочие расходы)
                                                                         const _sv = parseFloat(document.getElementById('sales-input')?.value); const _soldW = _sv > 0 ? Math.min(_sv, actualPerf) : actualPerf; const dailyProductionExpenses = _soldW * dShare * rawCost;
                                                                         const availableDailySalaryFund = Math.max(0, dailyProductionExpenses - (amort + robotPerDay + totalOtherCosts));
-                                                                        const fittedMonthlySalary = robotMode ? 10000 : Math.round(availableDailySalaryFund * 30 / (staff || 1));
+                                                                        const fittedMonthlySalary = robotMode ? salary : Math.round(availableDailySalaryFund * 30 / (staff || 1));
                                                                         document.getElementById('fitted-salary-display').textContent = `$${fittedMonthlySalary.toLocaleString('ru-RU')} / мес`;
                                                                     }
 
@@ -4336,7 +4337,7 @@ function iz(x){x=Math.round(x);if(!RU)return x===1?"unit":"units";var a=x%100,b=
 var inp=document.getElementById("sales-input");if(!inp)return;var touched=false;inp.addEventListener("input",function(){touched=true});var tr=inp.closest("tr");
 var row=document.createElement("tr");row.id="slEstRow";row.style.display="none";row.innerHTML='<td colspan="2" id="slEstCell" style="padding:8px 10px;border-left:4px solid #1f4e78;background:#f4f8fb;font-size:14px"></td>';
 tr.parentNode.insertBefore(row,tr.nextSibling);
-function fitStaff(d){var s=document.getElementById("val-staff"),pf=parseFloat((document.getElementById("val-actual-perf")||{}).value);if(!s||!(pf>0))return;var key=(document.getElementById("equip-search-query")||{}).value||"";if(s.dataset.fitKey!==key){s.dataset.fitKey=key;s.dataset.base=s.value}var b=parseFloat(s.dataset.base);if(!(b>0))return;var sold=Math.min(d,pf),comp=0;document.querySelectorAll("#component-dynamic-rows tr").forEach(function(tr){var x=tr.querySelectorAll("input");if(x.length>=4)comp+=(parseFloat(x[2].value)||0)*(parseFloat(x[3].value)||0)});var eq=parseFloat((document.getElementById("val-equip")||{}).value)||0;/* Персонал — по фонду заработной платы при доле 10%: комплектующие × 0,1 × сбыт × 30 − амортизация; не больше штатного */var n=d<pf?Math.max(1,Math.ceil(b*d/pf)):b;if(comp>0&&sold>0){var fund=comp*0.1*sold*30-eq/5/365*30;n=Math.min(n,Math.max(1,Math.ceil(fund/10000)))}s.value=n;}
+function fitStaff(d){var s=document.getElementById("val-staff"),pf=parseFloat((document.getElementById("val-actual-perf")||{}).value);if(!s||!(pf>0))return;var key=(document.getElementById("equip-search-query")||{}).value||"";if(s.dataset.fitKey!==key){s.dataset.fitKey=key;s.dataset.base=s.value}var b=parseFloat(s.dataset.base);if(!(b>0))return;var sold=Math.min(d,pf),comp=0;document.querySelectorAll("#component-dynamic-rows tr").forEach(function(tr){var x=tr.querySelectorAll("input");if(x.length>=4)comp+=(parseFloat(x[2].value)||0)*(parseFloat(x[3].value)||0)});var eq=parseFloat((document.getElementById("val-equip")||{}).value)||0;/* Персонал — по фонду заработной платы при доле 10%: комплектующие × 0,1 × сбыт × 30 − амортизация; не больше штатного */var n=d<pf?Math.max(1,Math.ceil(b*d/pf)):b;if(comp>0&&sold>0){var fund=comp*0.1*sold*30-eq/5/365*30;n=Math.min(n,Math.max(1,Math.ceil(fund/(parseFloat((document.getElementById("wage-input")||{}).value)||10000))))}s.value=n;}
 function find(){var q=((document.getElementById("equip-search-query")||{}).value||"").toLowerCase();if(!q)return null;var best=null;
  D.forEach(function(e){var n=(RU?e.ru:e.en).toLowerCase();if(q.indexOf(n)>=0&&(!best||n.length>(RU?best.ru:best.en).length))best=e});return best}
 function show(){var e=find(),c=document.getElementById("slEstCell");if(!e){var qv=((document.getElementById("equip-search-query")||{}).value||"").trim();if(!qv){row.style.display="none";return}
@@ -4365,7 +4366,7 @@ function group(){var q=((document.getElementById("equip-search-query")||{}).valu
 function est(n){var D=window.__SD||[];for(var i=0;i<D.length;i++){if((RU?D[i].ru:D[i].en)===n)return D[i].d}return 0}
 function plan(items,capF,hpd){var T=30*hpd,used=0,out=[],ch=0;items.forEach(function(p,ix){if(used>=T)return;var c=(items.length>1?p.chh:0);var capH=p.perf*capF/hpd;var need=p.dm/capH;var left=T-used-c;if(left<=0)return;var h=Math.min(need,left);out.push({p:p,q:h*capH});used+=h+c;ch+=c});return{out:out,load:used/T,ch:ch}}
 function run(){var g=group();if(!g||!(parseFloat((document.getElementById("val-staff")||{}).value)>0)){box.style.display="none";return}
- var W=10000,staff=v("val-staff",1),eq=v("val-equip",0),k=v("robot-speed",50),rh=v("robot-hours",16),rp=v("robot-price",30000),rl=v("robot-life",5),rs=v("robot-svc",10),rn=v("robot-humans",1);
+ var W=(parseFloat((document.getElementById("wage-input")||{}).value)||10000),staff=v("val-staff",1),eq=v("val-equip",0),k=v("robot-speed",50),rh=v("robot-hours",16),rp=v("robot-price",30000),rl=v("robot-life",5),rs=v("robot-svc",10),rn=v("robot-humans",1);
  var items=g.L.rows.filter(function(r){return r.st!=="not"&&r.sale}).map(function(r){var comp=(r.c||[]).reduce(function(a,c){return a+(parseFloat(c[1])||0)},0);return{n:r.n,sale:+r.sale,comp:comp,m:(+r.sale)-comp,perf:+r.perf||1,mp:+r.mp||0,chh:chH(r.ch),dm:est(r.n)*30}}).filter(function(p){return p.dm>0&&p.m>0});
  if(!items.length){box.style.display="none";return}
  var fixH0=staff*W+eq/60;
@@ -4417,7 +4418,7 @@ window.addEventListener("load",function(){setTimeout(function(){
 var RU=/Прибыль|прибыль/.test((document.getElementById("own-profit")||{closest:function(){return null}}).closest("tr")?document.getElementById("own-profit").closest("tr").textContent:"");
 var T=RU?{t1:"🏭 1. Оборудование и люди",t3:"⚙️ 2. Комплектующие и где их взять",t5:"🎯 3. Прибыль",t6:"🧩 4. Другие изделия на этой линии",
 staff:'<span class="icon-text"><span class="ico">👷</span> <span style="font-weight:600;">Сколько работников нужно на линии</span></span>',
-prof:'Ваша прибыль за месяц<span class="res-small">после всех расходов, включая оплату труда по модели АСУИР — $10 000 в месяц каждому работнику</span>',
+prof:'Ваша прибыль за месяц<span class="res-small">после всех расходов, включая зарплату работников</span>',
 price:'<b>Цена продажи изделия в стране <span style="color:#c40000;">*</span></b><span class="res-small" style="color:#c40000;">обязательно для расчёта прибыли</span>',
 ppl:"Сколько работников нужно",on:"Показать подробный расчёт",off:"Скрыть подробный расчёт",
 h6:[/во вкладках 1–5|вкладках 1–5/,"на остальных вкладках"]}
@@ -4502,4 +4503,5 @@ var ON=RU?"Подробнее ▾":"More details ▾",OFF=RU?"Скрыть по�
 var b=document.createElement("button");b.type="button";b.className="svMoreBtn";b.textContent=ON;
 b.onclick=function(){var o=t.classList.toggle("sv-more");b.textContent=o?OFF:ON};t.appendChild(b)});
 })();</script>
+<script id="wageParam">(function(){var w=new URLSearchParams(location.search).get("wage");if(!w)return;function f(){var i=document.getElementById("wage-input");if(i){i.value=w;if(window.calculateAll)calculateAll()}}window.addEventListener("load",function(){f();setTimeout(f,1500);setTimeout(f,4000)})})();</script>
 </body>

@@ -1312,6 +1312,6 @@ var mh=location.hash.match(/^#gs=(.+)$/);if(mh){try{var H=JSON.parse(decodeURICo
 })();
 </script>
 <script id="deepLink">(function(){var q=new URLSearchParams(location.search),t=q.get("svc");if(!t)return;
-window.addEventListener("load",function(){setTimeout(function(){var s=document.getElementById("svc-topic");if(!s)return;s.value=t;if(typeof svcTopic==="function")svcTopic(t);s.scrollIntoView({behavior:"smooth"})},600)})})();</script>
+window.addEventListener("load",function(){setTimeout(function(){var s=document.getElementById("svc-topic");if(!s)return;s.value=t;if(typeof svcTopic==="function")svcTopic(t);var w=q.get("wage");if(w)setTimeout(function(){var x=document.querySelector('input[data-c="wage"]');if(x){x.value=w;x.dispatchEvent(new Event("input",{bubbles:true}))}},300);s.scrollIntoView({behavior:"smooth"})},600)})})();</script>
 </body>
 </html>
